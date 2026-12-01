@@ -568,6 +568,43 @@ var r = t(e(), 1),
       baseMoves: [`FROST SHARD`, `WHITEOUT`, `PERMAFROST`, `ZERO POINT`],
     },
   ],
+  W3 = [
+    { id: `hellfire`, name: `HELLFIRE`, color: `#ff5738`, combatId: `fire`, baseMoves: [`CINDER BOLT`, `ASHEN GRASP`, `DEMON PLATE`, `HELLFIRE ERUPTION`], awakenedName: `DEMON PAIN`, awakeMoves: [`DEMON FANG`, `PAIN CIRCLE`, `TORMENT SKIN`, `DEMONIC AGONY`], nextAwakening: { name: `AGONY`, moves: [`AGONY SPEAR`, `ENDLESS TORMENT`, `AGONIZING AEGIS`, `WORLD OF PAIN`], costs: [250, 270, 290, 310] } },
+    { id: `mathematics`, name: `MATHEMATICS`, color: `#72e6d0`, combatId: `math`, baseMoves: [`IMAGINARY ZONE`, `E^(I*PI) CIRCLES`, `FACTORIAL`, `EPICYCLE BRUSH`], awakenedName: `THEOREM`, awakeMoves: [`PROOF BY FIRE`, `RECURSION`, `GOLDEN RATIO`, `ULTIMATE THEOREM`] },
+    { id: `ash`, name: `ASH`, color: `#96918b`, combatId: `gas`, baseMoves: [`ASH SHARD`, `SMOLDER CLOUD`, `CINDER VEIL`, `GREY TIDE`], awakenedName: `CINDER KING`, awakeMoves: [`PYRE NEEDLE`, `FALLING EMBERS`, `PHOENIX MANTLE`, `ASHEN REIGN`] },
+    { id: `lava`, name: `LAVA`, color: `#f45c27`, combatId: `fire`, baseMoves: [`MOLTEN JET`, `LAVA POOL`, `CRUST ARMOR`, `VOLCANIC WAKE`], awakenedName: `CALDERA`, awakeMoves: [`MAGMA SPEAR`, `ERUPTION FIELD`, `OBSIDIAN SKIN`, `CALDERA BREAK`] },
+    { id: `soulflame`, name: `SOULFLAME`, color: `#b873ff`, combatId: `soul`, baseMoves: [`WISP SHOT`, `SPIRIT PYRE`, `ETHEREAL VEIL`, `SOULFIRE`], awakenedName: `WRAITHFIRE`, awakeMoves: [`WRAITH LANCE`, `HAUNTING FLAME`, `GHOSTLIGHT`, `SPECTRAL INFERNO`] },
+    { id: `bone`, name: `BONE`, color: `#e5d7b5`, combatId: `metal`, baseMoves: [`BONE NEEDLE`, `RIB CAGE`, `MARROW GUARD`, `SKELETAL STORM`], awakenedName: `OSSUARY`, awakeMoves: [`GRAVE SPIKE`, `BONE YARD`, `DEATHLESS FRAME`, `OSSUARY RISE`] },
+    { id: `demon`, name: `DEMON`, color: `#9e294b`, combatId: `dark`, baseMoves: [`HELLBOLT`, `DEMONIC GRIP`, `HORNED AEGIS`, `PITFALL`], awakenedName: `ARCHFIEND`, awakeMoves: [`ARCHFIEND CLAW`, `SIN EATER`, `INFERNAL ARMOR`, `DREAD SOVEREIGN`] },
+    { id: `curse`, name: `CURSE`, color: `#8863a8`, combatId: `mystic`, baseMoves: [`HEX NEEDLE`, `WITCHMARK`, `CURSED WARD`, `DOOM SCRIPT`], awakenedName: `HEX LORD`, awakeMoves: [`RUINED SIGIL`, `MALISON`, `WITCH KING'S VEIL`, `FINAL HEX`] },
+    { id: `nightmare`, name: `NIGHTMARE`, color: `#56506f`, combatId: `dream`, baseMoves: [`DREAD DART`, `NIGHT TERROR`, `SLEEPLESS VEIL`, `DARK DREAM`], awakenedName: `TERROR`, awakeMoves: [`FEAR SPIKE`, `PANIC WAVE`, `DREAD ARMOR`, `LUCID HORROR`] },
+    { id: `obsidian`, name: `OBSIDIAN`, color: `#59475f`, combatId: `crystal`, baseMoves: [`GLASS SHARD`, `BLACK PRISM`, `VOLCANIC GUARD`, `SHATTER PEAK`], awakenedName: `BLACKGLASS`, awakeMoves: [`RAZOR PRISM`, `SHARDSTORM`, `MIRROR OF NIGHT`, `BLACKGLASS NOVA`] },
+    { id: `plasma`, name: `PLASMA`, color: `#ff78c6`, combatId: `electric`, baseMoves: [`ION BOLT`, `PLASMA ARC`, `MAGNETIC SHELL`, `STARFALL`], awakenedName: `STARCORE`, awakeMoves: [`QUASAR LANCE`, `ION CYCLONE`, `STELLAR AEGIS`, `STARCORE COLLAPSE`] },
+    { id: `brimstone`, name: `BRIMSTONE`, color: `#d0a63f`, combatId: `poison`, baseMoves: [`SULFUR DART`, `BRIMSTONE MIST`, `YELLOWSTONE SKIN`, `SULFUR BOMB`], awakenedName: `SULFURIC`, awakeMoves: [`TOXIC CRYSTAL`, `ACID RAIN`, `CORROSIVE SHELL`, `SULFURIC SEA`] },
+    { id: `infernalwind`, name: `INFERNAL WIND`, color: `#dc754c`, combatId: `wind`, baseMoves: [`SCORCH GUST`, `FIRE WHIRL`, `UPDRAFT`, `ASH TORNADO`], awakenedName: `HELLSTORM`, awakeMoves: [`SCOURGE LANCE`, `BURNING WALL`, `PHOENIX STEP`, `HELLSTORM`] },
+    { id: `rot`, name: `ROT`, color: `#7d9145`, combatId: `poison`, baseMoves: [`BLIGHT SEED`, `SPORE CLOUD`, `ROTTEN SHELL`, `DECAY BLOOM`], awakenedName: `DECAY`, awakeMoves: [`BLIGHT SPEAR`, `MOLDEN EARTH`, `PUTRID BASTION`, `TOTAL DECAY`] },
+    { id: `phantom`, name: `PHANTOM`, color: `#a6a2c9`, combatId: `gas`, baseMoves: [`PHASE SHOT`, `HAUNTING FOG`, `VANISH`, `PHANTOM HOST`], awakenedName: `SPECTER`, awakeMoves: [`SPECTRAL BOLT`, `WRAITH CLOUD`, `GHOST WALK`, `SPECTER SWARM`] },
+    { id: `war`, name: `WAR`, color: `#a8443e`, combatId: `metal`, baseMoves: [`SIEGE BOLT`, `BATTLE CRY`, `IRON FORMATION`, `RED MARCH`], awakenedName: `CONQUEROR`, awakeMoves: [`CONQUEROR'S EDGE`, `BLOOD BANNER`, `WARPLATE`, `FINAL CAMPAIGN`] },
+    { id: `venom`, name: `VENOM`, color: `#86c443`, combatId: `poison`, baseMoves: [`FANG SHOT`, `VIPER NEST`, `SCALE GUARD`, `VENOM FLOOD`], awakenedName: `BASILISK`, awakeMoves: [`BASILISK GAZE`, `SERPENT SWARM`, `SCALED AEGIS`, `KING OF FANGS`] },
+    { id: `rift`, name: `RIFT`, color: `#6158dd`, combatId: `space`, baseMoves: [`TEAR SHOT`, `RIFT WELL`, `PHASE SKIN`, `SPACE SPLIT`], awakenedName: `FRACTURE`, awakeMoves: [`DIMENSIONAL LANCE`, `REALITY CRACK`, `FRACTAL SHIELD`, `WORLD FRACTURE`] },
+    { id: `chains`, name: `CHAINS`, color: `#b78356`, combatId: `metal`, baseMoves: [`CHAIN FLICK`, `IRON SNARE`, `LINKED GUARD`, `CHAINSTORM`], awakenedName: `HELLBOUND`, awakeMoves: [`SOUL SHACKLE`, `DRAG TO HELL`, `UNBREAKABLE LINKS`, `CHAINED ABYSS`] },
+    { id: `rage`, name: `RAGE`, color: `#ed3d32`, combatId: `blood`, baseMoves: [`FURY SHOT`, `RAGE WAVE`, `BERSERKER HIDE`, `WRATH`], awakenedName: `FURY`, awakeMoves: [`FRENZY BOLT`, `BLOOD FRENZY`, `FURIOUS HEART`, `PRIMAL RAMPAGE`] },
+    { id: `spirit`, name: `SPIRIT`, color: `#79d7ca`, combatId: `soul`, baseMoves: [`SPIRIT DART`, `ANCESTRAL CALL`, `SPIRIT VEIL`, `GREAT BEYOND`], awakenedName: `ANCESTRAL`, awakeMoves: [`ANCESTOR'S REACH`, `GHOST CHOIR`, `ANCESTRAL AEGIS`, `SPIRIT LEGION`] },
+    { id: `thorns`, name: `THORNS`, color: `#66a85a`, combatId: `nature`, baseMoves: [`BRAMBLE SHOT`, `THORN PATCH`, `BARKSKIN`, `BRIAR SURGE`], awakenedName: `BRIARHEART`, awakeMoves: [`BRIAR LANCE`, `WILD ENTANGLE`, `THORN CROWN`, `BRIARHEART DOMAIN`] },
+    { id: `famine`, name: `FAMINE`, color: `#b89c55`, combatId: `dark`, baseMoves: [`HUNGER ORB`, `WITHER FIELD`, `STARVATION VEIL`, `EMPTY FEAST`], awakenedName: `DEVOURER`, awakeMoves: [`DEVOURING BOLT`, `ENDLESS HUNGER`, `RAVENOUS HIDE`, `WORLD EATER`] },
+    { id: `eruption`, name: `ERUPTION`, color: `#ff8b38`, combatId: `fire`, baseMoves: [`MAGMA BURST`, `FAULT LINE`, `VOLCANIC SHELL`, `MOUNTAIN ROAR`], awakenedName: `CATACLYSM`, awakeMoves: [`TECTONIC SPEAR`, `FIRESTORM`, `MANTLE ARMOR`, `CATACLYSM`] },
+    { id: `abyssalflame`, name: `ABYSSAL FLAME`, color: `#5c4ba7`, combatId: `dark`, baseMoves: [`DARKFIRE BOLT`, `BLACK FLAME`, `VOID EMBER`, `ABYSS IGNITION`], awakenedName: `BLACKFLAME`, awakeMoves: [`NETHER LANCE`, `DARK SUN`, `VOID AEGIS`, `BLACKFLAME ECLIPSE`] },
+    { id: `relic`, name: `RELIC`, color: `#c7a86a`, combatId: `creation`, baseMoves: [`ANCIENT SEAL`, `RELIC FIELD`, `GOLDEN WARD`, `LOST EMPIRE`] },
+    { id: `dragon`, name: `DRAGON`, color: `#c9493b`, combatId: `fire`, baseMoves: [`WYRMFIRE`, `DRAGON'S BREATH`, `SCALED GUARD`, `SKYFALL`]},
+    { id: `plague`, name: `PLAGUE`, color: `#829645`, combatId: `poison`, baseMoves: [`PESTILENCE`, `PLAGUE CLOUD`, `VIRULENT VEIL`, `BLACK DEATH`] },
+    { id: `eclipse`, name: `ECLIPSE`, color: `#695271`, combatId: `light`, baseMoves: [`SHADOW RAY`, `DARKENING`, `UMBRA GUARD`, `TOTALITY`] },
+    { id: `titan`, name: `TITAN`, color: `#8e7964`, combatId: `metal`, baseMoves: [`TITAN FIST`, `QUAKE`, `STONE SKIN`, `COLOSSUS FALL`] },
+  ].map((element, index) => ({
+    ...element,
+    world: 3,
+    cost: element.id === `mathematics` ? 150 : 130 + index * 5,
+    moveCosts: [150 + index * 5, 160 + index * 5, 170 + index * 5, 180 + index * 5],
+  })),
   o = [
     `THE SUNKEN VESTIBULE`,
     `MOSS LANTERN HALL`,
@@ -623,7 +660,14 @@ var r = t(e(), 1),
       text: `+2% damage per hit in your streak, capped at +3% per level. Taking damage resets it.`,
     },
   ];
-a.push(...W2);
+a.push(...W2, ...W3);
+function elementAwakeningMaximum(e) {
+  return e?.nextAwakening
+    ? 2
+    : e?.awakeMoves || e?.forms
+      ? 1
+      : 0;
+}
 var ELEMENT_STAT_POINTS = {
   fire: [2, 5, 1, 4, 3],
   ice: [4, 2, 4, 2, 3],
@@ -675,6 +719,36 @@ var ELEMENT_STAT_POINTS = {
   order: [4, 3, 5, 1, 2],
   prism: [2, 4, 3, 4, 2],
   frost: [5, 2, 4, 2, 2],
+  hellfire: [3, 5, 2, 3, 2],
+  mathematics: [1, 5, 1, 5, 3],
+  ash: [3, 3, 4, 2, 3],
+  lava: [4, 5, 3, 1, 2],
+  soulflame: [3, 4, 3, 3, 2],
+  bone: [5, 2, 5, 1, 2],
+  demon: [3, 5, 2, 4, 1],
+  curse: [2, 4, 3, 4, 2],
+  nightmare: [3, 5, 2, 2, 3],
+  obsidian: [4, 3, 5, 1, 2],
+  plasma: [2, 4, 2, 5, 2],
+  brimstone: [3, 4, 4, 2, 2],
+  infernalwind: [2, 3, 2, 4, 4],
+  rot: [4, 3, 4, 2, 2],
+  phantom: [2, 3, 2, 4, 4],
+  war: [4, 4, 4, 2, 1],
+  venom: [2, 4, 2, 4, 3],
+  rift: [2, 5, 1, 3, 4],
+  chains: [4, 3, 5, 1, 2],
+  rage: [3, 5, 2, 4, 1],
+  spirit: [4, 2, 3, 3, 3],
+  thorns: [4, 3, 4, 2, 2],
+  famine: [3, 5, 2, 3, 2],
+  eruption: [3, 5, 3, 2, 2],
+  abyssalflame: [3, 5, 2, 3, 2],
+  relic: [4, 3, 4, 2, 2],
+  dragon: [4, 5, 3, 1, 2],
+  plague: [3, 4, 4, 2, 2],
+  eclipse: [2, 4, 2, 4, 3],
+  titan: [5, 3, 5, 1, 1],
 };
 function getElementStatPoints(e) {
   let values = e && ELEMENT_STAT_POINTS[e.id];
@@ -743,6 +817,36 @@ var ELEMENT_TRAITS = {
     order: [`defense`, `moveSpeed`],
     prism: [`attackSpeed`, `defense`],
     frost: [`attackSpeed`, `moveSpeed`],
+    hellfire: [`damage`, `defense`],
+    mathematics: [`attackSpeed`, `moveSpeed`],
+    ash: [`defense`, `attackSpeed`],
+    lava: [`damage`, `moveSpeed`],
+    soulflame: [`damage`, `defense`],
+    bone: [`defense`, `moveSpeed`],
+    demon: [`damage`, `defense`],
+    curse: [`attackSpeed`, `defense`],
+    nightmare: [`damage`, `moveSpeed`],
+    obsidian: [`defense`, `attackSpeed`],
+    plasma: [`attackSpeed`, `defense`],
+    brimstone: [`damage`, `moveSpeed`],
+    infernalwind: [`moveSpeed`, `defense`],
+    rot: [`damage`, `attackSpeed`],
+    phantom: [`moveSpeed`, `defense`],
+    war: [`damage`, `moveSpeed`],
+    venom: [`attackSpeed`, `defense`],
+    rift: [`moveSpeed`, `defense`],
+    chains: [`defense`, `attackSpeed`],
+    rage: [`damage`, `defense`],
+    spirit: [`defense`, `damage`],
+    thorns: [`defense`, `attackSpeed`],
+    famine: [`damage`, `moveSpeed`],
+    eruption: [`damage`, `defense`],
+    abyssalflame: [`damage`, `moveSpeed`],
+    relic: [`defense`, `attackSpeed`],
+    dragon: [`damage`, `defense`],
+    plague: [`damage`, `moveSpeed`],
+    eclipse: [`attackSpeed`, `defense`],
+    titan: [`defense`, `moveSpeed`],
   },
   ELEMENT_TRAIT_LABELS = {
     damage: `DAMAGE`,
@@ -1866,7 +1970,7 @@ function v(e, t) {
     y = (e, t, n) => Math.max(t, Math.min(n, e));
   n.abilityTimers[t] =
     (r.id === `math` && t === 0
-      ? 0.5
+      ? 18
       : [5, 8, 12, 16][t] *
         (c ? 1.25 : 1) *
         n.attackSpeed *
@@ -2036,109 +2140,61 @@ function v(e, t) {
     return;
   if (r.id === `math`) {
     if (t === 0) {
-      let target =
-          e.mathPrisonTargetId == null
-            ? u
-            : e.enemies().find((enemy) => enemy.id === e.mathPrisonTargetId) ||
-              u,
-        center = target || a,
-        targetAngle = target ? Math.atan2(center.y - a.y, center.x - a.x) : f,
-        scale = e.mathPrisonScale ?? 1,
-        width = Math.max(100, Math.min(e.w, e.h) * 0.42) * scale,
-        height = width * Math.sqrt(2),
-        turn = e.mathPrisonTurn || 0,
-        angle = targetAngle + Math.PI / 2 + turn,
-        cosine = Math.cos(targetAngle + turn),
-        sine = Math.sin(targetAngle + turn);
-      ((e.mathPrisonTargetId = target?.id ?? null),
-        (e.mathPrisonScale = scale * 0.5),
-        (e.mathPrisonTurn = (turn + Math.PI / 4) % (Math.PI * 2)));
+      n.mathImaginaryTime = 10;
       e.effect({
-        kind: `mathPrison`,
-        x: center.x,
-        y: center.y,
-        width,
-        height,
-        angle,
-        color: o,
-        duration: 1.6,
-      });
-      for (let enemy of e.enemies()) {
-        let dx = enemy.x - center.x,
-          dy = enemy.y - center.y,
-          forward = dx * cosine + dy * sine,
-          side = -dx * sine + dy * cosine;
-        if (
-          Math.abs(forward) > height / 2 + enemy.r ||
-          Math.abs(side) > width / 2 + enemy.r
-        )
-          continue;
-        enemy.stun = Math.max(enemy.stun || 0, 0.48);
-      }
-      return;
-    }
-    if (t === 1) {
-      let enemies = [...e.enemies()];
-      for (let enemy of enemies) {
-        enemy.pause = Math.max(enemy.pause || 0, 0.55);
-        for (let index = 0; index < 3; index++)
-          e.effect({
-            kind: `mathSpin`,
-            x: enemy.x,
-            y: enemy.y,
-            radius: enemy.r + 18,
-            angle: (index * Math.PI * 2) / 3,
-            color: o,
-            key: p,
-            label: m,
-            duration: 0.55,
-          });
-      }
-      e.after(0.55, () => {
-        for (let enemy of enemies)
-          !enemy.dead && e.hitEnemy(enemy, enemy.hp + 1, r.id, t, c);
-      });
-      return;
-    }
-    if (t === 2) {
-      for (let enemy of e.enemies()) {
-        let dx = enemy.x - a.x,
-          dy = enemy.y - a.y,
-          distance = Math.hypot(dx, dy),
-          direction = Math.atan2(dy, dx),
-          difference = Math.atan2(
-            Math.sin(direction - f),
-            Math.cos(direction - f),
-          );
-        if (distance > 360 + enemy.r || Math.abs(difference) > Math.PI / 2)
-          continue;
-        enemy.x = Math.max(
-          20,
-          Math.min(e.w - 20, a.x + Math.cos(f) * distance),
-        );
-        enemy.y = Math.max(
-          20,
-          Math.min(e.h - 20, a.y + Math.sin(f) * distance),
-        );
-        enemy.stun = Math.max(enemy.stun || 0, 0.55);
-        e.hitEnemy(enemy, v(140), r.id, t, c);
-      }
-      e.effect({
-        kind: `mathNuke`,
+        kind: `area`,
         x: a.x,
         y: a.y,
-        radius: 360,
-        angle: f,
+        radius: 54,
         color: o,
         key: p,
         label: m,
-        duration: 0.7,
+        duration: 1,
       });
+      e.addLog(`IMAGINARY ZONE`, `You are immune to all damage for 10 seconds.`);
+      e.emit();
+      return;
+    }
+    if (t === 1) {
+      let enemies = e.enemies(),
+        damage = Math.max(180, ...enemies.map((enemy) => enemy.hp + 1));
+      for (let index = -1; index <= 1; index++)
+        C(f + index * 0.16, {
+          speed: 340,
+          radius: 19,
+          damage: v(damage),
+          style: `ring`,
+          homing: !0,
+          bounce: Math.max(1, enemies.length),
+          splash: 105,
+          life: 7,
+        });
+      e.addLog(`E^(I*PI) CIRCLES`, `Three giant circles ricochet through the room.`);
+      return;
+    }
+    if (t === 2) {
+      n.mathFactorialTime = 10;
+      for (let shot of n.shots) e.enchantMathProjectile(shot);
+      e.effect({
+        kind: `area`,
+        x: a.x,
+        y: a.y,
+        radius: 76,
+        color: o,
+        key: p,
+        label: m,
+        duration: 0.8,
+      });
+      e.addLog(`FACTORIAL`, `Projectiles ricochet, accelerate, and grow stronger for 10 seconds.`);
+      e.emit();
       return;
     }
     if (t === 3) {
       e.mathCreationReady = !0;
-      e.addLog(`MATHEMATICAL CREATION`, `Press 1, 2, or 3 to choose a result.`);
+      e.addLog(
+        `EPICYCLE BRUSH`,
+        `1 Orbital · 2 Rose · 3 Spiral · 4 Grand Epicycle.`,
+      );
       e.emit();
       return;
     }
@@ -3856,6 +3912,24 @@ function x(e) {
     t.restore();
   }
   let d = i.player;
+  if (i.mathImaginaryTime > 0) {
+    t.save();
+    t.globalAlpha = 0.55 + Math.sin(performance.now() / 90) * 0.12;
+    t.strokeStyle = `#72e6d0`;
+    t.lineWidth = 3;
+    t.shadowColor = `#72e6d0`;
+    t.shadowBlur = 18;
+    t.beginPath();
+    t.arc(
+      d.x,
+      d.y,
+      d.r + 8 + Math.sin(performance.now() / 120) * 3,
+      0,
+      Math.PI * 2,
+    );
+    t.stroke();
+    t.restore();
+  }
   (i.invuln > 0 && Math.floor(o / 90) % 2 == 0 && (t.globalAlpha = 0.45),
     t.save(),
     (t.shadowColor = l),
@@ -3912,23 +3986,27 @@ function x(e) {
     t.restore());
 }
 var S = `elemental-descent-profile-v1`,
-  C = a.filter((e) => e.world !== 2 && (e.awakeMoves || e.forms)),
+  C = a.filter((e) => (e.world || 1) === 1 && (e.awakeMoves || e.forms)),
   w = (e, t, n) => Math.max(t, Math.min(n, e)),
   T = (e, t) => Math.hypot(e.x - t.x, e.y - t.y),
   E = 1,
   D = () => ({
     fragments: 12,
     aquaticFragments: 0,
+    infernalFragments: 0,
     unlocked: [],
     awakened: [],
+    awakeningLevels: {},
     moves: {},
     forms: {},
     equipped: null,
     world2Equipped: null,
+    world3Equipped: null,
     world: 1,
     bestDepth: 1,
     world1Depth: 1,
     world2Depth: 1,
+    world3Depth: 1,
     upgrades: {},
     colorwayUnlocked: !1,
     colorway: null,
@@ -3988,21 +4066,35 @@ function k() {
       (r.aquaticFragments = Number.isFinite(t?.aquaticFragments)
         ? Math.max(0, Math.floor(t.aquaticFragments))
         : 0),
+      (r.infernalFragments = Number.isFinite(t?.infernalFragments)
+        ? Math.max(0, Math.floor(t.infernalFragments))
+        : 0),
       (r.unlocked = Array.isArray(t?.unlocked)
         ? t.unlocked.map(migrateElementId).filter((e) => n.has(e))
         : []),
       (r.awakened = Array.isArray(t?.awakened)
         ? t.awakened.filter((e) =>
-            a.some((t) => t.id === e && (t.awakeMoves || t.forms)),
+            a.some((t) => t.id === e && (t.awakeMoves || t.forms || t.nextAwakening)),
           )
         : []));
     for (let e of a) {
+      let level = t?.awakeningLevels?.[e.id];
+      if (Number.isInteger(level) && level > 0 && (e.awakeMoves || e.forms || e.nextAwakening))
+        r.awakeningLevels[e.id] = Math.min(
+          e.nextAwakening ? 2 : 1,
+          level,
+        );
+      else if (r.awakened.includes(e.id)) r.awakeningLevels[e.id] = 1;
+    }
+    for (let e of a) {
       let n = e.forms
         ? Object.keys(e.forms).map((t) => `${e.id}:${t}`)
-        : [e.id];
+        : e.nextAwakening
+          ? [e.id, `${e.id}:agony`]
+          : [e.id];
       for (let i of n) {
         let n = t?.moves?.[i];
-        (e.awakeMoves || e.forms) &&
+        (e.awakeMoves || e.forms || e.nextAwakening) &&
           Array.isArray(n) &&
           (r.moves[i] = [0, 1, 2, 3].map((e) => !!n[e]));
       }
@@ -4021,18 +4113,31 @@ function k() {
       (r.world2Depth = Number.isInteger(t?.world2Depth)
         ? Math.max(1, t.world2Depth)
         : 1),
+      (r.world3Depth = Number.isInteger(t?.world3Depth)
+        ? Math.max(1, t.world3Depth)
+        : 1),
       (r.upgrades = loadSharedUpgrades(t)),
-      (r.world = t?.world === 2 && r.bestDepth >= 50 ? 2 : 1),
+      (r.world =
+        t?.world === 3 && r.world2Depth >= 50
+          ? 3
+          : t?.world === 2 && r.bestDepth >= 50
+            ? 2
+            : 1),
       (r.equipped =
         r.unlocked.includes(migrateElementId(t?.equipped)) &&
-        a.some((e) => e.id === migrateElementId(t.equipped))
+        a.some((e) => e.id === migrateElementId(t.equipped) && (e.world || 1) === 1)
           ? migrateElementId(t.equipped)
-          : (r.unlocked.find((e) => a.some((n) => n.id === e)) ?? null)),
+          : (r.unlocked.find((e) => a.some((n) => n.id === e && (n.world || 1) === 1)) ?? null)),
       (r.world2Equipped =
         r.unlocked.includes(migrateElementId(t?.world2Equipped)) &&
-        a.some((e) => e.id === migrateElementId(t.world2Equipped))
+        a.some((e) => e.id === migrateElementId(t.world2Equipped) && e.world === 2)
           ? migrateElementId(t.world2Equipped)
-          : (r.unlocked.find((e) => a.some((n) => n.id === e)) ?? null)),
+          : (r.unlocked.find((e) => a.some((n) => n.id === e && n.world === 2)) ?? null)),
+      (r.world3Equipped =
+        r.unlocked.includes(migrateElementId(t?.world3Equipped)) &&
+        a.some((e) => e.id === migrateElementId(t.world3Equipped) && e.world === 3)
+          ? migrateElementId(t.world3Equipped)
+          : (r.unlocked.find((e) => a.some((n) => n.id === e && n.world === 3)) ?? null)),
       (r.colorwayUnlocked = !!t?.colorwayUnlocked),
       (r.colorway =
         r.colorwayUnlocked && s.some((e) => e.id === t?.colorway)
@@ -4049,6 +4154,8 @@ function A() {
     room: 1,
     world: 1,
     worldUnlocked: !1,
+    world2Unlocked: !1,
+    world3Unlocked: !1,
     elementListWorld: 1,
     roomName: o[0],
     roomStatus: `CLEAR THE ROOM`,
@@ -4057,6 +4164,7 @@ function A() {
     fragments: 0,
     world1Fragments: 0,
     world2Fragments: 0,
+    world3Fragments: 0,
     score: 0,
     combo: 0,
     element: null,
@@ -4130,12 +4238,13 @@ var j = class {
         (this.mathPrisonScale = 1),
         (this.mathPrisonTargetId = null),
         (this.mathPrisonTurn = 0),
-        (this.mathShotUntil = 0),
         (this.st = {
           room:
-            this.profile.world === 2
-              ? this.profile.world2Depth
-              : this.profile.world1Depth,
+            this.profile.world === 3
+              ? this.profile.world3Depth
+              : this.profile.world === 2
+                ? this.profile.world2Depth
+                : this.profile.world1Depth,
           time: 0,
           health: baseHealth,
           maxHealth: baseHealth,
@@ -4196,6 +4305,8 @@ var j = class {
           shield: 0,
           reflect: 0,
           invuln: 0,
+          mathImaginaryTime: 0,
+          mathFactorialTime: 0,
           status: { slow: 0, root: 0, stun: 0, poison: 0, glitch: 0 },
           roomCleared: !1,
           gateOpen: !1,
@@ -4256,24 +4367,35 @@ var j = class {
       } catch {}
     }
     fragments() {
-      return this.profile.world === 2
-        ? this.profile.aquaticFragments
-        : this.profile.fragments;
+      return this.profile.world === 3
+        ? this.profile.infernalFragments
+        : this.profile.world === 2
+          ? this.profile.aquaticFragments
+          : this.profile.fragments;
     }
     elementFragments(e) {
-      return (e.world || 1) === 2
-        ? this.profile.aquaticFragments
-        : this.profile.fragments;
+      return e.world === 3
+        ? this.profile.infernalFragments
+        : e.world === 2
+          ? this.profile.aquaticFragments
+          : this.profile.fragments;
     }
     spendElementFragments(e, t) {
-      (e.world || 1) === 2
-        ? (this.profile.aquaticFragments -= t)
-        : (this.profile.fragments -= t);
+      e.world === 3
+        ? (this.profile.infernalFragments -= t)
+        : e.world === 2
+          ? (this.profile.aquaticFragments -= t)
+          : (this.profile.fragments -= t);
     }
     setWorld(e) {
-      if (e !== 1 && e !== 2) return;
+      if (e !== 1 && e !== 2 && e !== 3) return;
       if (e === 2 && this.profile.bestDepth < 50) {
         (this.addLog(`WORLD LOCKED`, `Reach World 1 depth 50 to unlock World 2.`),
+          this.emit());
+        return;
+      }
+      if (e === 3 && this.profile.world2Depth < 50) {
+        (this.addLog(`WORLD LOCKED`, `Reach World 2 depth 50 to unlock World 3.`),
           this.emit());
         return;
       }
@@ -4284,15 +4406,28 @@ var j = class {
         this.resumeSavedDepth());
     }
     setElementListWorld(e) {
-      if (e !== 1 && e !== 2) return;
+      if (e !== 1 && e !== 2 && e !== 3) return;
       if (e === 2 && this.profile.bestDepth < 50) return;
+      if (e === 3 && this.profile.world2Depth < 50) return;
       ((this.elementListWorld = e), this.emit());
     }
     element() {
-      let e = this.profile.world === 2
-        ? this.profile.world2Equipped
-        : this.profile.equipped;
+      let e =
+        this.profile.world === 3
+          ? this.profile.world3Equipped
+          : this.profile.world === 2
+            ? this.profile.world2Equipped
+            : this.profile.equipped;
       return a.find((t) => t.id === e) || null;
+    }
+    awakeningLevel(e) {
+      return e
+        ? Math.min(
+            e.nextAwakening ? 2 : 1,
+            this.profile.awakeningLevels[e.id] ||
+              (this.profile.awakened.includes(e.id) ? 1 : 0),
+          )
+        : 0;
     }
     elementTraitMultiplier(e) {
       let t = this.element(),
@@ -4300,7 +4435,7 @@ var j = class {
         r = 1;
       if (n) {
         let i =
-          this.profile.awakened.includes(t.id) || !(t.awakeMoves || t.forms)
+          this.awakeningLevel(t) > 0 || !(t.awakeMoves || t.forms || t.nextAwakening)
             ? 1.2
             : 1.1;
         r *= n[0] === e ? i : n[1] === e ? 0.9 : 1;
@@ -4315,7 +4450,7 @@ var j = class {
     elementTraitDetails(e) {
       return getElementTraitDetails(
         e,
-        e && this.profile.awakened.includes(e.id),
+        e && this.awakeningLevel(e) > 0,
       );
     }
     colorway() {
@@ -4335,12 +4470,13 @@ var j = class {
     }
     elementName(e) {
       return e
-        ? (this.profile.awakened.includes(e.id) && this.awakening(e)?.name) ||
+        ? (this.awakeningLevel(e) > 0 && this.awakening(e)?.name) ||
             e.name
         : `NONE`;
     }
     awakening(e) {
-      if (!e || !this.profile.awakened.includes(e.id)) return null;
+      let level = this.awakeningLevel(e);
+      if (!e || level === 0) return null;
       if (e.forms) {
         let t = this.profile.forms[e.id],
           n = t ? e.forms[t] : null;
@@ -4354,6 +4490,14 @@ var j = class {
             }
           : null;
       }
+      if (e.nextAwakening && level >= 2)
+        return {
+          key: `${e.id}:agony`,
+          form: `agony`,
+          name: e.nextAwakening.name,
+          moves: e.nextAwakening.moves,
+          costs: e.nextAwakening.costs,
+        };
       return e.awakeMoves
         ? {
             key: e.id,
@@ -4371,7 +4515,8 @@ var j = class {
     }
     selectElement(e) {
       let t = a.find((t) => t.id === e);
-      if ((t?.world || 1) === 2 && this.profile.bestDepth < 50) return;
+      if (t?.world === 2 && this.profile.bestDepth < 50) return;
+      if (t?.world === 3 && this.profile.world2Depth < 50) return;
       if (t) {
         if (this.profile.unlocked.includes(t.id))
           this.addLog(
@@ -4389,9 +4534,11 @@ var j = class {
             (this.profile.moves[t.id] = [!1, !1, !1, !1]),
             this.addLog(`ELEMENT UNLOCKED`, `${t.name} joins your circle.`));
         }
-        (this.profile.world === 2
-          ? (this.profile.world2Equipped = t.id)
-          : (this.profile.equipped = t.id),
+        (t.world === 3
+          ? (this.profile.world3Equipped = t.id)
+          : t.world === 2
+            ? (this.profile.world2Equipped = t.id)
+            : (this.profile.equipped = t.id),
           this.applyElementStatPoints(),
           (this.mathCreationReady = !1),
           (this.mathPrisonScale = 1),
@@ -4466,10 +4613,13 @@ var j = class {
         ((this.upgradeDetailsOpen = !this.upgradeDetailsOpen), this.emit());
         return;
       }
-      if (this.element()?.id === `math` && [`1`, `2`, `3`].includes(e)) {
+      if (
+        (this.element()?.id === `math` || this.element()?.combatId === `math`) &&
+        [`1`, `2`, `3`, `4`].includes(e)
+      ) {
         if (this.mathCreationReady) this.mathCreation(Number(e));
         else {
-          this.addLog(`MATHEMATICAL CREATION`, `Cast V to choose 1, 2, or 3.`);
+          this.addLog(`EPICYCLE BRUSH`, `Cast V first, then choose 1, 2, 3, or 4.`);
           this.emit();
         }
         return;
@@ -4497,39 +4647,89 @@ var j = class {
       )
         return;
       this.mathCreationReady = !1;
-      let enemies = this.enemies();
+      let hero = this.st.player,
+        color = this.element()?.color || `#72e6d0`,
+        damage = (amount) =>
+          amount * this.st.damageBoost * this.st.abilityBoost;
       if (e === 1) {
-        enemies
-          .sort((a, b) => T(this.st.player, a) - T(this.st.player, b))
-          .slice(0, 3)
-          .forEach((enemy) =>
-            this.hitEnemy(enemy, enemy.hp + 1, `math`, 3, !1),
-          );
-        this.addLog(`SOLVE FOR X`, `Up to three enemies erased.`);
-      } else if (e === 2) {
-        for (let enemy of enemies) {
-          enemy.hp = 1;
-          this.effect({
-            kind: `area`,
-            x: enemy.x,
-            y: enemy.y,
-            radius: enemy.r + 20,
-            color: `#77e4d0`,
-            key: `2`,
-            label: `MATHEMATICAL DOMAIN`,
-            duration: 0.6,
+        for (let index = 0; index < 6; index++) {
+          let angle = (index / 6) * Math.PI * 2;
+          this.st.blades.push({
+            angle,
+            color,
+            damage: damage(34),
+            elementId: `math`,
+            awakened: !1,
+            life: 8,
+            orbit: 88,
+            cool: 0,
+            x: hero.x + Math.cos(angle) * 88,
+            y: hero.y + Math.sin(angle) * 88,
           });
         }
-        this.addLog(
-          `MATHEMATICAL DOMAIN`,
-          `Every foe is reduced to 1 vitality.`,
-        );
+        this.addLog(`ORBITAL BRUSH`, `Six damaging circles orbit you for 8 seconds.`);
+      } else if (e === 2) {
+        for (let index = 0; index < 12; index++) {
+          let angle = (index / 12) * Math.PI * 2;
+          this.addShot({
+            x: hero.x,
+            y: hero.y,
+            vx: Math.cos(angle) * 410,
+            vy: Math.sin(angle) * 410,
+            r: 10,
+            damage: damage(32),
+            color,
+            elementId: `math`,
+            index: 3,
+            awakened: !1,
+            pierce: 1,
+            style: `ring`,
+            life: 3,
+          });
+        }
+        this.addLog(`ROSE CURVE`, `Twelve circles sweep outward in every direction.`);
       } else if (e === 3) {
-        this.mathShotUntil = performance.now() + 8000;
-        this.addLog(
-          `!`,
-          `Six shots per volley for 8 seconds — or 24 when Trickshot procs.`,
-        );
+        let target = this.nearestEnemy(),
+          aim = target
+            ? Math.atan2(target.y - hero.y, target.x - hero.x)
+            : Math.atan2(this.aim.y - hero.y, this.aim.x - hero.x);
+        for (let index = -3; index <= 3; index++) {
+          let angle = aim + index * 0.13;
+          this.addShot({
+            x: hero.x,
+            y: hero.y,
+            vx: Math.cos(angle) * 340,
+            vy: Math.sin(angle) * 340,
+            r: 11,
+            damage: damage(38),
+            color,
+            elementId: `math`,
+            index: 3,
+            awakened: !1,
+            pierce: 2,
+            homing: !0,
+            curve: index % 2 === 0 ? 1.1 : -1.1,
+            style: `ring`,
+            life: 4,
+          });
+        }
+        this.addLog(`SPIRAL TRACE`, `Seven curved circles home toward enemies.`);
+      } else if (e === 4) {
+        let radius = Math.max(this.w, this.h);
+        for (let enemy of this.enemies())
+          this.hitEnemy(enemy, damage(95), `math`, 3, !1);
+        this.effect({
+          kind: `mathNuke`,
+          x: hero.x,
+          y: hero.y,
+          radius,
+          angle: 0,
+          color,
+          key: `V`,
+          label: `GRAND EPICYCLE`,
+          duration: 0.9,
+        });
+        this.addLog(`GRAND EPICYCLE`, `A sweeping circle strikes every enemy.`);
       } else {
         this.mathCreationReady = !0;
         return;
@@ -4573,7 +4773,20 @@ var j = class {
       return e;
     }
     addShot(e) {
-      this.st.shots.push({ life: 3, hits: [], ...e, id: E++ });
+      let shot = { life: 3, hits: [], ...e, id: E++ };
+      this.st.mathFactorialTime > 0 && this.enchantMathProjectile(shot);
+      this.st.shots.push(shot);
+    }
+    enchantMathProjectile(e) {
+      if (e.factorial) return;
+      ((e.factorial = !0),
+        (e.factorialAge = 0),
+        (e.factorialTime = Math.min(10, this.st.mathFactorialTime)),
+        (e.factorialBounces = 10),
+        (e.factorialBaseDamage = e.damage),
+        (e.factorialBaseAccel = e.accel || 0),
+        (e.accel = Math.max(e.factorialBaseAccel, 150)),
+        (e.life = Math.max(e.life || 0, 10)));
     }
     addPool(e) {
       this.st.pools.push({ life: 2, r: 70, dps: 14, ...e, id: E++ });
@@ -4669,7 +4882,11 @@ var j = class {
     }
     hurtPlayer(e, t = !1) {
       let n = this.st;
-      if (!(e <= 0 || this.over) && !(n.invuln > 0 && !t)) {
+      if (
+        !(e <= 0 || this.over) &&
+        !(n.invuln > 0 && !t) &&
+        n.mathImaginaryTime <= 0
+      ) {
         if (Math.random() < n.evasion) {
           ((n.invuln = 0.25),
             this.burst(n.player.x, n.player.y, `#c9a86a`, 8));
@@ -4871,16 +5088,28 @@ var j = class {
           n ? `AWAKENED BOSS DOWN` : r ? `MINIBOSS DOWN` : `FOE DOWN`,
           `Drops ${i} ${i === 1 ? `fragment` : `fragments`}.`,
         ),
-        n && t.bossElement && !this.profile.awakened.includes(t.bossElement))
+        n &&
+        t.bossElement &&
+        this.awakeningLevel(a.find((element) => element.id === t.bossElement)) <
+          elementAwakeningMaximum(
+            a.find((element) => element.id === t.bossElement),
+          ))
       ) {
-        let e = a.find((e) => e.id === t.bossElement);
-        (this.profile.awakened.push(e.id),
+        let e = a.find((e) => e.id === t.bossElement),
+          level = this.awakeningLevel(e) + 1,
+          name =
+            level === 1
+              ? e.awakenedName || e.forms?.life?.name
+              : e.nextAwakening.name;
+        (this.profile.awakeningLevels[e.id] = level,
+          !this.profile.awakened.includes(e.id) &&
+            this.profile.awakened.push(e.id),
           this.saveProfile(),
           this.addLog(
             `ELEMENT AWAKENED`,
             e.forms
               ? `${e.name} awakening unlocked — choose life or death.`
-              : `${e.awakenedName} moves are now for sale.`,
+              : `${name} moves are now for sale.`,
           ));
       }
     }
@@ -4954,21 +5183,9 @@ var j = class {
       else if (t.id === `metal`) o(0, 530, 10, 33, 4);
       else if (t.id === `blood`) (o(0, 400, 7, 32), this.hurtPlayer(1));
       else if (t.id === `time`) o(0, 430, 7, 27, 1);
-      else if (t.id === `math`) {
-        let mathBurst = this.mathShotUntil > performance.now(),
-          count = mathBurst ? (Math.random() < e.trickshot ? 24 : 6) : 3,
-          angleStep = count > 6 ? 0.65 / (count - 1) : 0.13;
-        for (let shot = 0; shot < count; shot++)
-          o(
-            (shot - (count - 1) / 2) * angleStep,
-            500,
-            5,
-            16,
-            0,
-            {},
-            !mathBurst,
-          );
-      } else if (t.id === `digital` && n) {
+      else if (t.id === `math`)
+        [-0.13, 0, 0.13].forEach((angle) => o(angle, 500, 5, 16));
+      else if (t.id === `digital` && n) {
         for (let n of this.enemies()) {
           let a = (n.x - r.x) * Math.cos(i) + (n.y - r.y) * Math.sin(i),
             o = Math.abs((n.x - r.x) * Math.sin(i) - (n.y - r.y) * Math.cos(i));
@@ -5260,7 +5477,11 @@ var j = class {
       let e = this.st,
         { w: t, h: n } = this;
       let depthField =
-        this.profile.world === 2 ? `world2Depth` : `world1Depth`;
+        this.profile.world === 3
+          ? `world3Depth`
+          : this.profile.world === 2
+            ? `world2Depth`
+            : `world1Depth`;
       if (
         this.profile[depthField] !== e.room ||
         (this.profile.world === 1 && e.room > this.profile.bestDepth)
@@ -5294,13 +5515,16 @@ var j = class {
         (this.history = [{ x: t / 2, y: n / 2, t: e.time }]));
       let r = e.room % 10 == 0,
         i = !r && e.room % 5 == 0,
-        s = (this.profile.world === 2
-          ? a.filter((e) => e.world === 2 && (e.awakeMoves || e.forms))
-          : C).filter((e) => !this.profile.awakened.includes(e.id)),
-        c =
-          this.profile.world === 2
-            ? a.filter((e) => e.world === 2 && (e.awakeMoves || e.forms))
-            : C;
+        elementWorld = this.profile.world,
+        c = a.filter(
+          (element) =>
+            (element.world || 1) === elementWorld &&
+            elementAwakeningMaximum(element) > 0,
+        ),
+        s = c.filter(
+          (element) =>
+            this.awakeningLevel(element) < elementAwakeningMaximum(element),
+        );
       e.bossElement = r
         ? (s.length ? s : c)[Math.floor(Math.random() * (s.length || c.length))]
             ?.id || null
@@ -5382,7 +5606,9 @@ var j = class {
             ? this.st.bossElement
             : this.profile.world === 2
               ? `water`
-              : null,
+              : this.profile.world === 3
+                ? `hellfire`
+                : null,
         hit: 0,
         fireTimer: e === `enemy` ? 0 : 1.2 + Math.random(),
         burn: 0,
@@ -5483,7 +5709,9 @@ var j = class {
       t.regeneration > 0 && this.heal(t.regeneration * e);
       (t.status.poison > 0 && this.hurtPlayer(7 * e, !0),
         (t.invuln = Math.max(0, t.invuln - e)),
-        (t.rage = Math.max(0, t.rage - e)));
+        (t.rage = Math.max(0, t.rage - e)),
+        (t.mathImaginaryTime = Math.max(0, t.mathImaginaryTime - e)),
+        (t.mathFactorialTime = Math.max(0, t.mathFactorialTime - e)));
       let a = [];
       for (let n of t.delayed) ((n.t -= e), n.t <= 0 && a.push(n));
       t.delayed = t.delayed.filter((e) => e.t > 0);
@@ -5550,9 +5778,11 @@ var j = class {
         if (a.type === `fragment`) {
           ((a.spin += e * 3),
             T(i, a) < i.r + a.r + t.magnet &&
-              (this.profile.world === 2
-                ? (this.profile.aquaticFragments += a.value)
-                : (this.profile.fragments += a.value),
+              (this.profile.world === 3
+                ? (this.profile.infernalFragments += a.value)
+                : this.profile.world === 2
+                  ? (this.profile.aquaticFragments += a.value)
+                  : (this.profile.fragments += a.value),
               this.saveProfile(),
               this.burst(a.x, a.y, `#b78aff`, 10),
               this.addLog(
@@ -5641,6 +5871,15 @@ var j = class {
       t.mines = t.mines.filter((e) => !e.dead);
       for (let n of t.shots) {
         if (n.dead) continue;
+        if (n.factorial && n.factorialTime > 0) {
+          let activeTime = Math.min(e, n.factorialTime);
+          n.factorialTime -= activeTime;
+          n.factorialAge = Math.min(10, n.factorialAge + activeTime);
+          n.damage = n.factorialBaseDamage * (1 + n.factorialAge * 0.3);
+          n.accel = Math.max(n.factorialBaseAccel, 150);
+        } else if (n.factorial && n.accel !== n.factorialBaseAccel) {
+          n.accel = n.factorialBaseAccel;
+        }
         let r = Math.hypot(n.vx, n.vy),
           a = n.returnToPlayer && n.life < 2.2;
         if (n.homing || a) {
@@ -5706,7 +5945,7 @@ var j = class {
               n.stun && (e.stun = Math.max(e.stun, n.stun)),
               n.splash && this.explodeShot(n),
               n.split && this.shatterShot(n),
-              n.bounce > 0)
+              n.bounce > 0 || (n.factorialTime > 0 && n.factorialBounces > 0))
             ) {
               let e = t.entities
                 .filter(
@@ -5719,7 +5958,7 @@ var j = class {
                     Math.hypot(t.x - n.x, t.y - n.y),
                 )[0];
               if (e) {
-                --n.bounce;
+                n.bounce > 0 ? --n.bounce : --n.factorialBounces;
                 let t = Math.atan2(e.y - n.y, e.x - n.x);
                 ((n.vx = Math.cos(t) * Math.max(r, 300)),
                   (n.vy = Math.sin(t) * Math.max(r, 300)),
@@ -5823,9 +6062,11 @@ var j = class {
         for (let e of t.entities)
           e.type !== `fragment` ||
             e.dead ||
-            (this.profile.world === 2
-              ? (this.profile.aquaticFragments += e.value)
-              : (this.profile.fragments += e.value),
+            (this.profile.world === 3
+              ? (this.profile.infernalFragments += e.value)
+              : this.profile.world === 2
+                ? (this.profile.aquaticFragments += e.value)
+                : (this.profile.fragments += e.value),
               (e.dead = !0));
         ((t.upgradeChoices = pickUpgradeChoices(t.upgrades)),
           this.saveProfile(),
@@ -5864,11 +6105,16 @@ var j = class {
         maxHealth: e.maxHealth,
         world: this.profile.world,
         worldUnlocked: this.profile.bestDepth >= 50,
+        world2Unlocked: this.profile.bestDepth >= 50,
+        world3Unlocked: this.profile.world2Depth >= 50,
         elementListWorld: this.elementListWorld,
         bestDepth: this.profile.bestDepth,
+        world2Depth: this.profile.world2Depth,
+        world3Depth: this.profile.world3Depth,
         fragments: this.fragments(),
         world1Fragments: this.profile.fragments,
         world2Fragments: this.profile.aquaticFragments,
+        world3Fragments: this.profile.infernalFragments,
         score: e.score,
         combo: e.combo,
         element: t
@@ -5877,12 +6123,14 @@ var j = class {
               name: this.elementName(t),
               color: t.color,
               stats: getElementStatPoints(t),
-              awakened: this.profile.awakened.includes(t.id),
-              hasAwakening: !!(t.awakeMoves || t.forms),
+              awakened: this.awakeningLevel(t) > 0,
+              hasAwakening: elementAwakeningMaximum(t) > 0,
+              awakeningLevel: this.awakeningLevel(t),
+              awakeningMaximum: elementAwakeningMaximum(t),
               traits: this.elementTraitDetails(t),
               form: this.profile.forms[t.id] || null,
               forms:
-                t.forms && this.profile.awakened.includes(t.id)
+                t.forms && this.awakeningLevel(t) > 0
                   ? Object.entries(t.forms).map(([e, t]) => ({
                       id: e,
                       name: t.name,
@@ -5896,23 +6144,30 @@ var j = class {
           color: e.color,
           stats: getElementStatPoints(e),
           cost: e.cost,
-          currencyLabel: (e.world || 1) === 2 ? `AQUA` : `FRAG`,
+          currencyLabel:
+            e.world === 3 ? `INFERNAL` : e.world === 2 ? `AQUA` : `FRAG`,
           currencyBalance:
-            (e.world || 1) === 2
-              ? this.profile.aquaticFragments
-              : this.profile.fragments,
+            e.world === 3
+              ? this.profile.infernalFragments
+              : e.world === 2
+                ? this.profile.aquaticFragments
+                : this.profile.fragments,
           traits: this.elementTraitDetails(e),
           unlocked: this.profile.unlocked.includes(e.id),
           equipped:
-            (this.profile.world === 2
-              ? this.profile.world2Equipped
-              : this.profile.equipped) === e.id,
-          awakened: this.profile.awakened.includes(e.id),
+            (e.world === 3
+              ? this.profile.world3Equipped
+              : e.world === 2
+                ? this.profile.world2Equipped
+                : this.profile.equipped) === e.id,
+          awakened: this.awakeningLevel(e) > 0,
+          awakeningLevel: this.awakeningLevel(e),
+          awakeningMaximum: elementAwakeningMaximum(e),
         })),
         moves: i.map((n, r) => {
           let i = this.awakening(t),
             a = !!(i && this.profile.moves[i.key]?.[r]),
-            o = !!(t && this.profile.awakened.includes(t.id)),
+            o = !!(t && this.awakeningLevel(t) > 0),
             s = !!(t?.forms && o && !i);
           return {
             key: n.toUpperCase(),
@@ -5952,7 +6207,8 @@ var j = class {
         log: this.log,
         mode: this.mode,
         mathCreationReady:
-          this.mathCreationReady && this.element()?.id === `math`,
+          this.mathCreationReady &&
+          (this.element()?.id === `math` || this.element()?.combatId === `math`),
         over: this.over,
         upgradeOpen: this.upgradeOpen,
         upgradeDetailsOpen: this.upgradeDetailsOpen,
@@ -6038,9 +6294,10 @@ function N({ engineRef: e, snap: t }) {
           ),
           ...(t.mathCreationReady
             ? [
-                [1, `SOLVE FOR X`],
-                [2, `MATH DOMAIN`],
-                [3, `! · SIX SHOTS`],
+                [1, `ORBITAL BRUSH`],
+                [2, `ROSE CURVE`],
+                [3, `SPIRAL TRACE`],
+                [4, `GRAND EPICYCLE`],
               ].map(([n, label]) =>
                 (0, M.jsx)(
                   `button`,
@@ -6205,7 +6462,7 @@ function z({ engineRef: e, snap: t }) {
       children: [
         (0, M.jsx)(`p`, {
           className: `font-mono text-[9px] tracking-[0.28em] text-[#c9a86a]`,
-          children: `ELEMENTAL DUNGEON / ${t.world === 2 ? `02` : `01`}`,
+          children: `ELEMENTAL DUNGEON / ${String(t.world).padStart(2, `0`)}`,
         }),
         (0, M.jsx)(`h2`, {
           className: `mt-3 font-heading text-3xl leading-[1.05] tracking-[-0.02em] text-[#f0e9d8]`,
@@ -6223,7 +6480,7 @@ function z({ engineRef: e, snap: t }) {
               children: `CHOOSE YOUR WORLD`,
             }),
             (0, M.jsxs)(`div`, {
-              className: `mt-2 grid grid-cols-2 gap-2`,
+              className: `mt-2 grid grid-cols-3 gap-2`,
               children: [
                 (0, M.jsx)(`button`, {
                   type: `button`,
@@ -6243,13 +6500,27 @@ function z({ engineRef: e, snap: t }) {
                   ].join(` `),
                   children: `WORLD 2 · THE DEPTHS`,
                 }),
+                (0, M.jsx)(`button`, {
+                  type: `button`,
+                  disabled: !t.world3Unlocked,
+                  onClick: () => e.current?.setWorld(3),
+                  className: [
+                    `rounded-lg border px-3 py-2 text-left font-heading text-[10px] tracking-[0.08em]`,
+                    t.world3Unlocked
+                      ? `border-[#d16b56]/40 bg-[#d16b56]/10 text-[#f3b39f]`
+                      : `cursor-not-allowed border-white/[0.06] text-[#5f5a6b]`,
+                  ].join(` `),
+                  children: `WORLD 3 · THE INFERNO`,
+                }),
               ],
             }),
             (0, M.jsx)(`p`, {
               className: `mt-2 font-mono text-[8px] leading-relaxed tracking-[0.1em] text-[#6d6879]`,
-              children: t.worldUnlocked
-                ? `25 NEW ELEMENTS · AQUATIC FRAGMENTS · WATER-TYPED ENEMIES.`
-                : `WORLD 2 UNLOCKS AT WORLD 1 DEPTH 50 · RECORD ${String(t.bestDepth || 1).padStart(2, `0`)}/50.`,
+              children: `W2 UNLOCKS AT W1 DEPTH 50 (${String(t.bestDepth || 1).padStart(2, `0`)}/50) · W3 UNLOCKS AT W2 DEPTH 50 (${String(t.world2Depth || 1).padStart(2, `0`)}/50).`,
+            }),
+            (0, M.jsx)(`p`, {
+              className: `mt-2 font-mono text-[8px] leading-relaxed tracking-[0.1em] text-[#d28b74]`,
+              children: `THE INFERNO HOLDS 30 ELEMENTS, 25 AWAKENINGS, AND THE HELLFIRE → DEMON PAIN → AGONY EVOLUTION.`,
             }),
           ],
         }),
@@ -6380,6 +6651,9 @@ function B({ snap: e, engineRef: t }) {
   });
 }
 function V({ snap: e, engineRef: t }) {
+  let nextWorld =
+    e.world === 3 ? 2 : e.world === 2 ? (e.world3Unlocked ? 3 : 1) : 2;
+  let canSwitchWorld = e.world === 3 || e.world2Unlocked;
   return (0, M.jsx)(`div`, {
     className: L,
     children: (0, M.jsxs)(`div`, {
@@ -6400,17 +6674,24 @@ function V({ snap: e, engineRef: t }) {
             e.room,
             ` holding `,
             e.fragments,
-            e.world === 2 ? ` aquatic fragments.` : ` fragments.`,
+            e.world === 3
+              ? ` infernal fragments.`
+              : e.world === 2
+                ? ` aquatic fragments.`
+                : ` fragments.`,
             (0, M.jsx)(`br`, {}),
             `Your collection is kept for the next descent.`,
           ],
         }),
-        e.worldUnlocked &&
+        canSwitchWorld &&
           (0, M.jsx)(`button`, {
             type: `button`,
-            onClick: () => t.current?.setWorld(e.world === 1 ? 2 : 1),
+            onClick: () => t.current?.setWorld(nextWorld),
             className: `mt-2 w-full rounded-xl border border-[#54c7c3]/40 bg-[#54c7c3]/10 px-4 py-2 font-heading text-[10px] tracking-[0.08em] text-[#a3e4df] transition hover:bg-[#54c7c3]/20`,
-            children: e.world === 1 ? `DESCEND INTO WORLD 2` : `RETURN TO WORLD 1`,
+            children:
+              nextWorld > e.world
+                ? `DESCEND INTO WORLD ${nextWorld}`
+                : `RETURN TO WORLD ${nextWorld}`,
           }),
         (0, M.jsx)(`p`, {
           className: `mt-6 font-mono text-[8px] tracking-[0.16em] text-[#6d6879]`,
@@ -6447,22 +6728,32 @@ function U({ snap: e, engineRef: t }) {
         ],
       }),
       (0, M.jsx)(`div`, {
-        className: `mt-2 grid grid-cols-2 gap-1`,
-        children: [1, 2].map((n) =>
+        className: `mt-2 grid grid-cols-3 gap-1`,
+        children: [1, 2, 3].map((n) =>
           (0, M.jsx)(
             `button`,
             {
               type: `button`,
-              disabled: n === 2 && !e.worldUnlocked,
+              disabled:
+                (n === 2 && !e.world2Unlocked) ||
+                (n === 3 && !e.world3Unlocked),
               onClick: () => t.current?.setElementListWorld(n),
               className: [
                 `rounded-lg border px-2 py-1.5 font-mono text-[8px] tracking-[0.12em] transition`,
                 e.elementListWorld === n
                   ? `border-[#c9a86a]/50 bg-[#c9a86a]/10 text-[#e6cf9a]`
                   : `border-white/[0.08] text-[#8b8598] hover:border-white/20`,
-                n === 2 && !e.worldUnlocked ? `opacity-40` : ``,
+                (n === 2 && !e.world2Unlocked) ||
+                (n === 3 && !e.world3Unlocked)
+                  ? `opacity-40`
+                  : ``,
               ].join(` `),
-              children: n === 1 ? `WORLD 1` : `WORLD 2 · THE DEPTHS`,
+              children:
+                n === 1
+                  ? `WORLD 1`
+                  : n === 2
+                    ? `WORLD 2`
+                    : `WORLD 3`,
             },
             n,
           ),
@@ -6470,7 +6761,7 @@ function U({ snap: e, engineRef: t }) {
       }),
       (0, M.jsx)(`p`, {
         className: `mt-1.5 font-mono text-[7px] tracking-[0.08em] text-[#6d6879]`,
-        children: `W1 ${e.world1Fragments} FRAG · W2 ${e.world2Fragments} AQUA`,
+        children: `W1 ${e.world1Fragments} FRAG · W2 ${e.world2Fragments} AQUA · W3 ${e.world3Fragments} INFERNAL`,
       }),
       (0, M.jsx)(`div`, {
         className: `mt-2 grid grid-cols-2 gap-1.5`,
@@ -6935,7 +7226,12 @@ function q({ snap: e, engineRef: t }) {
             children: [
               (0, M.jsx)(`p`, {
                 className: `font-mono text-[8px] tracking-[0.2em] text-[#7f7a8c]`,
-                children: e.world === 2 ? `AQUATIC FRAGMENTS` : `FRAGMENTS`,
+                children:
+                  e.world === 3
+                    ? `INFERNAL FRAGMENTS`
+                    : e.world === 2
+                      ? `AQUATIC FRAGMENTS`
+                      : `FRAGMENTS`,
               }),
               (0, M.jsx)(`p`, {
                 className: `font-heading text-base tabular-nums text-[#b78aff]`,
