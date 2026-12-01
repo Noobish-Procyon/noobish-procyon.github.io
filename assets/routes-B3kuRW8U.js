@@ -668,6 +668,27 @@ function elementAwakeningMaximum(e) {
       ? 1
       : 0;
 }
+var ELEMENT_B_MOVES = {
+  blood: `HEMORRHAGE NOVA`,
+  time: `TIMELINE FRACTURE`,
+  digital: `OVERFLOW`,
+  space: `BLACK HOLE`,
+  creation: `PRIMAL FORGE`,
+  telekinesis: `PSYCHIC CRUSH`,
+  rubber: `BOUNCE HOUSE`,
+  gas: `TOXIC CATASTROPHE`,
+  math: `INFINITE SERIES`,
+  coral: `REEF NOVA`,
+  chaos: `ENTROPY BLAST`,
+  order: `PERFECT FORMATION`,
+  prism: `PRISMATIC RAIN`,
+  frost: `ZERO STORM`,
+  relic: `RELIC AWAKENING`,
+  dragon: `DRAGONFIRE WAVE`,
+  plague: `PLAGUEFALL`,
+  eclipse: `TOTAL ECLIPSE`,
+  titan: `TITANIC IMPACT`,
+};
 var ELEMENT_STAT_POINTS = {
   fire: [2, 5, 1, 4, 3],
   ice: [4, 2, 4, 2, 3],
@@ -750,20 +771,20 @@ var ELEMENT_STAT_POINTS = {
   eclipse: [2, 4, 2, 4, 3],
   titan: [5, 3, 5, 1, 1],
 };
-function getElementStatPoints(e) {
+function getElementStatPoints(e, bonus = {}) {
   let values = e && ELEMENT_STAT_POINTS[e.id];
   if (!values)
     return { hp: 3, attack: 3, defense: 3, attackSpeed: 3, moveSpeed: 3 };
   return {
-    hp: values[0],
-    attack: values[1],
-    defense: values[2],
-    attackSpeed: values[3],
-    moveSpeed: values[4],
+    hp: values[0] + (bonus.hp || 0),
+    attack: values[1] + (bonus.attack || 0),
+    defense: values[2] + (bonus.defense || 0),
+    attackSpeed: values[3] + (bonus.attackSpeed || 0),
+    moveSpeed: values[4] + (bonus.moveSpeed || 0),
   };
 }
-function getElementStatMultiplier(e, stat) {
-  let points = getElementStatPoints(e)[stat];
+function getElementStatMultiplier(e, stat, bonus) {
+  let points = getElementStatPoints(e, bonus)[stat];
   return 1 + (points - 3) * 0.05;
 }
 var ELEMENT_TRAITS = {
@@ -4105,9 +4126,12 @@ var S = `elemental-descent-profile-v1`,
     fragments: 12,
     aquaticFragments: 0,
     infernalFragments: 0,
+    relics: 0,
     unlocked: [],
     awakened: [],
     awakeningLevels: {},
+    statPointBonuses: {},
+    bonusMoves: {},
     moves: {},
     forms: {},
     equipped: null,
@@ -4180,6 +4204,8 @@ function k() {
       (r.infernalFragments = Number.isFinite(t?.infernalFragments)
         ? Math.max(0, Math.floor(t.infernalFragments))
         : 0),
+      (r.relics =
+        Number.isSafeInteger(t?.relics) && t.relics > 0 ? t.relics : 0),
       (r.unlocked = Array.isArray(t?.unlocked)
         ? t.unlocked.map(migrateElementId).filter((e) => n.has(e))
         : []),
@@ -4188,6 +4214,22 @@ function k() {
             a.some((t) => t.id === e && (t.awakeMoves || t.forms || t.nextAwakening)),
           )
         : []));
+    for (let element of a) {
+      let savedBonuses = t?.statPointBonuses?.[element.id];
+      if (savedBonuses) {
+        let bonuses = {};
+        for (let stat of [`hp`, `attack`, `defense`, `attackSpeed`, `moveSpeed`])
+          if (Number.isSafeInteger(savedBonuses[stat]) && savedBonuses[stat] > 0)
+            bonuses[stat] = savedBonuses[stat];
+        if (Object.keys(bonuses).length)
+          r.statPointBonuses[element.id] = bonuses;
+      }
+      if (
+        elementAwakeningMaximum(element) === 0 &&
+        t?.bonusMoves?.[element.id] === !0
+      )
+        r.bonusMoves[element.id] = !0;
+    }
     for (let e of a) {
       let level = t?.awakeningLevels?.[e.id];
       if (Number.isInteger(level) && level > 0 && (e.awakeMoves || e.forms || e.nextAwakening))
@@ -4276,6 +4318,9 @@ function A() {
     world1Fragments: 0,
     world2Fragments: 0,
     world3Fragments: 0,
+    relics: 0,
+    relicElements: [],
+    bonusMove: null,
     score: 0,
     combo: 0,
     element: null,
@@ -4344,7 +4389,7 @@ var j = class {
     }
     resetState() {
       let baseHealth =
-        100 + (getElementStatPoints(this.element()).hp - 3) * 10;
+        100 + (this.elementStatPoints(this.element()).hp - 3) * 10;
       ((this.mathCreationReady = !1),
         (this.mathPrisonScale = 1),
         (this.mathPrisonTargetId = null),
@@ -4379,6 +4424,7 @@ var j = class {
           rangedTimer: 0,
           meleeTimer: 0,
           dashTimer: 0,
+          bonusMoveTimer: 0,
           abilityTimers: [0, 0, 0, 0],
           damageBoost: 1,
           fireBoost: 1,
@@ -4532,6 +4578,12 @@ var j = class {
             : this.profile.equipped;
       return a.find((t) => t.id === e) || null;
     }
+    elementStatPoints(e) {
+      return getElementStatPoints(
+        e,
+        e && this.profile.statPointBonuses[e.id],
+      );
+    }
     awakeningLevel(e) {
       return e
         ? Math.min(
@@ -4555,7 +4607,11 @@ var j = class {
       return (
         e !== `hp` &&
         [`damage`, `defense`, `moveSpeed`, `attackSpeed`].includes(e) &&
-        (r *= getElementStatMultiplier(t, e === `damage` ? `attack` : e)),
+        (r *= getElementStatMultiplier(
+          t,
+          e === `damage` ? `attack` : e,
+          t && this.profile.statPointBonuses[t.id],
+        )),
         r
       );
     }
@@ -4662,11 +4718,287 @@ var j = class {
     }
     applyElementStatPoints() {
       if (!this.st) return;
-      let e = 100 + (getElementStatPoints(this.element()).hp - 3) * 10,
+      let e = 100 + (this.elementStatPoints(this.element()).hp - 3) * 10,
         t = e - (this.st.elementBaseHealth || 100);
       ((this.st.maxHealth += t),
         (this.st.health = Math.min(this.st.health, this.st.maxHealth)),
         (this.st.elementBaseHealth = e));
+    }
+    applyRelicStat(elementId, stat) {
+      let element = a.find((entry) => entry.id === elementId);
+      if (
+        this.profile.relics < 1 ||
+        !this.profile.unlocked.includes(elementId) ||
+        ![`hp`, `attack`, `defense`, `attackSpeed`, `moveSpeed`].includes(stat) ||
+        !element
+      )
+        return;
+      let bonuses =
+        this.profile.statPointBonuses[elementId] ||
+        (this.profile.statPointBonuses[elementId] = {});
+      if (!Number.isSafeInteger(bonuses[stat] || 0) || bonuses[stat] >= Number.MAX_SAFE_INTEGER)
+        return;
+      bonuses[stat] = (bonuses[stat] || 0) + 1;
+      this.profile.relics -= 1;
+      if (this.element()?.id === elementId) this.applyElementStatPoints();
+      this.saveProfile();
+      this.addLog(`RELIC USED`, `${element.name} gains +1 ${stat}.`);
+      this.emit();
+    }
+    buyBonusMove() {
+      let element = this.element();
+      if (!element || elementAwakeningMaximum(element) > 0) return;
+      if (!this.profile.unlocked.includes(element.id)) return;
+      if (this.profile.bonusMoves[element.id]) return;
+      if (this.elementFragments(element) < 50) {
+        this.addLog(`NOT ENOUGH FRAGMENTS`, `${element.name}'s B move costs 50.`);
+        this.emit();
+        return;
+      }
+      this.spendElementFragments(element, 50);
+      this.profile.bonusMoves[element.id] = !0;
+      this.saveProfile();
+      this.addLog(`B MOVE UNLOCKED`, `${ELEMENT_B_MOVES[element.id]} is ready.`);
+      this.emit();
+    }
+    castBonusMove() {
+      let element = this.element();
+      if (
+        !element ||
+        elementAwakeningMaximum(element) > 0 ||
+        !this.profile.unlocked.includes(element.id)
+      )
+        return;
+      if (!this.profile.bonusMoves[element.id]) {
+        this.addLog(`B MOVE LOCKED`, `Unlock ${ELEMENT_B_MOVES[element.id]} for 50 fragments.`);
+        this.emit();
+        return;
+      }
+      if (
+        this.mode === null ||
+        this.over ||
+        this.upgradeOpen ||
+        this.st.bonusMoveTimer > 0 ||
+        this.st.status.stun > 0
+      )
+        return;
+      let hero = this.st.player,
+        target = this.nearestEnemy(),
+        angle = target
+          ? Math.atan2(target.y - hero.y, target.x - hero.x)
+          : Math.atan2(this.aim.y - hero.y, this.aim.x - hero.x),
+        combatId = element.combatId || element.id,
+        color = element.color,
+        damage = (amount) => amount * this.st.damageBoost * this.st.abilityBoost,
+        hit = (enemy, amount) =>
+          this.hitEnemy(enemy, damage(amount), combatId, 3, !1),
+        area = (x, y, radius, amount) => {
+          for (let enemy of this.enemies())
+            if (Math.hypot(enemy.x - x, enemy.y - y) <= radius + enemy.r)
+              hit(enemy, amount);
+          this.effect({
+            kind: `area`,
+            x,
+            y,
+            radius,
+            color,
+            key: `B`,
+            label: ELEMENT_B_MOVES[element.id],
+            duration: 0.75,
+          });
+        },
+        shoot = (direction, options = {}) =>
+          this.addShot({
+            x: hero.x,
+            y: hero.y,
+            vx: Math.cos(direction) * (options.speed || 380),
+            vy: Math.sin(direction) * (options.speed || 380),
+            r: options.radius || 8,
+            color,
+            elementId: combatId,
+            index: 3,
+            awakened: !1,
+            ...options,
+            damage: damage(options.damage || 32),
+          });
+      this.st.bonusMoveTimer = 18;
+      switch (element.id) {
+        case `blood`: {
+          let dealt = 0;
+          for (let enemy of this.enemies()) dealt += hit(enemy, 42);
+          this.heal(dealt * 0.2);
+          this.effect({ kind: `area`, x: hero.x, y: hero.y, radius: Math.max(this.w, this.h), color, key: `B`, label: ELEMENT_B_MOVES[element.id], duration: 0.8 });
+          break;
+        }
+        case `time`:
+          for (let enemy of this.enemies()) {
+            enemy.pause = Math.max(enemy.pause || 0, 1.2);
+            hit(enemy, 38);
+          }
+          this.effect({ kind: `area`, x: hero.x, y: hero.y, radius: Math.max(this.w, this.h), color, key: `B`, label: ELEMENT_B_MOVES[element.id], duration: 0.8 });
+          break;
+        case `digital`:
+          this.beam(hero, angle, Math.hypot(this.w, this.h), 78, damage(72), combatId, 3, !1);
+          break;
+        case `space`:
+          for (let enemy of this.enemies()) {
+            let distance = T(hero, enemy);
+            if (distance > 480) continue;
+            let direction = Math.atan2(hero.y - enemy.y, hero.x - enemy.x);
+            enemy.x += Math.cos(direction) * Math.min(90, distance * 0.3);
+            enemy.y += Math.sin(direction) * Math.min(90, distance * 0.3);
+            enemy.slow = Math.max(enemy.slow || 0, 2);
+            hit(enemy, 46);
+          }
+          this.effect({ kind: `area`, x: hero.x, y: hero.y, radius: 480, color, key: `B`, label: ELEMENT_B_MOVES[element.id], duration: 0.8 });
+          break;
+        case `creation`:
+        case `relic`:
+          for (let index = 0; index < 8; index++) {
+            let bladeAngle = (index / 8) * Math.PI * 2;
+            this.st.blades.push({
+              angle: bladeAngle,
+              color,
+              damage: damage(38),
+              elementId: combatId,
+              awakened: !1,
+              life: 6,
+              orbit: 76,
+              cool: 0,
+              x: hero.x + Math.cos(bladeAngle) * 76,
+              y: hero.y + Math.sin(bladeAngle) * 76,
+            });
+          }
+          this.effect({ kind: `area`, x: hero.x, y: hero.y, radius: 96, color, key: `B`, label: ELEMENT_B_MOVES[element.id], duration: 0.7 });
+          break;
+        case `telekinesis`:
+          for (let enemy of this.enemies()) {
+            let distance = T(hero, enemy),
+              direction = Math.atan2(enemy.y - hero.y, enemy.x - hero.x),
+              difference = Math.atan2(Math.sin(direction - angle), Math.cos(direction - angle));
+            if (distance > 430 || Math.abs(difference) > Math.PI / 3) continue;
+            enemy.x += Math.cos(angle) * 56;
+            enemy.y += Math.sin(angle) * 56;
+            hit(enemy, 54);
+          }
+          this.effect({ kind: `line`, fromX: hero.x, fromY: hero.y, x: hero.x + Math.cos(angle) * 430, y: hero.y + Math.sin(angle) * 430, color, key: `B`, label: ELEMENT_B_MOVES[element.id], duration: 0.7 });
+          break;
+        case `rubber`:
+          for (let index = 0; index < 8; index++)
+            shoot((index / 8) * Math.PI * 2, {
+              speed: 330,
+              radius: 10,
+              damage: 30,
+              bounce: 3,
+              life: 4,
+              style: `ring`,
+            });
+          break;
+        case `gas`:
+          this.addPool({
+            x: hero.x + Math.cos(angle) * 140,
+            y: hero.y + Math.sin(angle) * 140,
+            r: 150,
+            life: 5,
+            dps: damage(35),
+            color,
+            elementId: combatId,
+            index: 3,
+            awakened: !1,
+          });
+          break;
+        case `math`:
+          for (let index = -3; index <= 3; index++)
+            shoot(angle + index * 0.18, {
+              speed: 340,
+              radius: 10,
+              damage: 35,
+              homing: !0,
+              curve: index % 2 ? 1.2 : -1.2,
+              life: 4,
+              style: `ring`,
+            });
+          break;
+        case `coral`:
+          area(
+            target?.x ?? hero.x + Math.cos(angle) * 180,
+            target?.y ?? hero.y + Math.sin(angle) * 180,
+            165,
+            48,
+          );
+          break;
+        case `chaos`:
+          if (target) {
+            this.chain(target, damage(56), 6);
+            this.effect({ kind: `line`, fromX: hero.x, fromY: hero.y, x: target.x, y: target.y, color, key: `B`, label: ELEMENT_B_MOVES[element.id], duration: 0.7 });
+          }
+          break;
+        case `order`:
+          this.st.shield = Math.max(this.st.shield, 6);
+          for (let enemy of this.enemies()) {
+            enemy.mark = Math.max(enemy.mark || 0, 5);
+            hit(enemy, 34);
+          }
+          this.effect({ kind: `area`, x: hero.x, y: hero.y, radius: Math.max(this.w, this.h), color, key: `B`, label: ELEMENT_B_MOVES[element.id], duration: 0.8 });
+          break;
+        case `prism`:
+          for (let index = -2; index <= 2; index++)
+            shoot(angle + index * 0.19, {
+              speed: 460,
+              radius: 7,
+              damage: 36,
+              pierce: 2,
+              style: `shard`,
+            });
+          break;
+        case `frost`:
+          for (let enemy of this.enemies()) {
+            if (T(hero, enemy) > 230) continue;
+            enemy.slow = Math.max(enemy.slow || 0, 4);
+            hit(enemy, 42);
+          }
+          this.effect({ kind: `area`, x: hero.x, y: hero.y, radius: 230, color, key: `B`, label: ELEMENT_B_MOVES[element.id], duration: 0.8 });
+          break;
+        case `dragon`:
+          for (let index = -1; index <= 1; index++)
+            shoot(angle + index * 0.12, {
+              speed: 400,
+              radius: 12,
+              damage: 54,
+              splash: 58,
+              knockback: 20,
+              life: 4,
+            });
+          break;
+        case `plague`:
+          for (let enemy of this.enemies()) {
+            if (T(hero, enemy) > 320) continue;
+            enemy.poison = Math.max(enemy.poison || 0, 8);
+            hit(enemy, 35);
+          }
+          this.effect({ kind: `area`, x: hero.x, y: hero.y, radius: 320, color, key: `B`, label: ELEMENT_B_MOVES[element.id], duration: 0.8 });
+          break;
+        case `eclipse`:
+          for (let enemy of this.enemies()) {
+            enemy.mark = Math.max(enemy.mark || 0, 7);
+            hit(enemy, 42);
+          }
+          this.effect({ kind: `area`, x: hero.x, y: hero.y, radius: Math.max(this.w, this.h), color, key: `B`, label: ELEMENT_B_MOVES[element.id], duration: 0.8 });
+          break;
+        case `titan`:
+          for (let enemy of this.enemies()) {
+            let distance = T(hero, enemy);
+            if (distance > 250) continue;
+            let direction = Math.atan2(enemy.y - hero.y, enemy.x - hero.x);
+            enemy.x += Math.cos(direction) * 42;
+            enemy.y += Math.sin(direction) * 42;
+            hit(enemy, 62);
+          }
+          this.effect({ kind: `area`, x: hero.x, y: hero.y, radius: 250, color, key: `B`, label: ELEMENT_B_MOVES[element.id], duration: 0.8 });
+          break;
+      }
+      this.addLog(`B · ${ELEMENT_B_MOVES[element.id]}`, `${element.name} unleashes its relic move.`);
+      this.emit();
     }
     buyMove(e) {
       let t = this.element(),
@@ -4723,6 +5055,10 @@ var j = class {
       if (this.mode === null) return;
       if (e === `u`) {
         ((this.upgradeDetailsOpen = !this.upgradeDetailsOpen), this.emit());
+        return;
+      }
+      if (e === `b`) {
+        this.castBonusMove();
         return;
       }
       let mathElementId = this.element()?.id,
@@ -5249,6 +5585,10 @@ var j = class {
           n ? `AWAKENED BOSS DOWN` : r ? `MINIBOSS DOWN` : `FOE DOWN`,
           `Drops ${i} ${i === 1 ? `fragment` : `fragments`}.`,
         ),
+        n &&
+          ((this.profile.relics += 1),
+          this.saveProfile(),
+          this.addLog(`ELEMENT RELIC`, `+1 relic earned. Spend it on any stat for an unlocked element.`)),
         n &&
         t.bossElement &&
         this.awakeningLevel(a.find((element) => element.id === t.bossElement)) <
@@ -5892,6 +6232,7 @@ var j = class {
       ((t.rangedTimer = Math.max(0, t.rangedTimer - e)),
         (t.meleeTimer = Math.max(0, t.meleeTimer - e)),
         (t.dashTimer = Math.max(0, t.dashTimer - e)),
+        (t.bonusMoveTimer = Math.max(0, t.bonusMoveTimer - e)),
         (t.abilityTimers = t.abilityTimers.map((t) => Math.max(0, t - e))),
         (t.shield = Math.max(0, t.shield - e)),
         (t.reflect = Math.max(0, t.reflect - e)),
@@ -6288,6 +6629,16 @@ var j = class {
         world1Fragments: this.profile.fragments,
         world2Fragments: this.profile.aquaticFragments,
         world3Fragments: this.profile.infernalFragments,
+        relics: this.profile.relics,
+        relicElements: a
+          .filter((element) => this.profile.unlocked.includes(element.id))
+          .map((element) => ({
+            id: element.id,
+            name: this.elementName(element),
+            color: element.color,
+            world: element.world || 1,
+            stats: this.elementStatPoints(element),
+          })),
         score: e.score,
         combo: e.combo,
         element: t
@@ -6295,7 +6646,7 @@ var j = class {
               id: t.id,
               name: this.elementName(t),
               color: t.color,
-              stats: getElementStatPoints(t),
+              stats: this.elementStatPoints(t),
               awakened: this.awakeningLevel(t) > 0,
               hasAwakening: elementAwakeningMaximum(t) > 0,
               awakeningLevel: this.awakeningLevel(t),
@@ -6315,7 +6666,7 @@ var j = class {
           id: e.id,
           name: this.elementName(e),
           color: e.color,
-          stats: getElementStatPoints(e),
+          stats: this.elementStatPoints(e),
           cost: e.cost,
           currencyLabel:
             e.world === 3 ? `INFERNAL` : e.world === 2 ? `AQUA` : `FRAG`,
@@ -6337,6 +6688,21 @@ var j = class {
           awakeningLevel: this.awakeningLevel(e),
           awakeningMaximum: elementAwakeningMaximum(e),
         })),
+        bonusMove:
+          t && elementAwakeningMaximum(t) === 0
+            ? {
+                available: !0,
+                unlocked: !!this.profile.bonusMoves[t.id],
+                name: ELEMENT_B_MOVES[t.id],
+                cost: 50,
+                currencyLabel:
+                  t.world === 3 ? `INFERNAL` : t.world === 2 ? `AQUA` : `FRAG`,
+                canBuy:
+                  !!this.profile.unlocked.includes(t.id) &&
+                  this.elementFragments(t) >= 50,
+                ready: e.bonusMoveTimer <= 0,
+              }
+            : null,
         moves: i.map((n, r) => {
           let i = this.awakening(t),
             a = !!(i && this.profile.moves[i.key]?.[r]),
@@ -6511,6 +6877,23 @@ function N({ engineRef: e, snap: t }) {
             className: `rounded-lg border border-white/10 bg-white/[0.04] py-2 font-mono text-[9px] tracking-[0.1em] text-[#c9c2b1]`,
             children: `DASH`,
           }),
+          t.bonusMove &&
+            (0, M.jsx)(`button`, {
+              type: `button`,
+              disabled: t.bonusMove.unlocked
+                ? !t.bonusMove.ready
+                : !t.bonusMove.canBuy,
+              onClick: () =>
+                t.bonusMove.unlocked
+                  ? e.current?.castBonusMove()
+                  : e.current?.buyBonusMove(),
+              className: `rounded-lg border border-[#c9a86a]/30 bg-[#c9a86a]/10 py-2 font-mono text-[9px] tracking-[0.1em] text-[#e6cf9a] disabled:opacity-40`,
+              children: t.bonusMove.unlocked
+                ? t.bonusMove.ready
+                  ? `B · CAST`
+                  : `B · WAIT`
+                : `B · UNLOCK`,
+            }),
         ],
       }),
     ],
@@ -6627,7 +7010,7 @@ function I({ canvasRef: e, engineRef: t, snap: n }) {
           (0, M.jsxs)(`span`, {
             className: `text-[#b9b1a0]`,
             children: [
-              `Z X C V `,
+              `Z X C V B `,
               (0, M.jsx)(`span`, {
                 className: `text-[#6d6879]`,
                 children: `ELEMENT MOVES`,
@@ -6726,7 +7109,7 @@ function z({ engineRef: e, snap: t }) {
                 }),
                 (0, M.jsx)(`span`, {
                   className: `mt-1 block font-mono text-[9px] leading-relaxed tracking-[0.08em] text-[#9d97a8]`,
-                  children: `WASD / ARROWS · Q RANGED · CLICK MELEE · SPACE DASH`,
+                  children: `WASD / ARROWS · Q RANGED · CLICK MELEE · SPACE DASH · B BONUS`,
                 }),
               ],
             }),
@@ -6749,7 +7132,7 @@ function z({ engineRef: e, snap: t }) {
         }),
         (0, M.jsx)(`p`, {
           className: `mt-5 font-mono text-[8px] leading-relaxed tracking-[0.14em] text-[#6d6879]`,
-          children: `Z X C V CAST ELEMENT MOVES · DEPTH SAVES AUTOMATICALLY · RELOAD TO RESUME`,
+          children: `Z X C V CAST ELEMENT MOVES · B CAST BONUS MOVE · DEPTH SAVES AUTOMATICALLY · RELOAD TO RESUME`,
         }),
       ],
     }),
@@ -7040,6 +7423,46 @@ function U({ snap: e, engineRef: t }) {
               }),
           ],
         }),
+      e.bonusMove &&
+        (0, M.jsxs)(`div`, {
+          className: `mt-3 rounded-lg border border-[#c9a86a]/20 bg-[#c9a86a]/[0.04] p-2`,
+          children: [
+            (0, M.jsxs)(`div`, {
+              className: `flex items-center justify-between gap-2`,
+              children: [
+                (0, M.jsxs)(`span`, {
+                  className: `min-w-0`,
+                  children: [
+                    (0, M.jsx)(`span`, {
+                      className: `block font-mono text-[8px] tracking-[0.16em] text-[#c9a86a]`,
+                      children: `BONUS B · ${e.bonusMove.name}`,
+                    }),
+                    (0, M.jsx)(`span`, {
+                      className: `mt-0.5 block font-mono text-[7px] text-[#7f7a8c]`,
+                      children: `ELEMENTS WITHOUT AN AWAKENING · UNLOCK FOR 50 FRAGMENTS`,
+                    }),
+                  ],
+                }),
+                (0, M.jsx)(`button`, {
+                  type: `button`,
+                  disabled: e.bonusMove.unlocked
+                    ? !e.bonusMove.ready
+                    : !e.bonusMove.canBuy,
+                  onClick: () =>
+                    e.bonusMove.unlocked
+                      ? t.current?.castBonusMove()
+                      : t.current?.buyBonusMove(),
+                  className: `shrink-0 rounded border border-[#c9a86a]/30 px-2 py-1 font-mono text-[8px] text-[#e6cf9a] disabled:opacity-40`,
+                  children: e.bonusMove.unlocked
+                    ? e.bonusMove.ready
+                      ? `CAST · B`
+                      : `COOLDOWN`
+                    : `UNLOCK · 50 ${e.bonusMove.currencyLabel}`,
+                }),
+              ],
+            }),
+          ],
+        }),
       (0, M.jsxs)(`div`, {
         className: `mt-4 border-t border-white/[0.08] pt-3`,
         children: [
@@ -7121,14 +7544,22 @@ function U({ snap: e, engineRef: t }) {
 }
 function W({ snap: e, engineRef: n }) {
   let t = e.upgrades,
-    r = t.options.filter((e) => e.level > 0),
-    i = e.element?.stats,
+    ownedUpgrades = t.options.filter((e) => e.level > 0),
+    [relicElementId, setRelicElementId] = (0, r.useState)(
+      e.element?.id || e.relicElements?.[0]?.id || ``,
+    ),
+    relicElement =
+      e.relicElements?.find((element) => element.id === relicElementId) ||
+      e.element,
+    i = relicElement?.stats,
+    statMaximum = Math.max(5, ...Object.values(i || {})),
+    statTotal = Object.values(i || {}).reduce((total, value) => total + value, 0),
     a = [
-      [`HP`, i?.hp],
-      [`ATK`, i?.attack],
-      [`DEF`, i?.defense],
-      [`ATK SPD`, i?.attackSpeed],
-      [`MOVE SPD`, i?.moveSpeed],
+      [`HP`, `hp`, i?.hp],
+      [`ATK`, `attack`, i?.attack],
+      [`DEF`, `defense`, i?.defense],
+      [`ATK SPD`, `attackSpeed`, i?.attackSpeed],
+      [`MOVE SPD`, `moveSpeed`, i?.moveSpeed],
     ];
   return (0, M.jsxs)(`div`, {
     className: `mt-4 border-t border-white/[0.08] pt-3`,
@@ -7148,13 +7579,13 @@ function W({ snap: e, engineRef: n }) {
       }),
       (0, M.jsx)(`div`, {
         className: `mt-2 max-h-36 space-y-1 overflow-y-auto`,
-        children: !r.length
+        children: !ownedUpgrades.length
           ? (0, M.jsx)(`p`, {
               className: `rounded-lg border border-white/[0.06] bg-black/20 px-2 py-2 font-mono text-[8px] tracking-[0.1em] text-[#5f5a6b]`,
               children: `NO UPGRADES YET`,
             })
           : e.upgradeDetailsOpen
-            ? r.map((i) => {
+            ? ownedUpgrades.map((i) => {
               return (0, M.jsxs)(
                 `div`,
                 {
@@ -7218,19 +7649,62 @@ function W({ snap: e, engineRef: n }) {
                     children: [
                       (0, M.jsx)(`span`, {
                         className: `font-heading text-[10px] tracking-[0.08em]`,
-                        style: { color: e.element?.color || `#7f7a8c` },
-                        children: e.element?.name || `NO ELEMENT`,
+                        style: { color: relicElement?.color || `#7f7a8c` },
+                        children: relicElement?.name || `NO ELEMENT`,
                       }),
                       (0, M.jsx)(`span`, {
                         className: `font-mono text-[7px] tracking-[0.12em] text-[#7f7a8c]`,
-                        children: `15 POINTS`,
+                        children: `${statTotal} POINTS`,
                       }),
                     ],
+                  }),
+                  (0, M.jsxs)(`div`, {
+                    className: `mt-2 flex items-center gap-2`,
+                    children: [
+                      (0, M.jsx)(`span`, {
+                        className: `shrink-0 font-mono text-[8px] tracking-[0.1em] text-[#c9a86a]`,
+                        children: `RELICS ${e.relics || 0}`,
+                      }),
+                      (0, M.jsx)(`select`, {
+                        value: relicElement?.id || ``,
+                        onChange: (event) => setRelicElementId(event.target.value),
+                        disabled: !e.relicElements?.length,
+                        className: `min-w-0 flex-1 rounded border border-white/10 bg-[#0f1017] px-2 py-1 font-mono text-[8px] text-[#c9c2b1]`,
+                        children: (e.relicElements || []).map((element) =>
+                          (0, M.jsx)(
+                            `option`,
+                            {
+                              value: element.id,
+                              children: `${element.name} · W${element.world}`,
+                            },
+                            element.id,
+                          ),
+                        ),
+                      }),
+                    ],
+                  }),
+                  (0, M.jsx)(`div`, {
+                    className: `mt-1 grid grid-cols-5 gap-1`,
+                    children: a.map(([label, stat]) =>
+                      (0, M.jsx)(
+                        `button`,
+                        {
+                          type: `button`,
+                          disabled: !relicElement || (e.relics || 0) < 1,
+                          onClick: () =>
+                            n.current?.applyRelicStat(relicElement.id, stat),
+                          className: `rounded border border-[#c9a86a]/20 px-1 py-1 font-mono text-[7px] text-[#c9a86a] disabled:opacity-30`,
+                          title: `Use one relic for +1 ${label}`,
+                          children: `+1 ${label}`,
+                        },
+                        stat,
+                      ),
+                    ),
                   }),
                   i
                     ? (0, M.jsx)(`div`, {
                         className: `mt-3 grid grid-cols-5 gap-2`,
-                        children: a.map(([label, value]) =>
+                        children: a.map(([label, stat, value]) =>
                           (0, M.jsxs)(
                             `div`,
                             {
@@ -7245,9 +7719,9 @@ function W({ snap: e, engineRef: n }) {
                                   children: (0, M.jsx)(`div`, {
                                     className: `w-full rounded-sm transition-all duration-300`,
                                     style: {
-                                      height: `${(value / 5) * 100}%`,
-                                      background: e.element.color,
-                                      boxShadow: `0 0 12px ${e.element.color}80`,
+                                      height: `${(value / statMaximum) * 100}%`,
+                                      background: relicElement.color,
+                                      boxShadow: `0 0 12px ${relicElement.color}80`,
                                     },
                                   }),
                                 }),
