@@ -1969,12 +1969,14 @@ function v(e, t) {
     v = (e) => e * h * n.damageBoost * n.abilityBoost,
     y = (e, t, n) => Math.max(t, Math.min(n, e));
   n.abilityTimers[t] =
-    (r.id === `math` && t === 0
-      ? 18
-      : [5, 8, 12, 16][t] *
-        (c ? 1.25 : 1) *
-        n.attackSpeed *
-        n.abilitySpeed) /
+    (nId === `math` && t === 0
+      ? 0.5
+      : nId === `mathematics` && t === 0
+        ? 18
+        : [5, 8, 12, 16][t] *
+          (c ? 1.25 : 1) *
+          n.attackSpeed *
+          n.abilitySpeed) /
     e.elementTraitMultiplier(`attackSpeed`);
   let moveVfx = {
     fruitId: nId,
@@ -2138,7 +2140,7 @@ function v(e, t) {
     })
   )
     return;
-  if (r.id === `math`) {
+  if (nId === `mathematics`) {
     if (t === 0) {
       n.mathImaginaryTime = 10;
       e.effect({
@@ -2195,6 +2197,115 @@ function v(e, t) {
         `EPICYCLE BRUSH`,
         `1 Orbital · 2 Rose · 3 Spiral · 4 Grand Epicycle.`,
       );
+      e.emit();
+      return;
+    }
+  }
+  if (nId === `math`) {
+    if (t === 0) {
+      let target =
+          e.mathPrisonTargetId == null
+            ? u
+            : e.enemies().find((enemy) => enemy.id === e.mathPrisonTargetId) ||
+              u,
+        center = target || a,
+        targetAngle = target ? Math.atan2(center.y - a.y, center.x - a.x) : f,
+        scale = e.mathPrisonScale ?? 1,
+        width = Math.max(100, Math.min(e.w, e.h) * 0.42) * scale,
+        height = width * Math.sqrt(2),
+        turn = e.mathPrisonTurn || 0,
+        angle = targetAngle + Math.PI / 2 + turn,
+        cosine = Math.cos(targetAngle + turn),
+        sine = Math.sin(targetAngle + turn);
+      ((e.mathPrisonTargetId = target?.id ?? null),
+        (e.mathPrisonScale = scale * 0.5),
+        (e.mathPrisonTurn = (turn + Math.PI / 4) % (Math.PI * 2)));
+      e.effect({
+        kind: `mathPrison`,
+        x: center.x,
+        y: center.y,
+        width,
+        height,
+        angle,
+        color: o,
+        duration: 1.6,
+      });
+      for (let enemy of e.enemies()) {
+        let dx = enemy.x - center.x,
+          dy = enemy.y - center.y,
+          forward = dx * cosine + dy * sine,
+          side = -dx * sine + dy * cosine;
+        if (
+          Math.abs(forward) > height / 2 + enemy.r ||
+          Math.abs(side) > width / 2 + enemy.r
+        )
+          continue;
+        enemy.stun = Math.max(enemy.stun || 0, 0.48);
+      }
+      return;
+    }
+    if (t === 1) {
+      let enemies = [...e.enemies()];
+      for (let enemy of enemies) {
+        enemy.pause = Math.max(enemy.pause || 0, 0.55);
+        for (let index = 0; index < 3; index++)
+          e.effect({
+            kind: `mathSpin`,
+            x: enemy.x,
+            y: enemy.y,
+            radius: enemy.r + 18,
+            angle: (index * Math.PI * 2) / 3,
+            color: o,
+            key: p,
+            label: m,
+            duration: 0.55,
+          });
+      }
+      e.after(0.55, () => {
+        for (let enemy of enemies)
+          !enemy.dead && e.hitEnemy(enemy, enemy.hp + 1, r.id, t, c);
+      });
+      return;
+    }
+    if (t === 2) {
+      for (let enemy of e.enemies()) {
+        let dx = enemy.x - a.x,
+          dy = enemy.y - a.y,
+          distance = Math.hypot(dx, dy),
+          direction = Math.atan2(dy, dx),
+          difference = Math.atan2(
+            Math.sin(direction - f),
+            Math.cos(direction - f),
+          );
+        if (distance > 360 + enemy.r || Math.abs(difference) > Math.PI / 2)
+          continue;
+        enemy.x = Math.max(
+          20,
+          Math.min(e.w - 20, a.x + Math.cos(f) * distance),
+        );
+        enemy.y = Math.max(
+          20,
+          Math.min(e.h - 20, a.y + Math.sin(f) * distance),
+        );
+        enemy.stun = Math.max(enemy.stun || 0, 0.55);
+        e.hitEnemy(enemy, v(140), r.id, t, c);
+      }
+      e.effect({
+        kind: `mathNuke`,
+        x: a.x,
+        y: a.y,
+        radius: 360,
+        angle: f,
+        color: o,
+        key: p,
+        label: m,
+        duration: 0.7,
+      });
+      return;
+    }
+    if (t === 3) {
+      e.mathCreationReady = !0;
+      e.addLog(`MATHEMATICAL CREATION`, `Press 1, 2, or 3 to choose a result.`);
       e.emit();
       return;
     }
@@ -4238,6 +4349,7 @@ var j = class {
         (this.mathPrisonScale = 1),
         (this.mathPrisonTargetId = null),
         (this.mathPrisonTurn = 0),
+        (this.mathShotUntil = 0),
         (this.st = {
           room:
             this.profile.world === 3
@@ -4613,13 +4725,24 @@ var j = class {
         ((this.upgradeDetailsOpen = !this.upgradeDetailsOpen), this.emit());
         return;
       }
-      if (
-        (this.element()?.id === `math` || this.element()?.combatId === `math`) &&
-        [`1`, `2`, `3`, `4`].includes(e)
-      ) {
+      let mathElementId = this.element()?.id,
+        mathChoiceKeys =
+          mathElementId === `mathematics`
+            ? [`1`, `2`, `3`, `4`]
+            : mathElementId === `math`
+              ? [`1`, `2`, `3`]
+              : [];
+      if (mathChoiceKeys.includes(e)) {
         if (this.mathCreationReady) this.mathCreation(Number(e));
         else {
-          this.addLog(`EPICYCLE BRUSH`, `Cast V first, then choose 1, 2, 3, or 4.`);
+          this.addLog(
+            mathElementId === `mathematics`
+              ? `EPICYCLE BRUSH`
+              : `MATHEMATICAL CREATION`,
+            mathElementId === `mathematics`
+              ? `Cast V first, then choose 1, 2, 3, or 4.`
+              : `Cast V first, then choose 1, 2, or 3.`,
+          );
           this.emit();
         }
         return;
@@ -4651,6 +4774,44 @@ var j = class {
         color = this.element()?.color || `#72e6d0`,
         damage = (amount) =>
           amount * this.st.damageBoost * this.st.abilityBoost;
+      if (this.element()?.id === `math`) {
+        let enemies = this.enemies();
+        if (e === 1) {
+          enemies
+            .sort((a, b) => T(hero, a) - T(hero, b))
+            .slice(0, 3)
+            .forEach((enemy) =>
+              this.hitEnemy(enemy, enemy.hp + 1, `math`, 3, !1),
+            );
+          this.addLog(`SOLVE FOR X`, `Up to three enemies erased.`);
+        } else if (e === 2) {
+          for (let enemy of enemies) {
+            enemy.hp = 1;
+            this.effect({
+              kind: `area`,
+              x: enemy.x,
+              y: enemy.y,
+              radius: enemy.r + 20,
+              color: `#77e4d0`,
+              key: `2`,
+              label: `MATHEMATICAL DOMAIN`,
+              duration: 0.6,
+            });
+          }
+          this.addLog(`MATHEMATICAL DOMAIN`, `Every foe is reduced to 1 vitality.`);
+        } else if (e === 3) {
+          this.mathShotUntil = performance.now() + 8000;
+          this.addLog(
+            `!`,
+            `Six shots per volley for 8 seconds — or 24 when Trickshot procs.`,
+          );
+        } else {
+          this.mathCreationReady = !0;
+          return;
+        }
+        this.emit();
+        return;
+      }
       if (e === 1) {
         for (let index = 0; index < 6; index++) {
           let angle = (index / 6) * Math.PI * 2;
@@ -5183,9 +5344,21 @@ var j = class {
       else if (t.id === `metal`) o(0, 530, 10, 33, 4);
       else if (t.id === `blood`) (o(0, 400, 7, 32), this.hurtPlayer(1));
       else if (t.id === `time`) o(0, 430, 7, 27, 1);
-      else if (t.id === `math`)
-        [-0.13, 0, 0.13].forEach((angle) => o(angle, 500, 5, 16));
-      else if (t.id === `digital` && n) {
+      else if (t.id === `math`) {
+        let mathBurst = this.mathShotUntil > performance.now(),
+          count = mathBurst ? (Math.random() < e.trickshot ? 24 : 6) : 3,
+          angleStep = count > 6 ? 0.65 / (count - 1) : 0.13;
+        for (let shot = 0; shot < count; shot++)
+          o(
+            (shot - (count - 1) / 2) * angleStep,
+            500,
+            5,
+            16,
+            0,
+            {},
+            !mathBurst,
+          );
+      } else if (t.id === `digital` && n) {
         for (let n of this.enemies()) {
           let a = (n.x - r.x) * Math.cos(i) + (n.y - r.y) * Math.sin(i),
             o = Math.abs((n.x - r.x) * Math.sin(i) - (n.y - r.y) * Math.cos(i));
@@ -6206,9 +6379,16 @@ var j = class {
         },
         log: this.log,
         mode: this.mode,
+        mathCreationChoices:
+          this.element()?.id === `mathematics`
+            ? 4
+            : this.element()?.id === `math`
+              ? 3
+              : 0,
         mathCreationReady:
           this.mathCreationReady &&
-          (this.element()?.id === `math` || this.element()?.combatId === `math`),
+          (this.element()?.id === `math` ||
+            this.element()?.id === `mathematics`),
         over: this.over,
         upgradeOpen: this.upgradeOpen,
         upgradeDetailsOpen: this.upgradeDetailsOpen,
@@ -6294,10 +6474,18 @@ function N({ engineRef: e, snap: t }) {
           ),
           ...(t.mathCreationReady
             ? [
-                [1, `ORBITAL BRUSH`],
-                [2, `ROSE CURVE`],
-                [3, `SPIRAL TRACE`],
-                [4, `GRAND EPICYCLE`],
+                ...(t.mathCreationChoices === 4
+                  ? [
+                      [1, `ORBITAL BRUSH`],
+                      [2, `ROSE CURVE`],
+                      [3, `SPIRAL TRACE`],
+                      [4, `GRAND EPICYCLE`],
+                    ]
+                  : [
+                      [1, `SOLVE FOR X`],
+                      [2, `MATH DOMAIN`],
+                      [3, `SIX SHOTS`],
+                    ]),
               ].map(([n, label]) =>
                 (0, M.jsx)(
                   `button`,
