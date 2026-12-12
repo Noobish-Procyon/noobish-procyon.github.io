@@ -4414,22 +4414,22 @@ function k() {
               : 1),
       (r.equipped =
         r.unlocked.includes(migrateElementId(t?.equipped)) &&
-        a.some((e) => e.id === migrateElementId(t.equipped) && (e.world || 1) === 1)
+        a.some((e) => e.id === migrateElementId(t.equipped))
           ? migrateElementId(t.equipped)
           : (r.unlocked.find((e) => a.some((n) => n.id === e && (n.world || 1) === 1)) ?? null)),
       (r.world2Equipped =
         r.unlocked.includes(migrateElementId(t?.world2Equipped)) &&
-        a.some((e) => e.id === migrateElementId(t.world2Equipped) && e.world === 2)
+        a.some((e) => e.id === migrateElementId(t.world2Equipped))
           ? migrateElementId(t.world2Equipped)
           : (r.unlocked.find((e) => a.some((n) => n.id === e && n.world === 2)) ?? null)),
       (r.world3Equipped =
         r.unlocked.includes(migrateElementId(t?.world3Equipped)) &&
-        a.some((e) => e.id === migrateElementId(t.world3Equipped) && e.world === 3)
+        a.some((e) => e.id === migrateElementId(t.world3Equipped))
           ? migrateElementId(t.world3Equipped)
           : (r.unlocked.find((e) => a.some((n) => n.id === e && n.world === 3)) ?? null)),
       (r.world4Equipped =
         r.unlocked.includes(migrateElementId(t?.world4Equipped)) &&
-        a.some((e) => e.id === migrateElementId(t.world4Equipped) && e.world === 4)
+        a.some((e) => e.id === migrateElementId(t.world4Equipped))
           ? migrateElementId(t.world4Equipped)
           : (r.unlocked.find((e) => a.some((n) => n.id === e && n.world === 4)) ?? null)),
       (r.colorwayUnlocked = !!t?.colorwayUnlocked),
@@ -4532,7 +4532,8 @@ var j = class {
     }
     resetState() {
       let baseHealth =
-        100 + (this.elementStatPoints(this.element()).hp - 3) * 10;
+        (100 + (this.elementStatPoints(this.element()).hp - 3) * 10) *
+        this.elementWorldMultiplier(`hp`);
       ((this.mathCreationReady = !1),
         (this.mathPrisonScale = 1),
         (this.mathPrisonTargetId = null),
@@ -4737,6 +4738,18 @@ var j = class {
             : this.profile.equipped;
       return a.find((t) => t.id === e) || null;
     }
+    elementWorldMultiplier(e) {
+      let t = this.element(),
+        n = this.profile.world,
+        r = t?.world || 1;
+      if (
+        !t ||
+        r === n ||
+        ![`hp`, `damage`, `defense`, `moveSpeed`, `attackSpeed`].includes(e)
+      )
+        return 1;
+      return r > n && e === `damage` ? 1.1 : 0.9;
+    }
     elementStatPoints(e) {
       return getElementStatPoints(
         e,
@@ -4767,6 +4780,7 @@ var j = class {
               : 1.1;
         r *= n[0] === e ? i : n[1] === e && !noDebuff ? 0.9 : 1;
       }
+      if (t) r *= this.elementWorldMultiplier(e);
       return (
         e !== `hp` &&
         [`damage`, `defense`, `moveSpeed`, `attackSpeed`].includes(e) &&
@@ -4863,11 +4877,11 @@ var j = class {
             (this.profile.moves[t.id] = [!1, !1, !1, !1]),
             this.addLog(`ELEMENT UNLOCKED`, `${t.name} joins your circle.`));
         }
-        (t.world === 4
+        (this.profile.world === 4
           ? (this.profile.world4Equipped = t.id)
-          : t.world === 3
+          : this.profile.world === 3
             ? (this.profile.world3Equipped = t.id)
-          : t.world === 2
+          : this.profile.world === 2
             ? (this.profile.world2Equipped = t.id)
             : (this.profile.equipped = t.id),
           this.applyElementStatPoints(),
@@ -4881,7 +4895,9 @@ var j = class {
     }
     applyElementStatPoints() {
       if (!this.st) return;
-      let e = 100 + (this.elementStatPoints(this.element()).hp - 3) * 10,
+      let e =
+          (100 + (this.elementStatPoints(this.element()).hp - 3) * 10) *
+          this.elementWorldMultiplier(`hp`),
         t = e - (this.st.elementBaseHealth || 100);
       ((this.st.maxHealth += t),
         (this.st.health = Math.min(this.st.health, this.st.maxHealth)),
@@ -6832,6 +6848,12 @@ var j = class {
               awakeningLevel: this.awakeningLevel(t),
               awakeningMaximum: elementAwakeningMaximum(t),
               traits: this.elementTraitDetails(t),
+              worldEffect:
+                (t.world || 1) === this.profile.world
+                  ? null
+                  : (t.world || 1) > this.profile.world
+                    ? `OFF-WORLD · +10% DAMAGE · -10% OTHER STATS`
+                    : `OFF-WORLD · -10% ALL STATS`,
               form: this.profile.forms[t.id] || null,
               forms:
                 t.forms && this.awakeningLevel(t) > 0
@@ -6860,14 +6882,7 @@ var j = class {
                 : this.profile.fragments,
           traits: this.elementTraitDetails(e),
           unlocked: this.profile.unlocked.includes(e.id),
-          equipped:
-            (e.world === 4
-              ? this.profile.world4Equipped
-              : e.world === 3
-                ? this.profile.world3Equipped
-              : e.world === 2
-                ? this.profile.world2Equipped
-                : this.profile.equipped) === e.id,
+          equipped: t?.id === e.id,
           awakened: this.awakeningLevel(e) > 0,
           awakeningLevel: this.awakeningLevel(e),
           awakeningMaximum: elementAwakeningMaximum(e),
@@ -8124,6 +8139,11 @@ function q({ snap: e, engineRef: t }) {
                 (0, M.jsx)(`p`, {
                   className: `mt-1 font-mono text-[8px] tracking-[0.08em] text-[#c9a86a]`,
                   children: `${e.element.traits.buffLabel} · ${e.element.traits.debuffLabel}`,
+                }),
+              e.element?.worldEffect &&
+                (0, M.jsx)(`p`, {
+                  className: `mt-1 font-mono text-[8px] tracking-[0.08em] text-[#8b8598]`,
+                  children: e.element.worldEffect,
                 }),
             ],
           }),
