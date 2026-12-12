@@ -94,12 +94,14 @@ Launch: [`hyperfighters/index.html`](hyperfighters/index.html)
 ### Elemental Descent
 
 Descend through shifting rooms, collect fragments, and unlock elements. Reach
-depth 50 in Worlds 1 and 2, then depth 75 in World 3 to unlock the next world:
-World 2 has 25 additional elements, World 3 has 30, and World 4 adds 30
-celestial elements. World 4 includes 10
-elements with three awakening stages, 15 with one awakening, and 5 without
-awakenings. Its three-stage elements gain a 30% trait buff with no debuff when
-awakened. World 2 elements each have a custom four-move set. Their X moves mark
+depth 50 in Worlds 1 and 2, then depth 75 in Worlds 3 and 4 to unlock the next
+world: World 2 has 25 additional elements, World 3 has 30, World 4 adds 30
+celestial elements, and World 5 adds 35 blood-themed elements. World 4 includes
+10 elements with three awakening stages, 15 with one awakening, and 5 without
+awakenings; World 5 includes 15 with three stages, 15 with one awakening, and 5
+without awakenings. Three-stage elements in Worlds 4 and 5 gain a 30% trait
+buff with no debuff when awakened. World 5 uses blood fragments. World 2
+elements each have a custom four-move set. Their X moves mark
 affected enemies for four seconds, making them take 35% more damage; follow
 with V moves to cash in on the setup. Use the world tabs to choose elements
 from any unlocked roster; unlocking elements and awakening moves uses that
@@ -109,14 +111,27 @@ movement speed, and attack speed; higher-world elements instead deal 10% more
 damage in lower worlds while their other stats are reduced by 10%. Progress,
 currencies, and each world's current depth are saved in browser storage, and
 upgrade levels are shared between worlds. Aquatic fragments are blue, volcanic
-fragments orange, and astral fragments cyan. Elements normally have a themed
+fragments orange, astral fragments cyan, and blood fragments red. Elements
+normally have a themed
 10% buff and 10% debuff;
-awakened and inherently unawakenable elements have a 20% buff, except World
-4's three-stage elements, which gain a 30% buff and no debuff when awakened.
+awakened and inherently unawakenable elements have a 20% buff, except the
+three-stage elements in Worlds 4 and 5, which gain a 30% buff and no debuff
+when awakened.
 Regular rooms may include 24-second survival trials with enemy waves, rift
 surges with faster enemies and bonus fragments, or recovery shrines. Foes vary
-between stalkers, skirmishers, and brutes; bosses have ravager, warden, or
-tempest variants with different attacks.
+between stalkers, skirmishers, and brutes. Minibosses include Joltbolt (very
+fast), Unmovable Object (slow and tanky), and The Strongest Blade (high
+damage); awakened bosses have ravager, warden, or tempest variants. The top-left
+room label shows the active modifier or encounter type. Rooms can carry one of
+19 debuff modifiers: Corrupted Star (-10% damage), Astral Ward (-10% defense),
+Fleetfoot (-10% movement speed), Rapid Orbit (-10% attack speed), Glass Resolve
+(+20% damage taken), Ironhide (+25% enemy health), Frenzied Foes (+20% enemy
+speed), Bloodthirst (+20% enemy contact damage), Shattered Time (-20%
+invulnerability duration), Fragment Tax (-30% fragments), Withering Veil
+(-50% healing), Null Regeneration (suppressed regeneration), Venom Haze (3
+damage per second), Crowded Depth (+2 enemies), Distant Shards (-50% pickup
+range), Colossus Curse (+20% enemy size), Crushing Gravity (-20% movement
+speed), Dull Edge (-15% damage), and Cracked Guard (-15% defense).
 The Momentum upgrade builds bonus damage from landed hits and resets when you
 take damage.
 During a run, the SYSTEM panel shows your total upgrade levels; press `U` to
