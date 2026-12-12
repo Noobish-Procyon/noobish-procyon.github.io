@@ -1012,6 +1012,14 @@ function worldFragmentLabel(world) {
         ? `ASTRAL`
         : `FRAG`;
 }
+var ROOM_ENEMY_ARCHETYPES = {
+  stalker: { health: 1, speed: 1, size: 1, color: `#d9774d`, title: `STALKER` },
+  skirmisher: { health: 0.65, speed: 1.6, size: 0.82, color: `#e5b85c`, title: `SKIRMISHER` },
+  brute: { health: 1.8, speed: 0.72, size: 1.28, color: `#b95757`, title: `BRUTE` },
+  ravager: { health: 0.82, speed: 1.45, size: 1.08, fireRate: 0.75, color: `#df7656`, title: `RAVAGER` },
+  warden: { health: 1.4, speed: 0.72, size: 1.2, fireRate: 1.45, color: `#7592c9`, title: `WARDEN` },
+  tempest: { health: 1, speed: 1, size: 1, fireRate: 0.9, color: `#a67cc8`, title: `TEMPEST` },
+};
 function l(e, t) {
   let {
     engine: n,
@@ -4108,7 +4116,13 @@ function x(e) {
     let r = n.type !== `enemy`,
       i =
         n.type === `awakenedBoss` ? a.find((e) => e.id === n.elementId) : null,
-      o = i ? i.color : r ? `#c25a6b` : `#d9774d`;
+      o = i
+        ? i.color
+        : n.type === `miniboss`
+          ? ROOM_ENEMY_ARCHETYPES[n.variant]?.color || `#c25a6b`
+          : r
+            ? `#c25a6b`
+            : ROOM_ENEMY_ARCHETYPES[n.variant]?.color || `#d9774d`;
     if (
       (t.save(),
       (t.globalAlpha = n.hit > 0 ? 0.55 : 1),
@@ -4135,7 +4149,7 @@ function x(e) {
         (t.fillStyle = `#e8dcc2`),
         (t.font = `600 8px 'DM Mono', monospace`),
         (t.textAlign = `center`));
-      let r = i ? e.elementName(i) : `MINIBOSS`;
+      let r = ROOM_ENEMY_ARCHETYPES[n.variant]?.title || `MINIBOSS`;
       (t.fillText(r, n.x, n.y + 3),
         (t.fillStyle = `rgba(255,255,255,0.16)`),
         t.fillRect(n.x - 34, n.y - n.r - 12, 68, 4),
@@ -4613,8 +4627,15 @@ var j = class {
           mathFactorialTime: 0,
           status: { slow: 0, root: 0, stun: 0, poison: 0, glitch: 0 },
           roomCleared: !1,
+          roomEvent: null,
+          objectiveTimer: 0,
+          objectiveWaveTimer: 0,
+          objectiveWaves: 0,
+          enemySpeedMultiplier: 1,
+          roomFragmentBonus: 0,
           gateOpen: !1,
           bossElement: null,
+          bossVariant: null,
           shake: 0,
         }),
         this.restoreUpgrades(),
@@ -5745,7 +5766,10 @@ var j = class {
       ((t.combo += 1), (t.comboTimer = 2.2));
       let n = e.type === `awakenedBoss`,
         r = e.type === `miniboss`,
-        i = n ? 20 : r ? 5 : 1;
+        i =
+          (n ? 20 : r ? 5 : 1) +
+          t.fragmentBonus +
+          (t.roomFragmentBonus || 0);
       if (
         (t.entities.push({
           type: `fragment`,
@@ -5753,7 +5777,7 @@ var j = class {
           x: e.x,
           y: e.y,
           r: 9,
-          value: i + t.fragmentBonus,
+          value: i,
           spin: 0,
           vx: 0,
           vy: 0,
@@ -6210,7 +6234,23 @@ var j = class {
         (this.history = [{ x: t / 2, y: n / 2, t: e.time }]));
       let r = e.room % 10 == 0,
         i = !r && e.room % 5 == 0,
-        elementWorld = this.profile.world,
+        eventRoll = !r && !i && e.room > 1 ? Math.random() : 1;
+      e.roomEvent =
+        eventRoll < 0.1
+          ? `survival`
+          : eventRoll < 0.22
+            ? `rift`
+            : eventRoll < 0.34
+              ? `sanctuary`
+              : null;
+      ((e.objectiveTimer = e.roomEvent === `survival` ? 24 : 0),
+        (e.objectiveWaveTimer = 6),
+        (e.objectiveWaves = 0),
+        (e.enemySpeedMultiplier = e.roomEvent === `rift` ? 1.22 : 1),
+        (e.roomFragmentBonus =
+          e.roomEvent === `rift` || e.roomEvent === `survival` ? 1 : 0),
+        e.roomEvent === `sanctuary` && this.heal(Math.ceil(e.maxHealth * 0.2)));
+      let elementWorld = this.profile.world,
         c = a.filter(
           (element) =>
             (element.world || 1) === elementWorld &&
@@ -6224,11 +6264,18 @@ var j = class {
         ? (s.length ? s : c)[Math.floor(Math.random() * (s.length || c.length))]
             ?.id || null
         : null;
+      e.bossVariant = r || i
+        ? [`ravager`, `warden`, `tempest`][Math.floor(Math.random() * 3)]
+        : null;
       let l = 3 + Math.min(5, e.room + 1);
-      for (let t = 0; t < l; t++) e.entities.push(this.makeEnemy(`enemy`));
+      let enemyVariants = [`stalker`, `skirmisher`, `brute`];
+      for (let t = 0; t < l; t++)
+        e.entities.push(
+          this.makeEnemy(`enemy`, enemyVariants[(t + e.room) % enemyVariants.length]),
+        );
       (r
-        ? e.entities.push(this.makeEnemy(`awakenedBoss`))
-        : i && e.entities.push(this.makeEnemy(`miniboss`)),
+        ? e.entities.push(this.makeEnemy(`awakenedBoss`, e.bossVariant))
+        : i && e.entities.push(this.makeEnemy(`miniboss`, e.bossVariant)),
         (this.decor = Array.from({ length: 9 }, () => ({
           x: 45 + Math.random() * Math.max(1, t - 90),
           y: 45 + Math.random() * Math.max(1, n - 90),
@@ -6239,9 +6286,15 @@ var j = class {
       (this.addLog(
         `ROOM ${String(e.room).padStart(2, `0`)}`,
         r
-          ? `An awakened ${u ? this.elementName(u) : `element`} boss guards this depth.`
+          ? `A ${ROOM_ENEMY_ARCHETYPES[e.bossVariant].title.toLowerCase()} awakened ${u ? this.elementName(u) : `element`} boss guards this depth.`
           : i
-            ? `A miniboss blocks the way.`
+            ? `A ${ROOM_ENEMY_ARCHETYPES[e.bossVariant].title.toLowerCase()} blocks the way.`
+            : e.roomEvent === `survival`
+              ? `Survive for 24 seconds as enemy waves arrive.`
+              : e.roomEvent === `rift`
+                ? `A rift surge speeds up enemies and increases their fragment drops.`
+                : e.roomEvent === `sanctuary`
+                  ? `A recovery shrine restores some health.`
             : `${o[(e.room - 1) % o.length]}.`,
       ),
         r && (e.shake = 0.35),
@@ -6254,7 +6307,7 @@ var j = class {
             `Depth 10 reached — pick a colorway in the panel.`,
           )));
     }
-    makeEnemy(e) {
+    makeEnemy(e, variant = null) {
       let { w: t, h: n } = this,
         r = Math.floor(Math.random() * 4),
         i =
@@ -6270,32 +6323,41 @@ var j = class {
               ? n - 30
               : 50 + Math.random() * Math.max(1, n - 100),
         o = 1 + Math.floor((this.st.room - 1) / 15) * 0.25,
+        variantName =
+          variant ||
+          (e === `enemy`
+            ? [`stalker`, `skirmisher`, `brute`][Math.floor(Math.random() * 3)]
+            : [`ravager`, `warden`, `tempest`][Math.floor(Math.random() * 3)]),
+        archetype = ROOM_ENEMY_ARCHETYPES[variantName],
         s =
           e === `awakenedBoss`
             ? 1500 + this.st.room * 15
             : e === `miniboss`
               ? 360 + this.st.room * 10
               : Math.ceil((35 + this.st.room * 5) * 1.15),
-        c = Math.ceil(s * o);
+        c = Math.ceil(s * o * archetype.health);
       return {
         id: E++,
         type: e,
+        variant: variantName,
         x: i,
         y: a,
         r:
-          e === `awakenedBoss`
+          (e === `awakenedBoss`
             ? 37
             : e === `miniboss`
               ? 27
-              : 11 + Math.random() * 4,
+              : 11 + Math.random() * 4) * archetype.size,
         hp: c,
         maxHp: c,
         speed:
-          e === `awakenedBoss`
+          (e === `awakenedBoss`
             ? 34
             : e === `miniboss`
               ? 27
-              : (38 + Math.random() * 20) * 1.15,
+              : (38 + Math.random() * 20) * 1.15) *
+          archetype.speed *
+          (this.st.enemySpeedMultiplier || 1),
         elementId:
           e === `awakenedBoss`
             ? this.st.bossElement
@@ -6307,7 +6369,10 @@ var j = class {
                   ? `aether`
                 : null,
         hit: 0,
-        fireTimer: e === `enemy` ? 0 : 1.2 + Math.random(),
+        fireTimer:
+          e === `enemy`
+            ? 0
+            : 1.2 + Math.random() * (archetype.fireRate || 1),
         burn: 0,
         poison: 0,
         slow: 0,
@@ -6336,7 +6401,13 @@ var j = class {
             ...c,
           });
         };
-      if (!n) i(0, 155, 7, 12);
+      if (e.variant === `tempest`)
+        [-0.36, -0.18, 0, 0.18, 0.36].forEach((e) =>
+          i(e, 180, 7, 10, { pierce: !0 }),
+        );
+      else if (e.variant === `warden`)
+        i(0, 125, 13, 16, { homing: !0 });
+      else if (!n) i(0, 155, 7, 12);
       else if (n.id === `fire`)
         [-0.22, 0, 0.22].forEach((e) => i(e, 185, 9, 14, { splash: 7 }));
       else if (n.id === `ice`)
@@ -6384,7 +6455,9 @@ var j = class {
                 ? (i(-0.15, 165, 10, 13), i(0.15, 165, 10, 13, { homing: !0 }))
                 : n.id === `duality` &&
                   [-0.2, 0.2].forEach((e) => i(e, 190, 8, 12, { pierce: !0 }));
-      e.fireTimer = e.type === `awakenedBoss` ? 1.2 : 1.4;
+      e.fireTimer =
+        (e.type === `awakenedBoss` ? 1.2 : 1.4) *
+        (ROOM_ENEMY_ARCHETYPES[e.variant]?.fireRate || 1);
     }
     update(e) {
       let t = this.st;
@@ -6401,6 +6474,25 @@ var j = class {
       let { w: n, h: r } = this,
         i = t.player;
       t.time += e;
+      if (t.roomEvent === `survival` && !t.roomCleared) {
+        t.objectiveTimer = Math.max(0, t.objectiveTimer - e);
+        t.objectiveWaveTimer -= e;
+        if (
+          t.objectiveTimer > 0 &&
+          t.objectiveWaveTimer <= 0 &&
+          t.objectiveWaves < 3
+        ) {
+          let variant = [`skirmisher`, `brute`, `skirmisher`][t.objectiveWaves];
+          for (let waveEnemy = 0; waveEnemy < 2; waveEnemy++)
+            t.entities.push(this.makeEnemy(`enemy`, variant));
+          t.objectiveWaves += 1;
+          t.objectiveWaveTimer = 6;
+          this.addLog(`SURVIVAL WAVE`, `Wave ${t.objectiveWaves} has arrived.`);
+        }
+        if (t.objectiveTimer === 0)
+          for (let enemy of t.entities)
+            if (enemy.type !== `fragment`) enemy.dead = !0;
+      }
       for (let n of Object.keys(t.status))
         t.status[n] = Math.max(0, t.status[n] - e);
       t.regeneration > 0 && this.heal(t.regeneration * e);
@@ -6532,7 +6624,15 @@ var j = class {
           T(i, a) < i.r + a.r &&
             a.hit === 0 &&
             (this.hurtPlayer(
-              a.type === `awakenedBoss` ? 18 : a.type === `miniboss` ? 14 : 8,
+            a.type === `awakenedBoss`
+              ? 18
+              : a.type === `miniboss`
+                ? 14
+                : a.variant === `brute`
+                  ? 12
+                  : a.variant === `skirmisher`
+                    ? 7
+                    : 8,
             ),
             (t.combo = 0),
             (t.comboTimer = 0),
@@ -6761,7 +6861,10 @@ var j = class {
             e.y < r + 30,
         )),
         (t.entities = t.entities.filter((e) => !e.dead)),
-        !t.roomCleared && !t.entities.some((e) => e.type !== `fragment`))
+        !t.roomCleared &&
+        (t.roomEvent === `survival`
+          ? t.objectiveTimer <= 0
+          : !t.entities.some((e) => e.type !== `fragment`)))
       ) {
         ((t.roomCleared = !0), (t.score += 500));
         for (let e of t.entities)
@@ -6807,7 +6910,13 @@ var j = class {
               ? `MINIBOSS`
               : e.roomCleared
                 ? `ROOM CLEARED`
-                : `CLEAR THE ROOM`,
+                : e.roomEvent === `survival`
+                  ? `SURVIVE · ${Math.ceil(e.objectiveTimer)}S`
+                  : e.roomEvent === `rift`
+                    ? `RIFT SURGE · CLEAR`
+                    : e.roomEvent === `sanctuary`
+                      ? `RECOVERY SHRINE · CLEAR`
+                      : `CLEAR THE ROOM`,
         health: Math.max(0, Math.ceil(e.health)),
         maxHealth: e.maxHealth,
         world: this.profile.world,
