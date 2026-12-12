@@ -5974,7 +5974,7 @@ var j = class {
         this.awakeningLevel(a.find((element) => element.id === t.bossElement)) <
           elementAwakeningMaximum(
             a.find((element) => element.id === t.bossElement),
-          ))
+          )
       ) {
         let e = a.find((e) => e.id === t.bossElement),
           level = this.awakeningLevel(e) + 1,
