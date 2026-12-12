@@ -113,6 +113,10 @@ fragments orange, and astral fragments cyan. Elements normally have a themed
 10% buff and 10% debuff;
 awakened and inherently unawakenable elements have a 20% buff, except World
 4's three-stage elements, which gain a 30% buff and no debuff when awakened.
+Regular rooms may include 24-second survival trials with enemy waves, rift
+surges with faster enemies and bonus fragments, or recovery shrines. Foes vary
+between stalkers, skirmishers, and brutes; bosses have ravager, warden, or
+tempest variants with different attacks.
 The Momentum upgrade builds bonus damage from landed hits and resets when you
 take damage.
 During a run, the SYSTEM panel shows your total upgrade levels; press `U` to
