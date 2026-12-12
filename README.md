@@ -93,18 +93,22 @@ Launch: [`hyperfighters/index.html`](hyperfighters/index.html)
 
 ### Elemental Descent
 
-Descend through shifting rooms, collect fragments, and unlock elements. World 1
-includes the original roster and Math; reach depth 50 there to unlock World 2,
-with 25 additional elements and a separate aquatic-fragment currency. World 2
-elements each have a custom four-move set. Their X moves mark affected enemies
-for four seconds, making them take 35% more damage; follow with V moves to cash
-in on the setup. World 2 enemies wield World 1's Water element. Use the World 1
-and World 2 tabs to choose elements from either roster in either world;
-unlocking elements and awakening moves uses that element's home-world currency.
-Progress and each world's current depth are saved in browser storage, and
-upgrade levels are shared between worlds. Every element has a themed 10% buff
-and 10% debuff;
-awakened and inherently unawakenable elements have a 20% buff.
+Descend through shifting rooms, collect fragments, and unlock elements. Reach
+depth 50 in Worlds 1 and 2, then depth 75 in World 3 to unlock the next world:
+World 2 has 25 additional elements, World 3 has 30, and World 4 adds 30
+celestial elements. World 4 includes 10
+elements with three awakening stages, 15 with one awakening, and 5 without
+awakenings. Its three-stage elements gain a 30% trait buff with no debuff when
+awakened. World 2 elements each have a custom four-move set. Their X moves mark
+affected enemies for four seconds, making them take 35% more damage; follow
+with V moves to cash in on the setup. Use the world tabs to choose elements
+from any unlocked roster; unlocking elements and awakening moves uses that
+element's home-world currency. Progress, currencies, and each world's current
+depth are saved in browser storage, and upgrade levels are shared between
+worlds. Aquatic fragments are blue, volcanic fragments orange, and astral
+fragments cyan. Elements normally have a themed 10% buff and 10% debuff;
+awakened and inherently unawakenable elements have a 20% buff, except World
+4's three-stage elements, which gain a 30% buff and no debuff when awakened.
 The Momentum upgrade builds bonus damage from landed hits and resets when you
 take damage.
 During a run, the SYSTEM panel shows your total upgrade levels; press `U` to
