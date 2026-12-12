@@ -103,10 +103,14 @@ awakened. World 2 elements each have a custom four-move set. Their X moves mark
 affected enemies for four seconds, making them take 35% more damage; follow
 with V moves to cash in on the setup. Use the world tabs to choose elements
 from any unlocked roster; unlocking elements and awakening moves uses that
-element's home-world currency. Progress, currencies, and each world's current
-depth are saved in browser storage, and upgrade levels are shared between
-worlds. Aquatic fragments are blue, volcanic fragments orange, and astral
-fragments cyan. Elements normally have a themed 10% buff and 10% debuff;
+element's home-world currency. Unlocked elements can be equipped in any
+unlocked world. Off-world elements have 10% lower health, damage, defense,
+movement speed, and attack speed; higher-world elements instead deal 10% more
+damage in lower worlds while their other stats are reduced by 10%. Progress,
+currencies, and each world's current depth are saved in browser storage, and
+upgrade levels are shared between worlds. Aquatic fragments are blue, volcanic
+fragments orange, and astral fragments cyan. Elements normally have a themed
+10% buff and 10% debuff;
 awakened and inherently unawakenable elements have a 20% buff, except World
 4's three-stage elements, which gain a 30% buff and no debuff when awakened.
 The Momentum upgrade builds bonus damage from landed hits and resets when you
