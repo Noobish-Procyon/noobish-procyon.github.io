@@ -642,6 +642,87 @@ var r = t(e(), 1),
     cost: 180 + index * 10,
     moveCosts: [210 + index * 5, 220 + index * 5, 230 + index * 5, 240 + index * 5],
   })),
+  W5 = [
+    { id: `sanguine`, name: `SANGUINE`, color: `#a51d45`, combatId: `blood`, stats: [4, 5, 3, 3, 1], trait: [`damage`, `defense`], awakenedName: `HEMOBORN`, nextAwakening: { name: `PRIMORDIAL HEMOBORN` } },
+    { id: `bloodmoon`, name: `BLOODMOON`, color: `#7d2045`, combatId: `dark`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `defense`], awakenedName: `RUBY ECLIPSE`, nextAwakening: { name: `ECLIPSE OF BLOOD` } },
+    { id: `heartfire`, name: `HEARTFIRE`, color: `#e34d3d`, combatId: `fire`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `moveSpeed`], awakenedName: `PULSEFLAME`, nextAwakening: { name: `INFERNAL HEART` } },
+    { id: `veinweaver`, name: `VEINWEAVER`, color: `#9e315f`, combatId: `mystic`, stats: [3, 4, 3, 4, 2], trait: [`attackSpeed`, `moveSpeed`], awakenedName: `VEIN SOVEREIGN`, nextAwakening: { name: `LIFEBLOOD ARCHON` } },
+    { id: `lifeblood`, name: `LIFEBLOOD`, color: `#bd4252`, combatId: `nature`, stats: [5, 3, 5, 2, 1], trait: [`defense`, `moveSpeed`], awakenedName: `VITAL ROOT`, nextAwakening: { name: `WORLDHEART` } },
+    { id: `hemomancer`, name: `HEMOMANCER`, color: `#74304e`, combatId: `dark`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `moveSpeed`], awakenedName: `RED WITCH`, nextAwakening: { name: `HEMAL EMPEROR` } },
+    { id: `redshift`, name: `REDSHIFT`, color: `#f05a55`, combatId: `electric`, stats: [2, 4, 2, 5, 3], trait: [`attackSpeed`, `defense`], awakenedName: `RUBY PULSAR`, nextAwakening: { name: `BLOOD QUASAR` } },
+    { id: `bloodstorm`, name: `BLOODSTORM`, color: `#bb3348`, combatId: `wind`, stats: [3, 4, 2, 4, 3], trait: [`moveSpeed`, `damage`], awakenedName: `GORE TEMPEST`, nextAwakening: { name: `RED APOCALYPSE` } },
+    { id: `crimson`, name: `CRIMSON`, color: `#c51f3a`, combatId: `blood`, stats: [4, 5, 2, 3, 2], trait: [`damage`, `defense`], awakenedName: `CRIMSON LORD`, nextAwakening: { name: `ETERNAL CRIMSON` } },
+    { id: `scarlet`, name: `SCARLET`, color: `#ed594e`, combatId: `fire`, stats: [3, 4, 2, 4, 3], trait: [`damage`, `moveSpeed`], awakenedName: `SCARLET FLARE`, nextAwakening: { name: `SCARLET SUN` } },
+    { id: `bloodsteel`, name: `BLOODSTEEL`, color: `#8b3c50`, combatId: `metal`, stats: [5, 3, 5, 1, 2], trait: [`defense`, `moveSpeed`], awakenedName: `VEINFORGED`, nextAwakening: { name: `RED TITAN` } },
+    { id: `hemorrhage`, name: `HEMORRHAGE`, color: `#d12646`, combatId: `poison`, stats: [3, 5, 2, 3, 3], trait: [`damage`, `defense`], awakenedName: `RED DELUGE`, nextAwakening: { name: `ENDLESS BLEED` } },
+    { id: `soulblood`, name: `SOULBLOOD`, color: `#92365e`, combatId: `soul`, stats: [4, 4, 3, 3, 2], trait: [`defense`, `attackSpeed`], awakenedName: `SOULREAVER`, nextAwakening: { name: `ANCESTRAL VEIN` } },
+    { id: `bloodrose`, name: `BLOODROSE`, color: `#d94c68`, combatId: `nature`, stats: [4, 3, 5, 2, 2], trait: [`defense`, `attackSpeed`], awakenedName: `THORNED HEART`, nextAwakening: { name: `ROSE OF RUIN` } },
+    { id: `sanguivore`, name: `SANGUIVORE`, color: `#6e1739`, combatId: `dark`, stats: [2, 5, 2, 4, 3], trait: [`damage`, `moveSpeed`], awakenedName: `VEIN DEVOURER`, nextAwakening: { name: `WORLD EATER` } },
+    { id: `artery`, name: `ARTERY`, color: `#c5374d`, combatId: `blood`, stats: [4, 4, 3, 3, 2], trait: [`damage`, `defense`], awakenedName: `GREAT ARTERY` },
+    { id: `marrow`, name: `MARROW`, color: `#ddaa9b`, combatId: `metal`, stats: [5, 2, 5, 1, 2], trait: [`defense`, `moveSpeed`], awakenedName: `RED OSSUARY` },
+    { id: `vampire`, name: `VAMPIRE`, color: `#561c34`, combatId: `dark`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `moveSpeed`], awakenedName: `NIGHTSTALKER` },
+    { id: `redtide`, name: `RED TIDE`, color: `#c93556`, combatId: `water`, stats: [3, 4, 3, 3, 3], trait: [`moveSpeed`, `damage`], awakenedName: `GORE CURRENT` },
+    { id: `hemoglobin`, name: `HEMOGLOBIN`, color: `#a92d3b`, combatId: `blood`, stats: [4, 4, 3, 3, 2], trait: [`damage`, `defense`], awakenedName: `OXYGEN KING` },
+    { id: `hematite`, name: `HEMATITE`, color: `#704350`, combatId: `crystal`, stats: [4, 3, 5, 1, 3], trait: [`defense`, `moveSpeed`], awakenedName: `RUBY CRYSTAL` },
+    { id: `leech`, name: `LEECH`, color: `#677c42`, combatId: `poison`, stats: [3, 4, 3, 3, 3], trait: [`damage`, `defense`], awakenedName: `BLOOD LEECH` },
+    { id: `pulse`, name: `PULSE`, color: `#e95365`, combatId: `electric`, stats: [3, 4, 2, 5, 2], trait: [`attackSpeed`, `defense`], awakenedName: `HEARTBEAT` },
+    { id: `bloodglass`, name: `BLOODGLASS`, color: `#a53c55`, combatId: `crystal`, stats: [4, 3, 5, 2, 2], trait: [`defense`, `moveSpeed`], awakenedName: `RUBY MIRROR` },
+    { id: `flesh`, name: `FLESH`, color: `#cc837e`, combatId: `nature`, stats: [5, 3, 4, 2, 2], trait: [`defense`, `attackSpeed`], awakenedName: `LIVING MASS` },
+    { id: `phlebotomy`, name: `PHLEBOTOMY`, color: `#a92b47`, combatId: `poison`, stats: [2, 5, 2, 4, 3], trait: [`damage`, `moveSpeed`], awakenedName: `VEIN PIERCER` },
+    { id: `bloodmist`, name: `BLOODMIST`, color: `#b04b63`, combatId: `gas`, stats: [3, 4, 3, 3, 3], trait: [`damage`, `defense`], awakenedName: `SCARLET WRAITH` },
+    { id: `clot`, name: `CLOT`, color: `#842b43`, combatId: `metal`, stats: [5, 2, 5, 1, 2], trait: [`defense`, `moveSpeed`], awakenedName: `LIVING ARMOR` },
+    { id: `drain`, name: `DRAIN`, color: `#78364d`, combatId: `soul`, stats: [3, 5, 3, 3, 2], trait: [`damage`, `defense`], awakenedName: `LIFEDRAIN` },
+    { id: `rubicite`, name: `RUBICITE`, color: `#c94751`, combatId: `crystal`, stats: [4, 4, 4, 2, 2], trait: [`defense`, `attackSpeed`], awakenedName: `RUBY CORE` },
+    { id: `bloodshard`, name: `BLOODSHARD`, color: `#bc263d`, combatId: `crystal`, stats: [4, 4, 4, 2, 2], trait: [`defense`, `attackSpeed`] },
+    { id: `carmine`, name: `CARMINE`, color: `#d9364f`, combatId: `fire`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `defense`] },
+    { id: `coagulate`, name: `COAGULATE`, color: `#823b45`, combatId: `metal`, stats: [5, 2, 5, 1, 2], trait: [`defense`, `moveSpeed`] },
+    { id: `plasmaheart`, name: `PLASMA HEART`, color: `#f06472`, combatId: `electric`, stats: [3, 4, 2, 5, 2], trait: [`attackSpeed`, `defense`] },
+    { id: `redfog`, name: `RED FOG`, color: `#a83b50`, combatId: `gas`, stats: [3, 4, 3, 3, 3], trait: [`damage`, `defense`] },
+  ].map((element, index) => {
+    let { stats, trait, ...definition } = element,
+      moves = (form) => [
+        `${form} LANCE`,
+        `${form} SURGE`,
+        `${form} AEGIS`,
+        `${form} NOVA`,
+      ];
+    return {
+      ...definition,
+      world: 5,
+      cost: 240 + index * 10,
+      baseMoves: [
+        `${definition.name} BOLT`,
+        `${definition.name} SURGE`,
+        `${definition.name} VEIL`,
+        `${definition.name} NOVA`,
+      ],
+      ...(definition.awakenedName
+        ? { awakeMoves: moves(definition.awakenedName) }
+        : {}),
+      ...(definition.nextAwakening
+        ? {
+            nextAwakening: {
+              name: definition.nextAwakening.name,
+              moves: moves(definition.nextAwakening.name),
+              costs: [
+                360 + index * 5,
+                380 + index * 5,
+                400 + index * 5,
+                420 + index * 5,
+              ],
+            },
+          }
+        : {}),
+      moveCosts: [
+        260 + index * 5,
+        270 + index * 5,
+        280 + index * 5,
+        290 + index * 5,
+      ],
+      stats,
+      trait,
+    };
+  }),
   o = [
     `THE SUNKEN VESTIBULE`,
     `MOSS LANTERN HALL`,
@@ -697,7 +778,7 @@ var r = t(e(), 1),
       text: `+2% damage per hit in your streak, capped at +3% per level. Taking damage resets it.`,
     },
   ];
-a.push(...W2, ...W3, ...W4);
+a.push(...W2, ...W3, ...W4, ...W5);
 function elementAwakeningMaximum(e) {
   return e?.nextAwakening
     ? 2
@@ -730,6 +811,11 @@ var ELEMENT_B_MOVES = {
   satellite: `ORBITAL STRIKE`,
   stardust: `STARDUST STORM`,
   voidstar: `VOID SUPERNOVA`,
+  bloodshard: `HEMAL BURST`,
+  carmine: `CARMINE SUPERNOVA`,
+  coagulate: `COAGULATION WAVE`,
+  plasmaheart: `HEART OF PLASMA`,
+  redfog: `CRIMSON VEIL`,
 };
 var ELEMENT_STAT_POINTS = {
   fire: [2, 5, 1, 4, 3],
@@ -843,6 +929,8 @@ var ELEMENT_STAT_POINTS = {
   stardust: [3, 3, 3, 4, 4],
   voidstar: [3, 5, 3, 3, 3],
 };
+for (let element of W5)
+  ELEMENT_STAT_POINTS[element.id] = element.stats;
 function getElementStatPoints(e, bonus = {}) {
   let values = e && ELEMENT_STAT_POINTS[e.id];
   if (!values)
@@ -977,11 +1065,13 @@ var ELEMENT_TRAITS = {
     attackSpeed: `ATTACK SPEED`,
     defense: `DEFENSE`,
   };
+for (let element of W5)
+  ELEMENT_TRAITS[element.id] = element.trait;
 function getElementTraitDetails(e, awakeningLevel = 0) {
   if (!e) return null;
   let t = ELEMENT_TRAITS[e.id];
   if (!t) return null;
-  let noDebuff = e.world === 4 && e.nextAwakening && awakeningLevel > 0;
+  let noDebuff = e.world >= 4 && e.nextAwakening && awakeningLevel > 0;
   let n = noDebuff
     ? 30
     : awakeningLevel > 0 || !(e.awakeMoves || e.forms || e.nextAwakening)
@@ -1001,7 +1091,9 @@ function worldFragmentColor(world) {
       ? `#f97316`
       : world === 4
         ? `#06b6d4`
-        : `#b78aff`;
+        : world === 5
+          ? `#dc2626`
+          : `#b78aff`;
 }
 function worldFragmentLabel(world) {
   return world === 2
@@ -1010,7 +1102,9 @@ function worldFragmentLabel(world) {
       ? `VOLCANIC`
       : world === 4
         ? `ASTRAL`
-        : `FRAG`;
+        : world === 5
+          ? `BLOOD`
+          : `FRAG`;
 }
 var ROOM_ENEMY_ARCHETYPES = {
   stalker: { health: 1, speed: 1, size: 1, color: `#d9774d`, title: `STALKER` },
@@ -1019,7 +1113,32 @@ var ROOM_ENEMY_ARCHETYPES = {
   ravager: { health: 0.82, speed: 1.45, size: 1.08, fireRate: 0.75, color: `#df7656`, title: `RAVAGER` },
   warden: { health: 1.4, speed: 0.72, size: 1.2, fireRate: 1.45, color: `#7592c9`, title: `WARDEN` },
   tempest: { health: 1, speed: 1, size: 1, fireRate: 0.9, color: `#a67cc8`, title: `TEMPEST` },
+  joltbolt: { health: 0.85, speed: 2.3, size: 0.9, fireRate: 0.65, damageMultiplier: 1.1, contactDamage: 12, color: `#f3df56`, title: `JOLTBOLT` },
+  unmovableObject: { health: 3, speed: 0.28, size: 1.5, fireRate: 1.7, damageMultiplier: 1.4, contactDamage: 18, color: `#8e7668`, title: `UNMOVABLE OBJECT` },
+  strongestBlade: { health: 1.4, speed: 1.1, size: 1.08, fireRate: 0.9, damageMultiplier: 1.75, contactDamage: 25, color: `#d84f6d`, title: `THE STRONGEST BLADE` },
 };
+var ROOM_MODIFIER_CHANCE = 0.32;
+var ROOM_MODIFIERS = [
+  { id: `corruptedStar`, title: `CORRUPTED STAR`, description: `A corrupted star weakens your attacks by 10%.`, status: `-10% DAMAGE`, damage: 0.9 },
+  { id: `astralWard`, title: `ASTRAL WARD`, description: `An astral ward weakens your defense by 10%.`, status: `-10% DEFENSE`, defense: 0.9 },
+  { id: `fleetfoot`, title: `FLEETFOOT`, description: `Fleetfoot slows your movement by 10%.`, status: `-10% MOVE SPEED`, moveSpeed: 0.9 },
+  { id: `rapidOrbit`, title: `RAPID ORBIT`, description: `Rapid Orbit slows your attacks by 10%.`, status: `-10% ATTACK SPEED`, attackSpeed: 0.9 },
+  { id: `glassResolve`, title: `GLASS RESOLVE`, description: `You take 20% more damage.`, status: `+20% DAMAGE TAKEN`, incomingDamage: 1.2 },
+  { id: `ironhide`, title: `IRONHIDE`, description: `Enemies have 25% more health.`, status: `+25% ENEMY HEALTH`, enemyHealth: 1.25 },
+  { id: `frenziedFoes`, title: `FRENZIED FOES`, description: `Enemies move 20% faster.`, status: `+20% ENEMY SPEED`, enemySpeed: 1.2 },
+  { id: `bloodthirst`, title: `BLOODTHIRST`, description: `Enemy contact attacks deal 20% more damage.`, status: `+20% CONTACT DAMAGE`, enemyDamage: 1.2 },
+  { id: `shatteredTime`, title: `SHATTERED TIME`, description: `Your damage-invulnerability window is 20% shorter.`, status: `-20% INVULN TIME`, invulnerability: 0.8 },
+  { id: `fragmentTax`, title: `FRAGMENT TAX`, description: `Enemies drop 30% fewer fragments.`, status: `-30% FRAGMENTS`, fragmentYield: 0.7 },
+  { id: `witheringVeil`, title: `WITHERING VEIL`, description: `All healing is reduced by 50%.`, status: `-50% HEALING`, healing: 0.5 },
+  { id: `nullRegeneration`, title: `NULL REGENERATION`, description: `Health regeneration is suppressed.`, status: `NO REGENERATION`, regeneration: 0 },
+  { id: `venomHaze`, title: `VENOM HAZE`, description: `Toxic air drains 3 health per second.`, status: `3 DAMAGE / SEC`, damagePerSecond: 3 },
+  { id: `crowdedDepth`, title: `CROWDED DEPTH`, description: `Two extra enemies join the room.`, status: `+2 ENEMIES`, extraEnemies: 2 },
+  { id: `distantShards`, title: `DISTANT SHARDS`, description: `Your fragment pickup range is halved.`, status: `-50% PICKUP RANGE`, magnet: 0.5 },
+  { id: `colossusCurse`, title: `COLOSSUS CURSE`, description: `Enemies are 20% larger and harder to evade.`, status: `+20% ENEMY SIZE`, enemySize: 1.2 },
+  { id: `crushingGravity`, title: `CRUSHING GRAVITY`, description: `Your movement speed is reduced by 20%.`, status: `-20% MOVE SPEED`, moveSpeed: 0.8 },
+  { id: `dullEdge`, title: `DULL EDGE`, description: `Your damage is reduced by 15%.`, status: `-15% DAMAGE`, damage: 0.85 },
+  { id: `crackedGuard`, title: `CRACKED GUARD`, description: `Your defense is reduced by 15%.`, status: `-15% DEFENSE`, defense: 0.85 },
+];
 function l(e, t) {
   let {
     engine: n,
@@ -4266,6 +4385,7 @@ var S = `elemental-descent-profile-v1`,
     aquaticFragments: 0,
     infernalFragments: 0,
     celestialFragments: 0,
+    bloodFragments: 0,
     relics: 0,
     unlocked: [],
     awakened: [],
@@ -4278,12 +4398,14 @@ var S = `elemental-descent-profile-v1`,
     world2Equipped: null,
     world3Equipped: null,
     world4Equipped: null,
+    world5Equipped: null,
     world: 1,
     bestDepth: 1,
     world1Depth: 1,
     world2Depth: 1,
     world3Depth: 1,
     world4Depth: 1,
+    world5Depth: 1,
     upgrades: {},
     colorwayUnlocked: !1,
     colorway: null,
@@ -4348,6 +4470,9 @@ function k() {
         : 0),
       (r.celestialFragments = Number.isFinite(t?.celestialFragments)
         ? Math.max(0, Math.floor(t.celestialFragments))
+        : 0),
+      (r.bloodFragments = Number.isFinite(t?.bloodFragments)
+        ? Math.max(0, Math.floor(t.bloodFragments))
         : 0),
       (r.relics =
         Number.isSafeInteger(t?.relics) && t.relics > 0 ? t.relics : 0),
@@ -4417,10 +4542,15 @@ function k() {
       (r.world4Depth = Number.isInteger(t?.world4Depth)
         ? Math.max(1, t.world4Depth)
         : 1),
+      (r.world5Depth = Number.isInteger(t?.world5Depth)
+        ? Math.max(1, t.world5Depth)
+        : 1),
       (r.upgrades = loadSharedUpgrades(t)),
       (r.world =
-        t?.world === 4 && r.world3Depth >= 75
-          ? 4
+        t?.world === 5 && r.world4Depth >= 75
+          ? 5
+          : t?.world === 4 && r.world3Depth >= 75
+            ? 4
           : t?.world === 3 && r.world2Depth >= 50
             ? 3
             : t?.world === 2 && r.bestDepth >= 50
@@ -4446,6 +4576,11 @@ function k() {
         a.some((e) => e.id === migrateElementId(t.world4Equipped))
           ? migrateElementId(t.world4Equipped)
           : (r.unlocked.find((e) => a.some((n) => n.id === e && n.world === 4)) ?? null)),
+      (r.world5Equipped =
+        r.unlocked.includes(migrateElementId(t?.world5Equipped)) &&
+        a.some((e) => e.id === migrateElementId(t.world5Equipped))
+          ? migrateElementId(t.world5Equipped)
+          : (r.unlocked.find((e) => a.some((n) => n.id === e && n.world === 5)) ?? null)),
       (r.colorwayUnlocked = !!t?.colorwayUnlocked),
       (r.colorway =
         r.colorwayUnlocked && s.some((e) => e.id === t?.colorway)
@@ -4465,6 +4600,8 @@ function A() {
     world2Unlocked: !1,
     world3Unlocked: !1,
     world4Unlocked: !1,
+    world5Unlocked: !1,
+    world5Depth: 1,
     elementListWorld: 1,
     roomName: o[0],
     roomStatus: `CLEAR THE ROOM`,
@@ -4475,6 +4612,7 @@ function A() {
     world2Fragments: 0,
     world3Fragments: 0,
     world4Fragments: 0,
+    world5Fragments: 0,
     relics: 0,
     relicElements: [],
     bonusMove: null,
@@ -4555,7 +4693,9 @@ var j = class {
         (this.mathShotUntil = 0),
         (this.st = {
           room:
-            this.profile.world === 4
+            this.profile.world === 5
+              ? this.profile.world5Depth
+              : this.profile.world === 4
               ? this.profile.world4Depth
               : this.profile.world === 3
                 ? this.profile.world3Depth
@@ -4636,6 +4776,7 @@ var j = class {
           gateOpen: !1,
           bossElement: null,
           bossVariant: null,
+          minibossVariant: null,
           shake: 0,
         }),
         this.restoreUpgrades(),
@@ -4692,7 +4833,9 @@ var j = class {
       } catch {}
     }
     fragments() {
-      return this.profile.world === 4
+      return this.profile.world === 5
+        ? this.profile.bloodFragments
+        : this.profile.world === 4
         ? this.profile.celestialFragments
         : this.profile.world === 3
           ? this.profile.infernalFragments
@@ -4701,7 +4844,9 @@ var j = class {
           : this.profile.fragments;
     }
     elementFragments(e) {
-      return e.world === 4
+      return e.world === 5
+        ? this.profile.bloodFragments
+        : e.world === 4
         ? this.profile.celestialFragments
         : e.world === 3
           ? this.profile.infernalFragments
@@ -4710,7 +4855,9 @@ var j = class {
           : this.profile.fragments;
     }
     spendElementFragments(e, t) {
-      e.world === 4
+      e.world === 5
+        ? (this.profile.bloodFragments -= t)
+        : e.world === 4
         ? (this.profile.celestialFragments -= t)
         : e.world === 3
           ? (this.profile.infernalFragments -= t)
@@ -4719,7 +4866,7 @@ var j = class {
           : (this.profile.fragments -= t);
     }
     setWorld(e) {
-      if (e !== 1 && e !== 2 && e !== 3 && e !== 4) return;
+      if (e !== 1 && e !== 2 && e !== 3 && e !== 4 && e !== 5) return;
       if (e === 2 && this.profile.bestDepth < 50) {
         (this.addLog(`WORLD LOCKED`, `Reach World 1 depth 50 to unlock World 2.`),
           this.emit());
@@ -4735,6 +4882,11 @@ var j = class {
           this.emit());
         return;
       }
+      if (e === 5 && this.profile.world4Depth < 75) {
+        (this.addLog(`WORLD LOCKED`, `Reach World 4 depth 75 to unlock World 5.`),
+          this.emit());
+        return;
+      }
       if (this.profile.world === e) return;
       ((this.profile.world = e),
         (this.elementListWorld = e),
@@ -4742,15 +4894,18 @@ var j = class {
         this.resumeSavedDepth());
     }
     setElementListWorld(e) {
-      if (e !== 1 && e !== 2 && e !== 3 && e !== 4) return;
+      if (e !== 1 && e !== 2 && e !== 3 && e !== 4 && e !== 5) return;
       if (e === 2 && this.profile.bestDepth < 50) return;
       if (e === 3 && this.profile.world2Depth < 50) return;
       if (e === 4 && this.profile.world3Depth < 75) return;
+      if (e === 5 && this.profile.world4Depth < 75) return;
       ((this.elementListWorld = e), this.emit());
     }
     element() {
       let e =
-        this.profile.world === 4
+        this.profile.world === 5
+          ? this.profile.world5Equipped
+          : this.profile.world === 4
           ? this.profile.world4Equipped
           : this.profile.world === 3
             ? this.profile.world3Equipped
@@ -4792,7 +4947,7 @@ var j = class {
         r = 1;
       if (n) {
         let noDebuff =
-            t.world === 4 && t.nextAwakening && this.awakeningLevel(t) > 0,
+            t.world >= 4 && t.nextAwakening && this.awakeningLevel(t) > 0,
           i = noDebuff
             ? 1.3
             : this.awakeningLevel(t) > 0 ||
@@ -4802,6 +4957,10 @@ var j = class {
         r *= n[0] === e ? i : n[1] === e && !noDebuff ? 0.9 : 1;
       }
       if (t) r *= this.elementWorldMultiplier(e);
+      let roomModifier = ROOM_MODIFIERS.find(
+        (modifier) => modifier.id === this.st?.roomEvent,
+      );
+      if (roomModifier?.[e]) r *= roomModifier[e];
       return (
         e !== `hp` &&
         [`damage`, `defense`, `moveSpeed`, `attackSpeed`].includes(e) &&
@@ -4881,6 +5040,7 @@ var j = class {
       if (t?.world === 2 && this.profile.bestDepth < 50) return;
       if (t?.world === 3 && this.profile.world2Depth < 50) return;
       if (t?.world === 4 && this.profile.world3Depth < 75) return;
+      if (t?.world === 5 && this.profile.world4Depth < 75) return;
       if (t) {
         if (this.profile.unlocked.includes(t.id))
           this.addLog(
@@ -4898,7 +5058,9 @@ var j = class {
             (this.profile.moves[t.id] = [!1, !1, !1, !1]),
             this.addLog(`ELEMENT UNLOCKED`, `${t.name} joins your circle.`));
         }
-        (this.profile.world === 4
+        (this.profile.world === 5
+          ? (this.profile.world5Equipped = t.id)
+          : this.profile.world === 4
           ? (this.profile.world4Equipped = t.id)
           : this.profile.world === 3
             ? (this.profile.world3Equipped = t.id)
@@ -5575,7 +5737,10 @@ var j = class {
       }
     }
     heal(e) {
-      this.st.health = Math.min(this.st.maxHealth, this.st.health + e);
+      this.st.health = Math.min(
+        this.st.maxHealth,
+        this.st.health + e * (this.st.roomHealingMultiplier || 1),
+      );
     }
     hurtPlayer(e, t = !1) {
       let n = this.st;
@@ -5589,6 +5754,7 @@ var j = class {
             this.burst(n.player.x, n.player.y, `#c9a86a`, 8));
           return;
         }
+        e *= n.roomIncomingDamageMultiplier || 1;
         (e *= 1 - n.armor),
           (e /= this.elementTraitMultiplier(`defense`));
         let target = this.nearestEnemy();
@@ -5596,7 +5762,10 @@ var j = class {
           n.thorns > 0 &&
           T(n.player, target) < 110 &&
           this.hitEnemy(target, n.thorns, null, -1, !1);
-        if (((n.invuln = 0.6), n.shield > 0)) {
+        if (
+          ((n.invuln = 0.6 * (n.roomInvulnerabilityMultiplier || 1)),
+          n.shield > 0)
+        ) {
           ((n.shield = 0),
             this.burst(
               n.player.x,
@@ -5769,25 +5938,32 @@ var j = class {
         i =
           (n ? 20 : r ? 5 : 1) +
           t.fragmentBonus +
-          (t.roomFragmentBonus || 0);
+          (t.roomFragmentBonus || 0),
+        dropAmount = i * (t.roomFragmentMultiplier || 1),
+        drop =
+          Math.floor(dropAmount) +
+          (Math.random() < dropAmount % 1 ? 1 : 0);
       if (
-        (t.entities.push({
+        (drop > 0 &&
+          t.entities.push({
           type: `fragment`,
           color: worldFragmentColor(this.profile.world),
           x: e.x,
           y: e.y,
           r: 9,
-          value: i,
+          value: drop,
           spin: 0,
           vx: 0,
           vy: 0,
-        }),
+          })),
         (t.score += Math.round((n ? 2e3 : r ? 600 : 150) * t.scoreBoost)),
         (t.shake = n || r ? 0.35 : 0.06),
         this.burst(e.x, e.y, n ? `#c25a6b` : `#d9774d`, n || r ? 24 : 8),
         this.addLog(
           n ? `AWAKENED BOSS DOWN` : r ? `MINIBOSS DOWN` : `FOE DOWN`,
-          `Drops ${i} ${i === 1 ? `fragment` : `fragments`}.`,
+          drop > 0
+            ? `Drops ${drop} ${drop === 1 ? `fragment` : `fragments`}.`
+            : `Drops no fragments.`,
         ),
         n &&
           ((this.profile.relics += 1),
@@ -6194,7 +6370,9 @@ var j = class {
       let e = this.st,
         { w: t, h: n } = this;
       let depthField =
-        this.profile.world === 4
+        this.profile.world === 5
+          ? `world5Depth`
+          : this.profile.world === 4
           ? `world4Depth`
           : this.profile.world === 3
             ? `world3Depth`
@@ -6228,7 +6406,6 @@ var j = class {
         (e.gateOpen = !1),
         (e.upgradeChoices = []),
         e.guardian > 0 && (e.shield = Math.max(e.shield, 2.5 + e.guardian)),
-        e.roomHeal > 0 && this.heal(e.roomHeal),
         (e.combo = 0),
         (e.comboTimer = 0),
         (this.history = [{ x: t / 2, y: n / 2, t: e.time }]));
@@ -6242,14 +6419,39 @@ var j = class {
             ? `rift`
             : eventRoll < 0.34
               ? `sanctuary`
-              : null;
-      ((e.objectiveTimer = e.roomEvent === `survival` ? 24 : 0),
-        (e.objectiveWaveTimer = 6),
-        (e.objectiveWaves = 0),
-        (e.enemySpeedMultiplier = e.roomEvent === `rift` ? 1.22 : 1),
-        (e.roomFragmentBonus =
-          e.roomEvent === `rift` || e.roomEvent === `survival` ? 1 : 0),
-        e.roomEvent === `sanctuary` && this.heal(Math.ceil(e.maxHealth * 0.2)));
+              : eventRoll < 0.34 + ROOM_MODIFIER_CHANCE
+                ? ROOM_MODIFIERS[
+                    Math.floor(
+                      ((eventRoll - 0.34) / ROOM_MODIFIER_CHANCE) *
+                        ROOM_MODIFIERS.length,
+                    )
+                  ].id
+                : null;
+      let roomModifier = ROOM_MODIFIERS.find(
+        (modifier) => modifier.id === e.roomEvent,
+      );
+      e.objectiveTimer = e.roomEvent === `survival` ? 24 : 0;
+      e.objectiveWaveTimer = 6;
+      e.objectiveWaves = 0;
+      e.enemySpeedMultiplier =
+        (e.roomEvent === `rift` ? 1.22 : 1) *
+        (roomModifier?.enemySpeed || 1);
+      e.enemyHealthMultiplier = roomModifier?.enemyHealth || 1;
+      e.enemyDamageMultiplier = roomModifier?.enemyDamage || 1;
+      e.enemySizeMultiplier = roomModifier?.enemySize || 1;
+      e.roomIncomingDamageMultiplier = roomModifier?.incomingDamage || 1;
+      e.roomFragmentMultiplier = roomModifier?.fragmentYield || 1;
+      e.roomHealingMultiplier = roomModifier?.healing || 1;
+      e.roomRegenerationMultiplier = roomModifier?.regeneration ?? 1;
+      e.roomDamagePerSecond = roomModifier?.damagePerSecond || 0;
+      e.roomExtraEnemies = roomModifier?.extraEnemies || 0;
+      e.roomMagnetMultiplier = roomModifier?.magnet || 1;
+      e.roomInvulnerabilityMultiplier = roomModifier?.invulnerability || 1;
+      e.roomFragmentBonus =
+        e.roomEvent === `rift` || e.roomEvent === `survival` ? 1 : 0;
+      e.roomHeal > 0 && this.heal(e.roomHeal);
+      e.roomEvent === `sanctuary` &&
+        this.heal(Math.ceil(e.maxHealth * 0.2));
       let elementWorld = this.profile.world,
         c = a.filter(
           (element) =>
@@ -6264,10 +6466,15 @@ var j = class {
         ? (s.length ? s : c)[Math.floor(Math.random() * (s.length || c.length))]
             ?.id || null
         : null;
-      e.bossVariant = r || i
+      e.bossVariant = r
         ? [`ravager`, `warden`, `tempest`][Math.floor(Math.random() * 3)]
         : null;
-      let l = 3 + Math.min(5, e.room + 1);
+      e.minibossVariant = i
+        ? [`joltbolt`, `unmovableObject`, `strongestBlade`][
+            Math.floor(Math.random() * 3)
+          ]
+        : null;
+      let l = 3 + Math.min(5, e.room + 1) + e.roomExtraEnemies;
       let enemyVariants = [`stalker`, `skirmisher`, `brute`];
       for (let t = 0; t < l; t++)
         e.entities.push(
@@ -6275,7 +6482,7 @@ var j = class {
         );
       (r
         ? e.entities.push(this.makeEnemy(`awakenedBoss`, e.bossVariant))
-        : i && e.entities.push(this.makeEnemy(`miniboss`, e.bossVariant)),
+        : i && e.entities.push(this.makeEnemy(`miniboss`, e.minibossVariant)),
         (this.decor = Array.from({ length: 9 }, () => ({
           x: 45 + Math.random() * Math.max(1, t - 90),
           y: 45 + Math.random() * Math.max(1, n - 90),
@@ -6283,29 +6490,30 @@ var j = class {
           phase: Math.random() * Math.PI * 2,
         }))));
       let u = a.find((t) => t.id === e.bossElement);
-      (this.addLog(
+      this.addLog(
         `ROOM ${String(e.room).padStart(2, `0`)}`,
         r
           ? `A ${ROOM_ENEMY_ARCHETYPES[e.bossVariant].title.toLowerCase()} awakened ${u ? this.elementName(u) : `element`} boss guards this depth.`
           : i
-            ? `A ${ROOM_ENEMY_ARCHETYPES[e.bossVariant].title.toLowerCase()} blocks the way.`
-            : e.roomEvent === `survival`
-              ? `Survive for 24 seconds as enemy waves arrive.`
-              : e.roomEvent === `rift`
-                ? `A rift surge speeds up enemies and increases their fragment drops.`
-                : e.roomEvent === `sanctuary`
-                  ? `A recovery shrine restores some health.`
-            : `${o[(e.room - 1) % o.length]}.`,
-      ),
-        r && (e.shake = 0.35),
-        e.room >= 10 &&
-          !this.profile.colorwayUnlocked &&
-          ((this.profile.colorwayUnlocked = !0),
+            ? `The ${ROOM_ENEMY_ARCHETYPES[e.minibossVariant].title.toLowerCase()} blocks the way.`
+            : roomModifier?.description ||
+              (e.roomEvent === `survival`
+                ? `Survive for 24 seconds as enemy waves arrive.`
+                : e.roomEvent === `rift`
+                  ? `A rift surge speeds up enemies and increases their fragment drops.`
+                  : e.roomEvent === `sanctuary`
+                    ? `A recovery shrine restores some health.`
+                    : `${o[(e.room - 1) % o.length]}.`),
+      );
+      r && (e.shake = 0.35);
+      if (e.room >= 10 && !this.profile.colorwayUnlocked) {
+        ((this.profile.colorwayUnlocked = !0),
           this.saveProfile(),
           this.addLog(
             `COLORWAYS UNLOCKED`,
             `Depth 10 reached — pick a colorway in the panel.`,
-          )));
+          ));
+      }
     }
     makeEnemy(e, variant = null) {
       let { w: t, h: n } = this,
@@ -6335,7 +6543,12 @@ var j = class {
             : e === `miniboss`
               ? 360 + this.st.room * 10
               : Math.ceil((35 + this.st.room * 5) * 1.15),
-        c = Math.ceil(s * o * archetype.health);
+        c = Math.ceil(
+          s *
+            o *
+            archetype.health *
+            (this.st.enemyHealthMultiplier || 1),
+        );
       return {
         id: E++,
         type: e,
@@ -6347,7 +6560,9 @@ var j = class {
             ? 37
             : e === `miniboss`
               ? 27
-              : 11 + Math.random() * 4) * archetype.size,
+              : 11 + Math.random() * 4) *
+          archetype.size *
+          (this.st.enemySizeMultiplier || 1),
         hp: c,
         maxHp: c,
         speed:
@@ -6367,6 +6582,8 @@ var j = class {
                 ? `hellfire`
                 : this.profile.world === 4
                   ? `aether`
+                  : this.profile.world === 5
+                    ? `sanguine`
                 : null,
         hit: 0,
         fireTimer:
@@ -6394,14 +6611,27 @@ var j = class {
             vx: Math.cos(t + i) * a,
             vy: Math.sin(t + i) * a,
             r: o,
-            damage: s,
+            damage:
+              s *
+              (ROOM_ENEMY_ARCHETYPES[e.variant]?.damageMultiplier || 1) *
+              (this.st.enemyDamageMultiplier || 1),
             color: r,
             elementId: n?.id || null,
             life: 4,
             ...c,
           });
         };
-      if (e.variant === `tempest`)
+      if (e.variant === `joltbolt`)
+        [-0.12, 0, 0.12].forEach((e) =>
+          i(e, 340, 6, 10, { stun: 0.2 }),
+        );
+      else if (e.variant === `unmovableObject`)
+        i(0, 95, 16, 20, { splash: 8, knockback: 35 });
+      else if (e.variant === `strongestBlade`)
+        [-0.08, 0, 0.08].forEach((e) =>
+          i(e, 320, 9, 22, { pierce: !0 }),
+        );
+      else if (e.variant === `tempest`)
         [-0.36, -0.18, 0, 0.18, 0.36].forEach((e) =>
           i(e, 180, 7, 10, { pierce: !0 }),
         );
@@ -6495,8 +6725,13 @@ var j = class {
       }
       for (let n of Object.keys(t.status))
         t.status[n] = Math.max(0, t.status[n] - e);
-      t.regeneration > 0 && this.heal(t.regeneration * e);
-      (t.status.poison > 0 && this.hurtPlayer(7 * e, !0),
+      t.regeneration > 0 &&
+        this.heal(
+          t.regeneration * (t.roomRegenerationMultiplier ?? 1) * e,
+        );
+      (t.roomDamagePerSecond > 0 &&
+        this.hurtPlayer(t.roomDamagePerSecond * e, !0),
+        t.status.poison > 0 && this.hurtPlayer(7 * e, !0),
         (t.invuln = Math.max(0, t.invuln - e)),
         (t.rage = Math.max(0, t.rage - e)),
         (t.mathImaginaryTime = Math.max(0, t.mathImaginaryTime - e)),
@@ -6567,8 +6802,11 @@ var j = class {
       for (let a of t.entities) {
         if (a.type === `fragment`) {
           ((a.spin += e * 3),
-            T(i, a) < i.r + a.r + t.magnet &&
-              (this.profile.world === 4
+            T(i, a) <
+              i.r + a.r + t.magnet * (t.roomMagnetMultiplier || 1) &&
+              (this.profile.world === 5
+                ? (this.profile.bloodFragments += a.value)
+                : this.profile.world === 4
                 ? (this.profile.celestialFragments += a.value)
                 : this.profile.world === 3
                   ? (this.profile.infernalFragments += a.value)
@@ -6618,21 +6856,22 @@ var j = class {
           (a.y = w(a.y, 20, r - 20)),
           (a.hit = Math.max(0, a.hit - e)),
           a.type !== `enemy` &&
-            ((a.fireTimer -= e * (a.slow > 0 ? 0.5 : 1) * (a.stun > 0 ? 0 : 1)),
+            ((a.fireTimer -=
+              e * (a.slow > 0 ? 0.5 : 1) * (a.stun > 0 ? 0 : 1)),
             a.fireTimer <= 0 &&
               this.bossShoot(a, Math.atan2(i.y - a.y, i.x - a.x))),
           T(i, a) < i.r + a.r &&
             a.hit === 0 &&
-            (this.hurtPlayer(
-            a.type === `awakenedBoss`
+            (            this.hurtPlayer(
+            (a.type === `awakenedBoss`
               ? 18
               : a.type === `miniboss`
-                ? 14
+                ? ROOM_ENEMY_ARCHETYPES[a.variant]?.contactDamage || 14
                 : a.variant === `brute`
                   ? 12
                   : a.variant === `skirmisher`
                     ? 7
-                    : 8,
+                    : 8) * (t.enemyDamageMultiplier || 1),
             ),
             (t.combo = 0),
             (t.comboTimer = 0),
@@ -6870,7 +7109,9 @@ var j = class {
         for (let e of t.entities)
           e.type !== `fragment` ||
             e.dead ||
-            (this.profile.world === 4
+            (this.profile.world === 5
+              ? (this.profile.bloodFragments += e.value)
+              : this.profile.world === 4
               ? (this.profile.celestialFragments += e.value)
               : this.profile.world === 3
                 ? (this.profile.infernalFragments += e.value)
@@ -6899,10 +7140,25 @@ var j = class {
     snapshot() {
       let e = this.st,
         t = this.element(),
-        n = e.room;
+        n = e.room,
+        roomModifier = ROOM_MODIFIERS.find(
+          (modifier) => modifier.id === e.roomEvent,
+        );
       return {
         room: n,
-        roomName: o[(n - 1) % o.length],
+        roomName:
+          roomModifier?.title ||
+          (e.roomEvent === `survival`
+            ? `SURVIVAL TRIAL`
+            : e.roomEvent === `rift`
+              ? `RIFT SURGE`
+              : e.roomEvent === `sanctuary`
+                ? `RECOVERY SHRINE`
+                : n % 10 == 0
+                  ? `${ROOM_ENEMY_ARCHETYPES[e.bossVariant]?.title || `AWAKENED`} BOSS`
+                  : n % 5 == 0
+                    ? `${ROOM_ENEMY_ARCHETYPES[e.minibossVariant]?.title || `MINIBOSS`}`
+                    : `NO MODIFIER`),
         roomStatus:
           n % 10 == 0
             ? `AWAKENED BOSS`
@@ -6916,7 +7172,9 @@ var j = class {
                     ? `RIFT SURGE · CLEAR`
                     : e.roomEvent === `sanctuary`
                       ? `RECOVERY SHRINE · CLEAR`
-                      : `CLEAR THE ROOM`,
+                      : roomModifier
+                        ? `${roomModifier.status} · CLEAR`
+                        : `CLEAR THE ROOM`,
         health: Math.max(0, Math.ceil(e.health)),
         maxHealth: e.maxHealth,
         world: this.profile.world,
@@ -6924,16 +7182,19 @@ var j = class {
         world2Unlocked: this.profile.bestDepth >= 50,
         world3Unlocked: this.profile.world2Depth >= 50,
         world4Unlocked: this.profile.world3Depth >= 75,
+        world5Unlocked: this.profile.world4Depth >= 75,
         elementListWorld: this.elementListWorld,
         bestDepth: this.profile.bestDepth,
         world2Depth: this.profile.world2Depth,
         world3Depth: this.profile.world3Depth,
         world4Depth: this.profile.world4Depth,
+        world5Depth: this.profile.world5Depth,
         fragments: this.fragments(),
         world1Fragments: this.profile.fragments,
         world2Fragments: this.profile.aquaticFragments,
         world3Fragments: this.profile.infernalFragments,
         world4Fragments: this.profile.celestialFragments,
+        world5Fragments: this.profile.bloodFragments,
         relics: this.profile.relics,
         relicElements: a
           .filter((element) => this.profile.unlocked.includes(element.id))
@@ -6982,7 +7243,9 @@ var j = class {
           cost: e.cost,
           currencyLabel: worldFragmentLabel(e.world),
           currencyBalance:
-            e.world === 4
+            e.world === 5
+              ? this.profile.bloodFragments
+              : e.world === 4
               ? this.profile.celestialFragments
               : e.world === 3
                 ? this.profile.infernalFragments
@@ -7360,7 +7623,7 @@ function z({ engineRef: e, snap: t }) {
               children: `CHOOSE YOUR WORLD`,
             }),
             (0, M.jsxs)(`div`, {
-              className: `mt-2 grid grid-cols-4 gap-2`,
+              className: `mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3`,
               children: [
                 (0, M.jsx)(`button`, {
                   type: `button`,
@@ -7425,6 +7688,25 @@ function z({ engineRef: e, snap: t }) {
                     : undefined,
                   children: `WORLD 4 / THE CELESTIAL`,
                 }),
+                (0, M.jsx)(`button`, {
+                  type: `button`,
+                  disabled: !t.world5Unlocked,
+                  onClick: () => e.current?.setWorld(5),
+                  className: [
+                    `rounded-lg border px-3 py-2 text-left font-heading text-[10px] tracking-[0.08em]`,
+                    t.world5Unlocked
+                      ? `border-[#dc2626]/40 bg-[#dc2626]/10 text-[#fca5a5]`
+                      : `cursor-not-allowed border-white/[0.06] text-[#5f5a6b]`,
+                  ].join(` `),
+                  style: t.world5Unlocked
+                    ? {
+                        borderColor: worldFragmentColor(5),
+                        backgroundColor: `${worldFragmentColor(5)}1A`,
+                        color: worldFragmentColor(5),
+                      }
+                    : undefined,
+                  children: `WORLD 5 · THE BLOOD SANCTUM`,
+                }),
               ],
             }),
             (0, M.jsx)(`p`, {
@@ -7434,6 +7716,10 @@ function z({ engineRef: e, snap: t }) {
             (0, M.jsx)(`p`, {
               className: `mt-2 font-mono text-[8px] leading-relaxed tracking-[0.1em] text-[#c8b3f4]`,
               children: `W4 UNLOCKS AT WORLD 3 DEPTH 75 (${String(t.world3Depth || 1).padStart(2, `0`)}/75). IT HAS 10 THREE-STAGE ELEMENTS, 15 WITH ONE AWAKENING, AND 5 WITHOUT. THREE-STAGE AWAKENINGS GIVE +30% BUFF WITH NO DEBUFF.`,
+            }),
+            (0, M.jsx)(`p`, {
+              className: `mt-2 font-mono text-[8px] leading-relaxed tracking-[0.1em] text-[#fca5a5]`,
+              children: `W5 UNLOCKS AT WORLD 4 DEPTH 75 (${String(t.world4Depth || 1).padStart(2, `0`)}/75). IT HAS 35 ELEMENTS: 15 THREE-STAGE, 15 WITH ONE AWAKENING, AND 5 WITHOUT. THREE-STAGE AWAKENINGS GIVE +30% BUFF WITH NO DEBUFF. BLOOD FRAGMENTS ARE ITS CURRENCY.`,
             }),
             (0, M.jsx)(`p`, {
               className: `mt-2 font-mono text-[8px] leading-relaxed tracking-[0.1em] text-[#d28b74]`,
@@ -7569,8 +7855,12 @@ function B({ snap: e, engineRef: t }) {
 }
 function V({ snap: e, engineRef: t }) {
   let nextWorld =
-    e.world === 4
-      ? 3
+    e.world === 5
+      ? 4
+      : e.world === 4
+      ? e.world5Unlocked
+        ? 5
+        : 3
       : e.world === 3
         ? e.world4Unlocked
           ? 4
@@ -7580,7 +7870,7 @@ function V({ snap: e, engineRef: t }) {
             ? 3
             : 1
           : 2;
-  let canSwitchWorld = e.world === 3 || e.world2Unlocked;
+  let canSwitchWorld = e.world >= 3 || e.world2Unlocked;
   return (0, M.jsx)(`div`, {
     className: L,
     children: (0, M.jsxs)(`div`, {
@@ -7601,13 +7891,15 @@ function V({ snap: e, engineRef: t }) {
             e.room,
             ` holding `,
             e.fragments,
-            e.world === 4
-              ? ` astral fragments.`
-              : e.world === 3
-                ? ` volcanic fragments.`
-              : e.world === 2
-                ? ` aquatic fragments.`
-                : ` fragments.`,
+            e.world === 5
+              ? ` blood fragments.`
+              : e.world === 4
+                ? ` astral fragments.`
+                : e.world === 3
+                  ? ` volcanic fragments.`
+                : e.world === 2
+                  ? ` aquatic fragments.`
+                  : ` fragments.`,
             (0, M.jsx)(`br`, {}),
             `Your collection is kept for the next descent.`,
           ],
@@ -7657,8 +7949,8 @@ function U({ snap: e, engineRef: t }) {
         ],
       }),
       (0, M.jsx)(`div`, {
-        className: `mt-2 grid grid-cols-4 gap-1`,
-        children: [1, 2, 3, 4].map((n) =>
+        className: `mt-2 grid grid-cols-5 gap-1`,
+        children: [1, 2, 3, 4, 5].map((n) =>
           (0, M.jsx)(
             `button`,
             {
@@ -7666,7 +7958,8 @@ function U({ snap: e, engineRef: t }) {
               disabled:
                 (n === 2 && !e.world2Unlocked) ||
                 (n === 3 && !e.world3Unlocked) ||
-                (n === 4 && !e.world4Unlocked),
+                (n === 4 && !e.world4Unlocked) ||
+                (n === 5 && !e.world5Unlocked),
               onClick: () => t.current?.setElementListWorld(n),
               className: [
                 `rounded-lg border px-2 py-1.5 font-mono text-[8px] tracking-[0.12em] transition`,
@@ -7675,7 +7968,8 @@ function U({ snap: e, engineRef: t }) {
                   : `border-white/[0.08] text-[#8b8598] hover:border-white/20`,
                 (n === 2 && !e.world2Unlocked) ||
                 (n === 3 && !e.world3Unlocked) ||
-                (n === 4 && !e.world4Unlocked)
+                (n === 4 && !e.world4Unlocked) ||
+                (n === 5 && !e.world5Unlocked)
                   ? `opacity-40`
                   : ``,
               ].join(` `),
@@ -7686,7 +7980,9 @@ function U({ snap: e, engineRef: t }) {
                     ? `WORLD 2`
                     : n === 3
                       ? `WORLD 3`
-                      : `WORLD 4`,
+                      : n === 4
+                        ? `WORLD 4`
+                        : `WORLD 5`,
             },
             n,
           ),
@@ -7696,6 +7992,11 @@ function U({ snap: e, engineRef: t }) {
         className: `mt-1.5 font-mono text-[7px] tracking-[0.08em] text-[#6d6879]`,
         style: { color: worldFragmentColor(4) },
         children: `W4 ${e.world4Fragments} ASTRAL`,
+      }),
+      (0, M.jsx)(`p`, {
+        className: `mt-1.5 font-mono text-[7px] tracking-[0.08em] text-[#6d6879]`,
+        style: { color: worldFragmentColor(5) },
+        children: `W5 ${e.world5Fragments} BLOOD`,
       }),
       (0, M.jsx)(`p`, {
         className: `mt-1.5 font-mono text-[7px] tracking-[0.08em] text-[#6d6879]`,
@@ -7713,6 +8014,16 @@ function U({ snap: e, engineRef: t }) {
           (0, M.jsx)(`span`, {
             style: { color: worldFragmentColor(3) },
             children: `W3 ${e.world3Fragments} VOLCANIC`,
+          }),
+          ` · `,
+          (0, M.jsx)(`span`, {
+            style: { color: worldFragmentColor(4) },
+            children: `W4 ${e.world4Fragments} ASTRAL`,
+          }),
+          ` · `,
+          (0, M.jsx)(`span`, {
+            style: { color: worldFragmentColor(5) },
+            children: `W5 ${e.world5Fragments} BLOOD`,
           }),
         ],
       }),
@@ -8288,7 +8599,9 @@ function q({ snap: e, engineRef: t }) {
                 className: `font-mono text-[8px] tracking-[0.2em] text-[#7f7a8c]`,
                 style: { color: worldFragmentColor(e.world) },
                 children:
-                  e.world === 4
+                  e.world === 5
+                    ? `BLOOD FRAGMENTS`
+                    : e.world === 4
                     ? `ASTRAL FRAGMENTS`
                     : e.world === 3
                       ? `VOLCANIC FRAGMENTS`
