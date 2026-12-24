@@ -97,7 +97,7 @@ Descend through shifting rooms, collect fragments, and unlock elements. Reach
 depth 50 in Worlds 1 and 2, then depth 75 in Worlds 3 and 4 to unlock the next
 world: World 2 has 25 additional elements, World 3 has 30, World 4 adds 30
 celestial elements, World 5 adds 35 elements with only Sanguine blood-themed,
-and World 6 adds the first 35 periodic-table elements, all without awakenings.
+and World 6 adds 35 selected periodic-table elements, all without awakenings.
 World 4 includes
 10 elements with three awakening stages, 15 with one awakening, and 5 without
 awakenings; World 5 includes 15 with three stages, 15 with one awakening, and 5
