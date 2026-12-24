@@ -4616,6 +4616,24 @@ function x(e) {
           4,
         ));
     }
+    for (let counter of n.damageNumbers || []) {
+      let alpha = Math.min(1, counter.life / 0.3),
+        rise = (0.85 - counter.life) * 34,
+        x = n.x + counter.offsetX,
+        y = n.y - n.r - 15 - rise;
+      t.globalAlpha = alpha;
+      t.font = `700 11px 'DM Mono', monospace`;
+      t.textAlign = `center`;
+      t.lineJoin = `round`;
+      t.lineWidth = 3;
+      t.strokeStyle = `rgba(12,10,18,0.9)`;
+      t.strokeText(counter.value, x, y);
+      t.fillStyle = counter.color;
+      t.shadowColor = counter.color;
+      t.shadowBlur = 8;
+      t.fillText(counter.value, x, y);
+      t.shadowBlur = 0;
+    }
     t.restore();
   }
   for (let e of i.particles) {
@@ -6270,11 +6288,54 @@ var j = class {
       }
     }
     damageEnemy(e, t) {
-      e.dead ||
-        ((e.hp -=
-          (t * this.elementTraitMultiplier(`damage`)) /
-          roomEnemyStatMultiplier(e, `defense`)),
-        e.hp <= 0 && this.defeatEnemy(e));
+      if (e.dead) return;
+      let damage = Math.min(
+        e.hp,
+        (t * this.elementTraitMultiplier(`damage`)) /
+          roomEnemyStatMultiplier(e, `defense`),
+      );
+      e.hp -= damage;
+      this.addDamageNumbers(e, damage);
+      e.hp <= 0 && this.defeatEnemy(e);
+    }
+    addDamageNumbers(enemy, damage) {
+      if (damage <= 0) return;
+      let spiritBonus =
+          (this.st.spirits || 0) *
+          (this.st.upgrades.hyperspirit || 0) *
+          0.06,
+        spiritDamage = (damage * spiritBonus) / (1 + spiritBonus),
+        normalDamage = damage - spiritDamage,
+        numbers = (enemy.damageNumbers ||= []),
+        add = (amount, color, offsetX) => {
+          let value = Math.round(amount);
+          if (value < 1) return;
+          let previous = null;
+          for (let index = numbers.length - 1; index >= 0; index--)
+            if (
+              numbers[index].color === color &&
+              this.st.time - numbers[index].time < 0.12
+            ) {
+              previous = numbers[index];
+              break;
+            }
+          if (previous) {
+            previous.value += value;
+            previous.life = 0.85;
+            previous.time = this.st.time;
+            return;
+          }
+          numbers.push({
+            value,
+            color,
+            life: 0.85,
+            time: this.st.time,
+            offsetX,
+          });
+          if (numbers.length > 8) numbers.shift();
+        };
+      add(normalDamage, `#ff555d`, -8);
+      if (spiritDamage > 0) add(spiritDamage, `#4da6ff`, 8);
     }
     hitEnemy(e, t, n, r, i) {
       if (!e || e.dead || e.type === `fragment`) return 0;
@@ -6300,6 +6361,7 @@ var j = class {
             roomEnemyStatMultiplier(e, `defense`),
         );
       ((e.hp -= s),
+          this.addDamageNumbers(e, s),
         s > 0 && (e.hit = Math.max(e.hit, 0.08)),
         s > 0 &&
           this.st.momentum > 0 &&
@@ -7280,6 +7342,12 @@ var j = class {
         }
       t.blades = t.blades.filter((e) => e.life > 0);
       for (let a of t.entities) {
+        if (a.damageNumbers) {
+          for (let counter of a.damageNumbers) counter.life -= e;
+          a.damageNumbers = a.damageNumbers.filter(
+            (counter) => counter.life > 0,
+          );
+        }
         if (a.type === `fragment`) {
           if (a.spirit) {
             a.spin += e * 2;
