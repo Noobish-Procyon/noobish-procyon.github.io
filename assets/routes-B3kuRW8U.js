@@ -4072,6 +4072,7 @@ function b(e, t, n) {
   let r = Math.max(0, 1 - n);
   if (
     (e.save(),
+    (e.globalCompositeOperation = `lighter`),
     (e.globalAlpha = r),
     (e.strokeStyle = t.color),
     (e.fillStyle = t.color),
@@ -4215,6 +4216,35 @@ function b(e, t, n) {
     e.arc(t.x, t.y, i * 0.78, 0, Math.PI * 2);
     e.stroke();
   }
+  if (t.kind === `area` || t.kind === `sigil` || t.kind === `arc`) {
+    let radius = (t.radius || 60) * (0.5 + n * 0.72),
+      pulse = 0.5 + Math.sin(performance.now() / 55 + radius) * 0.5;
+    e.globalAlpha = r * 0.48;
+    e.lineWidth = 1;
+    for (let ring = 0; ring < 3; ring++) {
+      let ringRadius = radius * (0.48 + ring * 0.19) + pulse * 4;
+      e.beginPath();
+      e.arc(
+        t.x,
+        t.y,
+        ringRadius,
+        n * Math.PI * (ring % 2 ? -1 : 1) + ring,
+        n * Math.PI * (ring % 2 ? -1 : 1) + ring + Math.PI * 1.42,
+      );
+      e.stroke();
+    }
+    e.globalAlpha = r * 0.72;
+    for (let spark = 0; spark < 8; spark++) {
+      let angle = (spark / 8) * Math.PI * 2 + n * 2.5,
+        sparkRadius = radius * (0.68 + (spark % 3) * 0.12),
+        x = t.x + Math.cos(angle) * sparkRadius,
+        y = t.y + Math.sin(angle) * sparkRadius,
+        size = spark % 2 ? 1.8 : 2.6;
+      e.beginPath();
+      e.arc(x, y, size, 0, Math.PI * 2);
+      e.fill();
+    }
+  }
   (t.fruitId && drawElementalGlyph(e, t, n),
     (e.shadowBlur = 0),
     t.key &&
@@ -4338,62 +4368,95 @@ function x(e) {
       t.stroke());
   }
   for (let e of i.shots) {
-    let n = Math.atan2(e.vy, e.vx);
-    if (
-      (t.save(),
-      t.translate(e.x, e.y),
-      (t.globalAlpha = Math.min(1, e.life * 1.6)),
-      (t.shadowColor = e.color),
-      (t.shadowBlur = 16),
-      e.style === `bolt`)
-    )
-      (t.rotate(n),
-        (t.fillStyle = y(e.color, 0.3)),
-        t.fillRect(-e.r * 4, -e.r * 0.6, e.r * 4, e.r * 1.2),
+    let angle = Math.atan2(e.vy, e.vx);
+    t.save();
+    t.translate(e.x, e.y);
+    t.rotate(angle);
+    t.globalAlpha = Math.min(1, e.life * 1.6);
+    t.globalCompositeOperation = `lighter`;
+    t.shadowColor = e.color;
+    t.shadowBlur = 20;
+    if (e.style !== `ring`) {
+      let trail = t.createLinearGradient(-e.r * 10, 0, e.r * 0.7, 0);
+      trail.addColorStop(0, y(e.color, 0));
+      trail.addColorStop(0.55, y(e.color, 0.14));
+      trail.addColorStop(1, y(e.color, 0.82));
+      t.strokeStyle = trail;
+      t.lineWidth = Math.max(2, e.r * 1.7);
+      t.lineCap = `round`;
+      t.beginPath();
+      t.moveTo(-e.r * 10, 0);
+      t.lineTo(e.r * 0.5, 0);
+      t.stroke();
+    }
+    if (e.style === `bolt`)
+      (t.fillStyle = y(e.color, 0.34)),
+        t.fillRect(-e.r * 4, -e.r * 0.8, e.r * 4.5, e.r * 1.6),
         (t.fillStyle = e.color),
-        t.fillRect(-e.r * 1.4, -e.r * 0.5, e.r * 2.1, e.r));
-    else if (e.style === `shard`)
-      (t.rotate(n + Math.PI / 2),
-        (t.fillStyle = e.color),
-        t.beginPath(),
-        t.moveTo(0, -e.r * 2.2),
-        t.lineTo(e.r, 0),
-        t.lineTo(0, e.r * 1.5),
-        t.lineTo(-e.r, 0),
-        t.closePath(),
-        t.fill());
-    else if (e.style === `ring`)
-      ((t.strokeStyle = e.color),
-        (t.lineWidth = 2.5),
-        t.beginPath(),
-        t.arc(0, 0, e.r * (1.45 + Math.sin(o / 45) * 0.12), 0, Math.PI * 2),
-        t.stroke(),
-        (t.fillStyle = y(e.color, 0.25)),
-        t.fill(),
-        (t.globalAlpha *= 0.55),
-        t.beginPath(),
-        t.arc(0, 0, e.r * 0.55, 0, Math.PI * 2),
-        t.fill());
-    else if (e.style === `star`) {
-      (t.rotate(o / 260), (t.strokeStyle = e.color), (t.lineWidth = 1.6));
-      for (let n = 0; n < 4; n++) {
-        let r = (n * Math.PI) / 4;
-        (t.beginPath(),
-          t.moveTo(-Math.cos(r) * e.r * 1.9, -Math.sin(r) * e.r * 1.9),
-          t.lineTo(Math.cos(r) * e.r * 1.9, Math.sin(r) * e.r * 1.9),
-          t.stroke());
+        t.fillRect(-e.r * 1.4, -e.r * 0.5, e.r * 2.1, e.r);
+    else if (e.style === `shard`) {
+      t.rotate(Math.PI / 2);
+      t.fillStyle = e.color;
+      t.beginPath();
+      t.moveTo(0, -e.r * 2.2);
+      t.lineTo(e.r, 0);
+      t.lineTo(0, e.r * 1.5);
+      t.lineTo(-e.r, 0);
+      t.closePath();
+      t.fill();
+      t.strokeStyle = y(`#ffffff`, 0.72);
+      t.lineWidth = 1;
+      t.stroke();
+    } else if (e.style === `ring`) {
+      t.strokeStyle = e.color;
+      t.lineWidth = 2.5;
+      t.beginPath();
+      t.arc(0, 0, e.r * (1.45 + Math.sin(o / 45) * 0.12), 0, Math.PI * 2);
+      t.stroke();
+      t.fillStyle = y(e.color, 0.25);
+      t.fill();
+      t.globalAlpha *= 0.55;
+      t.beginPath();
+      t.arc(0, 0, e.r * 0.55, 0, Math.PI * 2);
+      t.fill();
+    } else if (e.style === `star`) {
+      t.rotate(o / 260);
+      t.strokeStyle = e.color;
+      t.lineWidth = 1.6;
+      for (let spoke = 0; spoke < 4; spoke++) {
+        let spokeAngle = (spoke * Math.PI) / 4;
+        t.beginPath();
+        t.moveTo(
+          -Math.cos(spokeAngle) * e.r * 1.9,
+          -Math.sin(spokeAngle) * e.r * 1.9,
+        );
+        t.lineTo(
+          Math.cos(spokeAngle) * e.r * 1.9,
+          Math.sin(spokeAngle) * e.r * 1.9,
+        );
+        t.stroke();
       }
-    } else
-      ((t.strokeStyle = y(e.color, 0.5)),
-        (t.lineWidth = 3),
-        t.beginPath(),
-        t.moveTo(-e.vx * 0.03, -e.vy * 0.03),
-        t.lineTo(0, 0),
-        t.stroke(),
-        (t.fillStyle = e.color),
-        t.beginPath(),
-        t.arc(0, 0, e.r, 0, Math.PI * 2),
-        t.fill());
+    } else {
+      t.strokeStyle = y(e.color, 0.62);
+      t.lineWidth = 3;
+      t.beginPath();
+      t.moveTo(-e.r * 2.2, 0);
+      t.lineTo(0, 0);
+      t.stroke();
+      t.fillStyle = e.color;
+      t.beginPath();
+      t.arc(0, 0, e.r, 0, Math.PI * 2);
+      t.fill();
+    }
+    if (e.style !== `ring`) {
+      t.globalAlpha *= 0.85;
+      t.fillStyle = `#ffffff`;
+      t.shadowColor = `#ffffff`;
+      t.shadowBlur = 10;
+      t.beginPath();
+      t.arc(0, 0, Math.max(1.2, e.r * 0.3), 0, Math.PI * 2);
+      t.fill();
+    }
     t.restore();
   }
   for (let e of i.mines || []) {
@@ -4558,23 +4621,54 @@ function x(e) {
   for (let e of i.particles) {
     let alpha = Math.min(1, Math.max(0, e.life * 2.2));
     t.save();
+    t.globalCompositeOperation = `lighter`;
     t.globalAlpha = alpha;
-    t.strokeStyle = y(e.color, alpha * 0.45);
-    t.lineWidth = e.size * 0.8;
+    t.strokeStyle = y(e.color, alpha * 0.7);
+    t.lineWidth = e.size * 1.25;
     t.lineCap = `round`;
     t.shadowColor = e.color;
-    t.shadowBlur = 8;
+    t.shadowBlur = 12;
     t.beginPath();
-    t.moveTo(e.x - e.vx * 0.035, e.y - e.vy * 0.035);
+    t.moveTo(e.x - e.vx * 0.06, e.y - e.vy * 0.06);
     t.lineTo(e.x, e.y);
     t.stroke();
     t.fillStyle = e.color;
     t.beginPath();
-    t.arc(e.x, e.y, e.size, 0, Math.PI * 2);
+    t.arc(e.x, e.y, e.size * (0.7 + alpha * 0.55), 0, Math.PI * 2);
+    t.fill();
+    t.fillStyle = `#ffffff`;
+    t.globalAlpha = alpha * 0.78;
+    t.beginPath();
+    t.arc(e.x, e.y, Math.max(0.7, e.size * 0.28), 0, Math.PI * 2);
     t.fill();
     t.restore();
   }
   let d = i.player;
+  if (i.spirits > 0) {
+    let orbitRadius = d.r + 10 + Math.sin(o / 100) * 2;
+    t.save();
+    t.globalCompositeOperation = `lighter`;
+    t.strokeStyle = y(`#83f4df`, 0.12 + Math.min(i.spirits, 14) * 0.012);
+    t.lineWidth = 1;
+    t.beginPath();
+    t.arc(d.x, d.y, orbitRadius + 3, 0, Math.PI * 2);
+    t.stroke();
+    for (let spirit = 0; spirit < i.spirits; spirit++) {
+      let angle = o / (380 - Math.min(i.spirits, 14) * 8) +
+          (spirit / i.spirits) * Math.PI * 2,
+        x = d.x + Math.cos(angle) * orbitRadius,
+        y = d.y + Math.sin(angle) * orbitRadius,
+        size = 2.5 + Math.sin(o / 80 + spirit) * 0.8;
+      t.globalAlpha = 0.72 + Math.sin(o / 90 + spirit) * 0.2;
+      t.shadowColor = `#83f4df`;
+      t.shadowBlur = 12;
+      t.fillStyle = `#b9fff1`;
+      t.beginPath();
+      t.arc(x, y, size, 0, Math.PI * 2);
+      t.fill();
+    }
+    t.restore();
+  }
   if (i.mathImaginaryTime > 0) {
     t.save();
     t.globalAlpha = 0.55 + Math.sin(performance.now() / 90) * 0.12;
