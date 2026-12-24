@@ -8394,54 +8394,35 @@ function U({ snap: e, engineRef: t }) {
           ),
         ),
       }),
-      (0, M.jsx)(`p`, {
-        className: `mt-1.5 font-mono text-[7px] tracking-[0.08em] text-[#6d6879]`,
-        style: { color: worldFragmentColor(4) },
-        children: `W4 ${e.world4Fragments} ASTRAL`,
-      }),
-      (0, M.jsx)(`p`, {
-        className: `mt-1.5 font-mono text-[7px] tracking-[0.08em] text-[#6d6879]`,
-        style: { color: worldFragmentColor(5) },
-        children: `W5 ${e.world5Fragments} BLOOD`,
-      }),
-      (0, M.jsx)(`p`, {
-        className: `mt-1.5 font-mono text-[7px] tracking-[0.08em] text-[#6d6879]`,
-        style: { color: worldFragmentColor(6) },
-        children: `W6 ${e.world6Fragments} ATOMIC`,
-      }),
-      (0, M.jsx)(`p`, {
-        className: `mt-1.5 font-mono text-[7px] tracking-[0.08em] text-[#6d6879]`,
+      (0, M.jsx)(`div`, {
+        className: `mt-2 grid grid-cols-3 gap-1`,
         children: [
-          (0, M.jsx)(`span`, {
-            style: { color: worldFragmentColor(1) },
-            children: `W1 ${e.world1Fragments} FRAG`,
-          }),
-          ` · `,
-          (0, M.jsx)(`span`, {
-            style: { color: worldFragmentColor(2) },
-            children: `W2 ${e.world2Fragments} AQUATIC`,
-          }),
-          ` · `,
-          (0, M.jsx)(`span`, {
-            style: { color: worldFragmentColor(3) },
-            children: `W3 ${e.world3Fragments} VOLCANIC`,
-          }),
-          ` · `,
-          (0, M.jsx)(`span`, {
-            style: { color: worldFragmentColor(4) },
-            children: `W4 ${e.world4Fragments} ASTRAL`,
-          }),
-          ` · `,
-          (0, M.jsx)(`span`, {
-            style: { color: worldFragmentColor(5) },
-            children: `W5 ${e.world5Fragments} BLOOD`,
-          }),
-          ` · `,
-          (0, M.jsx)(`span`, {
-            style: { color: worldFragmentColor(6) },
-            children: `W6 ${e.world6Fragments} ATOMIC`,
-          }),
-        ],
+          [1, e.world1Fragments, `FRAG`],
+          [2, e.world2Fragments, `AQUATIC`],
+          [3, e.world3Fragments, `VOLCANIC`],
+          [4, e.world4Fragments, `ASTRAL`],
+          [5, e.world5Fragments, `BLOOD`],
+          [6, e.world6Fragments, `ATOMIC`],
+        ].map(([world, amount, currency]) =>
+          (0, M.jsxs)(
+            `div`,
+            {
+              className: `flex flex-col rounded-md border border-white/[0.08] bg-white/[0.02] px-2 py-1.5`,
+              style: { color: worldFragmentColor(world) },
+              children: [
+                (0, M.jsx)(`span`, {
+                  className: `font-mono text-[7px] tracking-[0.08em] opacity-70`,
+                  children: `W${world} · ${currency}`,
+                }),
+                (0, M.jsx)(`span`, {
+                  className: `mt-0.5 font-mono text-[10px] font-semibold`,
+                  children: amount,
+                }),
+              ],
+            },
+            world,
+          ),
+        ),
       }),
       (0, M.jsx)(`div`, {
         className: `mt-2 grid grid-cols-2 gap-1.5`,
