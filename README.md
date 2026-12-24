@@ -112,7 +112,11 @@ unlocked world. Off-world elements have 10% lower health, damage, defense,
 movement speed, and attack speed; higher-world elements instead deal 10% more
 damage in lower worlds while their other stats are reduced by 10%. Progress,
 currencies, and each world's current depth are saved in browser storage, and
-upgrade levels are shared between worlds. Aquatic fragments are blue, volcanic
+upgrade levels are shared between worlds. Enemies have a 20% chance to drop a
+spirit, while minibosses and awakened bosses always drop one. Each spirit grants
+25% movement speed; capacity starts at four and Spirit Snagger adds one slot
+per level. HyperSpirit adds 6% damage per level for each collected spirit.
+Aquatic fragments are blue, volcanic
 fragments orange, astral fragments cyan, and blood fragments red. Elements
 normally have a themed
 10% buff and 10% debuff;
