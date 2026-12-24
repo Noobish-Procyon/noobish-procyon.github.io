@@ -606,13 +606,13 @@ var r = t(e(), 1),
     moveCosts: [150 + index * 5, 160 + index * 5, 170 + index * 5, 180 + index * 5],
   })),
   W4 = [
-    { id: `aether`, name: `AETHER`, color: `#9edcf5`, combatId: `space`, baseMoves: [`AETHER LANCE`, `ETHER CURRENT`, `CELESTIAL VEIL`, `SKYBREAK`], awakenedName: `ETHERION`, awakeMoves: [`ETHER SPEAR`, `STARWIND`, `ASTRAL AEGIS`, `ETHER STORM`], nextAwakening: { name: `PRIMORDIAL AETHER`, moves: [`PRIME LANCE`, `INFINITE CURRENT`, `ORIGIN VEIL`, `FIRST LIGHT`], costs: [320, 340, 360, 380] } },
+    { id: `aether`, name: `AETHER`, color: `#9edcf5`, combatId: `space`, baseMoves: [`AETHER LANCE`, `ETHER CURRENT`, `CELESTIAL VEIL`, `SKYBREAK`], awakenedName: `ETHERION`, awakeMoves: [`ETHER SPEAR`, `STARWIND`, `ASTRAL AEGIS`, `ETHER STORM`], nextAwakening: { name: `PRIMORDIAL AETHER`, moves: [`PRIME LANCE`, `INFINITE CURRENT`, `ORIGIN VEIL`, `ETHERBIRTH`], costs: [320, 340, 360, 380] } },
     { id: `starlight`, name: `STARLIGHT`, color: `#fff0a8`, combatId: `light`, baseMoves: [`STAR RAY`, `FALLING LIGHT`, `LUMINOUS WARD`, `CONSTELLATION`], awakenedName: `STARBRIGHT`, awakeMoves: [`NOVA BEAM`, `SOLAR FLARE`, `STELLAR AEGIS`, `MILKY WAY`], nextAwakening: { name: `SUPREME STAR`, moves: [`SUPERNOVA RAY`, `GALAXY FIRE`, `ETERNAL LIGHT`, `STARFALL ETERNITY`], costs: [325, 345, 365, 385] } },
     { id: `comet`, name: `COMET`, color: `#83d8ed`, combatId: `wind`, baseMoves: [`COMET SHARD`, `TAILSPIN`, `ICE TRAIL`, `ORBITAL IMPACT`], awakenedName: `COMET KING`, awakeMoves: [`COMET SPEAR`, `METEOR SHOWER`, `COSMIC ARMOR`, `PERIHELION`], nextAwakening: { name: `ETERNAL COMET`, moves: [`HYPERSONIC TAIL`, `STARSTORM`, `INFINITE ORBIT`, `COMET ETERNITY`], costs: [330, 350, 370, 390] } },
     { id: `nova`, name: `NOVA`, color: `#ff9b80`, combatId: `fire`, baseMoves: [`NOVA BOLT`, `SOLAR ERUPTION`, `FLARE GUARD`, `STARBURST`], awakenedName: `SUPERNOVA`, awakeMoves: [`CORE BLAST`, `RADIANT BURST`, `FUSION SHELL`, `SUPERNOVA WAVE`], nextAwakening: { name: `HYPERNOVA`, moves: [`COLLAPSING STAR`, `GALACTIC ERUPTION`, `INFINITE FUSION`, `HYPERNOVA`], costs: [335, 355, 375, 395] } },
     { id: `constellation`, name: `CONSTELLATION`, color: `#b8a8ff`, combatId: `mystic`, baseMoves: [`ORION BOLT`, `STAR MAP`, `CELESTIAL GUARD`, `GREAT BEAR`], awakenedName: `ZODIAC`, awakeMoves: [`ZODIAC SPEAR`, `STARWEAVER`, `COSMIC MANTLE`, `TWELVE SIGNS`], nextAwakening: { name: `ASTRAL ZODIAC`, moves: [`HEAVENLY AXIS`, `NIGHT SKY`, `UNIVERSAL SIGIL`, `ZODIAC CROWN`], costs: [340, 360, 380, 400] } },
     { id: `cosmos`, name: `COSMOS`, color: `#8176d9`, combatId: `space`, baseMoves: [`COSMIC DART`, `NEBULA WELL`, `VOID SHIELD`, `UNIVERSE`], awakenedName: `UNIVERSAL`, awakeMoves: [`GALAXY LANCE`, `DARK MATTER`, `COSMIC BARRIER`, `BIG BANG`], nextAwakening: { name: `OMNIVERSE`, moves: [`REALITY SPEAR`, `ENDLESS GALAXY`, `CREATION AEGIS`, `OMNIVERSE`], costs: [345, 365, 385, 405] } },
-    { id: `aurora`, name: `AURORA`, color: `#72e8c1`, combatId: `light`, baseMoves: [`AURORA SHARD`, `POLAR LIGHTS`, `GLACIAL GLOW`, `SKY RIBBON`], awakenedName: `BOREALIS`, awakeMoves: [`BOREAL SPEAR`, `DANCING SKY`, `PRISMATIC VEIL`, `AURORA STORM`], nextAwakening: { name: `CELESTIAL BOREALIS`, moves: [`NORTH STAR`, `SOLAR WINDS`, `HEAVEN'S CURTAIN`, `WORLD OF LIGHT`], costs: [350, 370, 390, 410] } },
+    { id: `aurora`, name: `AURORA`, color: `#72e8c1`, combatId: `light`, baseMoves: [`AURORA SHARD`, `POLAR LIGHTS`, `GLACIAL GLOW`, `SKY RIBBON`], awakenedName: `AUSTRALIS`, awakeMoves: [`BOREAL SPEAR`, `DANCING SKY`, `PRISMATIC VEIL`, `AURORA STORM`], nextAwakening: { name: `CELESTIAL AUSTRALIS`, moves: [`NORTH STAR`, `SOLAR WINDS`, `HEAVEN'S CURTAIN`, `WORLD OF LIGHT`], costs: [350, 370, 390, 410] } },
     { id: `seraph`, name: `SERAPH`, color: `#ffd89a`, combatId: `soul`, baseMoves: [`SERAPH BOLT`, `WINGBEAT`, `GOLDEN WARD`, `HEAVENFALL`], awakenedName: `ARCHSERAPH`, awakeMoves: [`DIVINE SPEAR`, `SIXFOLD FLAME`, `ANGELIC AEGIS`, `CHOIR OF STARS`], nextAwakening: { name: `SERAPHIM`, moves: [`JUDGMENT OF LIGHT`, `WINGS OF CREATION`, `ETERNAL SANCTUARY`, `SERAPHIM'S WRATH`], costs: [355, 375, 395, 415] } },
     { id: `zenith`, name: `ZENITH`, color: `#ffcf6d`, combatId: `electric`, baseMoves: [`ZENITH ARC`, `HIGH NOON`, `RADIANT SHELL`, `APEX`], awakenedName: `APOGEE`, awakeMoves: [`APOGEE STRIKE`, `SOLAR CROWN`, `GOLDEN HORIZON`, `MIDDAY STAR`], nextAwakening: { name: `INFINITE ZENITH`, moves: [`PEAK OF HEAVEN`, `ENDLESS DAY`, `UNTOUCHABLE SUN`, `ZENITH ETERNAL`], costs: [360, 380, 400, 420] } },
     { id: `genesis`, name: `GENESIS`, color: `#e5aaff`, combatId: `creation`, baseMoves: [`FIRST SPARK`, `ORIGIN FIELD`, `GENESIS GUARD`, `NEW WORLD`], awakenedName: `CREATION`, awakeMoves: [`ORIGIN SPEAR`, `FIRST DAWN`, `PRIMORDIAL SHELL`, `WORLDMAKER`], nextAwakening: { name: `ETERNAL GENESIS`, moves: [`BEGINNING AND END`, `UNMAKE`, `REMAKE`, `INFINITE CREATION`], costs: [365, 385, 405, 425] } },
@@ -642,68 +642,210 @@ var r = t(e(), 1),
     cost: 180 + index * 10,
     moveCosts: [210 + index * 5, 220 + index * 5, 230 + index * 5, 240 + index * 5],
   })),
+  W5_MOVESETS = {
+    sanguine: {
+      base: [`VEINLANCE`, `BLOOD LEVY`, `CLOT ARMOR`, `HEARTSTOP`],
+      awake: [`HEMOGENESIS`, `RED THRONE`, `COAGULANT SHELL`, `LIFEBREAK`],
+      final: [`PRIMORDIAL VEIN`, `FIRST TRANSFUSION`, `CRIMSON AEGIS`, `WORLD PULSE`],
+    },
+    bloodmoon: {
+      base: [`UMBRAL MOON`, `SILVER TIDE`, `NIGHT VEIL`, `ECLIPSE BITE`],
+      awake: [`LUNAR SHADOW`, `MOONLESS SKY`, `SILVERED LIGHT`, `TOTAL ECLIPSE`],
+      final: [`DARK SUPERMOON`, `PERIGEE SHIFT`, `DARKSIDE CROWN`, `MOON-EATER`],
+    },
+    heartfire: {
+      base: [`IGNITE THE CORE`, `FURNACE FLARE`, `EMBERGUARD`, `FURNACE BEAT`],
+      awake: [`CORONA COMET`, `PYRE SURGE`, `CINDER CORE`, `SUNCORE DETONATION`],
+      final: [`INFERNAL ENGINE`, `SOLAR ERUPTION`, `ETERNAL COAL`, `SUNCORE NOVA`],
+    },
+    veinweaver: {
+      base: [`THREAD NEEDLE`, `ROOT SNARE`, `WOVEN WARD`, `THREAD TAPESTRY`],
+      awake: [`SOVEREIGN STITCH`, `RUNIC LATTICE`, `MYSTIC LOOM`, `FATEBIND`],
+      final: [`WORLDROOT WEAVE`, `INFINITE THREAD`, `FATE DESTINY`, `REALITY TAPESTRY`],
+    },
+    lifeblood: {
+      base: [`VITAL SPROUT`, `ROOT SURGE`, `NOURISHING BARK`, `GROVE AWAKENING`],
+      awake: [`VERDANT BLOOM`, `ANCESTRAL ROOTS`, `HEARTWOOD SANCTUARY`, `GARDEN OF LIFE`],
+      final: [`WORLD TREE BLOOM`, `EVERGREEN SURGE`, `PRIMAL RESTORATION`, `THE LIVING WORLD`],
+    },
+    hemomancer: {
+      base: [`RITUAL SPARK`, `ARCANE SIGIL`, `WITCHLIGHT WARD`, `VESSEL HEX`],
+      awake: [`MYSTIC HEX`, `WITCH COVEN`, `RUNE OF RUIN`, `ARCHMAGE'S RITE`],
+      final: [`EMPEROR'S DECREE`, `RUNEBIND CURSE`, `ARCANE GRIMOIRE`, `THOUSAND-GLYPH SPELL`],
+    },
+    redshift: {
+      base: [`QUASAR RAIL`, `CHROMATIC DASH`, `LIGHTSPEED CHARGE`, `PHOTON FLASH`],
+      awake: [`PULSAR SLINGSHOT`, `LIGHT-CURVE`, `NEUTRON ARMOR`, `QUASAR BREAK`],
+      final: [`EVENT-HORIZON RUN`, `INFINITE ACCELERATION`, `STARCORE DEFLECTOR`, `QUASAR COLLAPSE`],
+    },
+    bloodstorm: {
+      base: [`GALE GUST`, `RAZOR SQUALL`, `CYCLONE SHEAR`, `TEMPEST VEIL`],
+      awake: [`THUNDER MONSOON`, `TORNADO OF TEETH`, `STORMWALL`, `HURRICANE'S EYE`],
+      final: [`SKY APOCALYPSE`, `ENDLESS VORTEX`, `EYE OF THE TEMPEST`, `SKY-SPLITTING GALE`],
+    },
+    crimson: {
+      base: [`SOVEREIGN EDGE`, `ROYAL DECREE`, `GOLDEN BASTION`, `KING'S FALL`],
+      awake: [`SOVEREIGN STRIKE`, `GRAND CORONATION`, `CROWN OF THORNS`, `EMPIRE'S END`],
+      final: [`ETERNAL SOVEREIGN`, `DYNASTY ASCENDANT`, `THRONE ETERNAL`, `LAST DYNASTY`],
+    },
+    scarlet: {
+      base: [`SOLAR NEEDLE`, `FLARE FAN`, `SUNFIRE`, `SUNSET LASH`],
+      awake: [`SOLAR SPEAR`, `DAZZLING AFTERGLOW`, `BURNING PETALS`, `GOLDEN HORIZON`],
+      final: [`SOLAR SUPERNOVA`, `INFINITE SUNSET`, `PHOENIX BLOOM`, `DAWN WITHOUT END`],
+    },
+    bloodsteel: {
+      base: [`FORGE HAMMER`, `RIVET STORM`, `PLATE OF VITALITY`, `ANVIL DROP`],
+      awake: [`MASTERFORGED BLADE`, `TEMPERED IMPACT`, `TITAN GUARD`, `MOLTEN ARMORY`],
+      final: [`TITANIC FOUNDRY`, `WORLD-SMITH'S BLOW`, `UNBREAKABLE REDOUBT`, `AGE OF IRON`],
+    },
+    hemorrhage: {
+      base: [`TIDAL PIERCER`, `WAVE BREAK`, `PRESSURE RELEASE`, `RUPTURE WAVE`],
+      awake: [`OCEAN DELUGE`, `SEVERED CURRENT`, `TIDAL CASCADE`, `STORMING SKY`],
+      final: [`ENDLESS TIDE`, `TORRENT OF WAVES`, `OCEANIC STORM`, `ABYSSAL OCEAN`],
+    },
+    soulblood: {
+      base: [`ANCESTRAL SIPHON`, `SPIRIT VESSEL`, `SOUL-STITCH`, `GHOST WAVE`],
+      awake: [`SOULREAVER`, `KINBOUND ECHO`, `ANCESTOR'S SHELL`, `AFTERLIFE DRAIN`],
+      final: [`ANCESTRAL SPIRIT`, `SOULS OF THE FIRST`, `ETERNAL POSSESSION`, `SPIRIT BEYOND DEATH`],
+    },
+    bloodrose: {
+      base: [`THORNED PETAL`, `BRIAR CIRCLE`, `ROSEHIP ARMOR`, `BUD BURST`],
+      awake: [`BRIARHEART LANCE`, `WILTING GARDEN`, `BLOOMGUARD`, `THORN CROWN`],
+      final: [`ROSE OF RUIN`, `GARDEN OF SPIKES`, `EVERBLOOM AEGIS`, `PETAL APOCALYPSE`],
+    },
+    sanguivore: {
+      base: [`HUNGER FANG`, `FEEDING FRENZY`, `PREDATOR'S HIDE`, `DEVOURING LUNGE`],
+      awake: [`VOID DEVOURER`, `RAVENOUS PACK`, `MAW OF NIGHT`, `FEAST OF SHADOWS`],
+      final: [`WORLD EATER`, `BOTTOMLESS APPETITE`, `ABYSSAL FEAST`, `NOTHING LEFT ALIVE`],
+    },
+    artery: {
+      base: [`RIVER SHOT`, `BRANCHING STREAM`, `CURRENT GUARD`, `WATER SURGE`],
+      awake: [`GREAT RIVER`, `DELTA BURST`, `REDIRECTED FLOW`, `CURRENT BREAK`],
+    },
+    marrow: {
+      base: [`BONE SPIKE`, `BONE CHOIR`, `SKELETAL RAMPART`, `OSSUARY CRASH`],
+      awake: [`OSSUARY RISE`, `FEMUR STORM`, `BONE AEGIS`, `SKELETON KEY`],
+    },
+    vampire: {
+      base: [`NIGHTFALL BOLT`, `BAT SWARM`, `CAPE OF DUSK`, `MIDNIGHT FEAST`],
+      awake: [`NOCTURNAL LUNGE`, `CASTLE OF BATS`, `IMMORTAL MANTLE`, `MOON RISING`],
+    },
+    redtide: {
+      base: [`UNDERTOW BOLT`, `RIPTIDE RUSH`, `TIDAL SHELL`, `HIGH-TIDE CRASH`],
+      awake: [`ABYSSAL CURRENT`, `ABYSSAL SURGE`, `OPEN OCEAN`, `LEVIATHAN'S WAKE`],
+    },
+    hemoglobin: {
+      base: [`OXYGEN BIND`, `OXYGEN HALO`, `FOUR-CHAIN GUARD`, `OXYGEN STORM`],
+      awake: [`OXYGEN KING`, `AIRFLOW RUSH`, `GAS EXCHANGE`, `JETSTREAM`],
+    },
+    hematite: {
+      base: [`IRONSTONE SHARD`, `CRYSTAL GROWTH`, `HEMATITE SHELL`, `GEODE BREAKER`],
+      awake: [`GEMSTONE CRYSTAL`, `GEMSTONE SPEAR`, `PRISMATIC IRON`, `CAVERN OF GEMS`],
+    },
+    leech: {
+      base: [`PARASITE STRIKE`, `PARASITE CLOUD`, `MUTUAL LATCH`, `SPORE MEAL`],
+      awake: [`FUNGAL LASH`, `SWARMING SPORES`, `LIVING MYCELIUM`, `DRAINING TOUCH`],
+    },
+    pulse: {
+      base: [`SONIC BEAT`, `RHYTHM BREAK`, `SOUND SHIELD`, `RESONANCE BURST`],
+      awake: [`SOUNDWAVE LANCE`, `RESONANCE FIELD`, `ECHO GUARD`, `SILENCE`],
+    },
+    bloodglass: {
+      base: [`MIRROR SHARD`, `GLASS THREAD`, `REFRACTED LIGHT`, `SHATTERED REFLECTION`],
+      awake: [`PRISM MIRROR`, `PRISMATIC BEAM`, `MIRROR ARMOR`, `HALL OF GLASS`],
+    },
+    flesh: {
+      base: [`EARTHEN FIBER`, `CLAY MOLD`, `STONE BARRIER`, `LIVING STATUE`],
+      awake: [`SANDSTONE LASH`, `EARTHEN REPAIR`, `TERRACOTTA SHIFT`, `STONE COLOSSUS`],
+    },
+    phlebotomy: {
+      base: [`ALCHEMY SPARK`, `REAGENT SAMPLE`, `VIAL SHIELD`, `ELEMENTAL MIX`],
+      awake: [`ALCHEMIST'S SPEAR`, `CATALYST NEEDLE`, `PRESSURE FLASK`, `FINAL REACTION`],
+    },
+    bloodmist: {
+      base: [`MIST WRAITH`, `MISTBORNE CUT`, `CLOUD VEIL`, `FOG OF FANGS`],
+      awake: [`PHANTOM APPARITION`, `SHROUDED MIST`, `VAPOR SHROUD`, `WRAITHFALL`],
+    },
+    clot: {
+      base: [`GRANITE CANNON`, `STONE SNARE`, `PLATE WALL`, `BOULDER CRUSH`],
+      awake: [`LIVING ARMOR`, `OBSIDIAN SPIKE`, `SEALED FORTRESS`, `STONE STORM`],
+    },
+    drain: {
+      base: [`LIFEDRAIN`, `ESSENCE SIPHON`, `DRAINING WAVE`, `EMPTY VESSEL`],
+      awake: [`SOUL CURRENT`, `SPIRIT TAP`, `AFTERLIFE RESERVOIR`, `VITALITY NULL`],
+    },
+    rubicite: {
+      base: [`QUARTZ CORE`, `CRYSTAL RESONANCE`, `QUARTZ PRISM`, `GEMFALL`],
+      awake: [`GEMSTONE APEX`, `CORE FRACTURE`, `PRISM REFRACTION`, `CRYSTALLIZE`],
+    },
+    bloodshard: {
+      base: [`FROST FLAKE`, `SHARDSPRAY`, `ICESTONE SHELL`, `RAZOR ICE`],
+    },
+    carmine: {
+      base: [`SPECTRUM COMET`, `PRISMATIC WAVE`, `PAINTER'S GUARD`, `COLOR OF RUIN`],
+    },
+    coagulate: {
+      base: [`AMBER BIND`, `CRYSTALLIZING FIELD`, `CORKSCREW BOLT`, `SEALED SHUT`],
+    },
+    plasmaheart: {
+      base: [`PLASMA CORE`, `IONIZED SURGE`, `MAGNETIC FIELD`, `ARC DISCHARGE`],
+    },
+    redfog: {
+      base: [`VENOM VEIL`, `TOXIC HAZE`, `POISON MIRAGE`, `MIST BURST`],
+    },
+  },
   W5 = [
     { id: `sanguine`, name: `SANGUINE`, color: `#a51d45`, combatId: `blood`, stats: [4, 5, 3, 3, 1], trait: [`damage`, `defense`], awakenedName: `HEMOBORN`, nextAwakening: { name: `PRIMORDIAL HEMOBORN` } },
-    { id: `bloodmoon`, name: `BLOODMOON`, color: `#7d2045`, combatId: `dark`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `defense`], awakenedName: `RUBY ECLIPSE`, nextAwakening: { name: `ECLIPSE OF BLOOD` } },
-    { id: `heartfire`, name: `HEARTFIRE`, color: `#e34d3d`, combatId: `fire`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `moveSpeed`], awakenedName: `PULSEFLAME`, nextAwakening: { name: `INFERNAL HEART` } },
-    { id: `veinweaver`, name: `VEINWEAVER`, color: `#9e315f`, combatId: `mystic`, stats: [3, 4, 3, 4, 2], trait: [`attackSpeed`, `moveSpeed`], awakenedName: `VEIN SOVEREIGN`, nextAwakening: { name: `LIFEBLOOD ARCHON` } },
-    { id: `lifeblood`, name: `LIFEBLOOD`, color: `#bd4252`, combatId: `nature`, stats: [5, 3, 5, 2, 1], trait: [`defense`, `moveSpeed`], awakenedName: `VITAL ROOT`, nextAwakening: { name: `WORLDHEART` } },
-    { id: `hemomancer`, name: `HEMOMANCER`, color: `#74304e`, combatId: `dark`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `moveSpeed`], awakenedName: `RED WITCH`, nextAwakening: { name: `HEMAL EMPEROR` } },
-    { id: `redshift`, name: `REDSHIFT`, color: `#f05a55`, combatId: `electric`, stats: [2, 4, 2, 5, 3], trait: [`attackSpeed`, `defense`], awakenedName: `RUBY PULSAR`, nextAwakening: { name: `BLOOD QUASAR` } },
-    { id: `bloodstorm`, name: `BLOODSTORM`, color: `#bb3348`, combatId: `wind`, stats: [3, 4, 2, 4, 3], trait: [`moveSpeed`, `damage`], awakenedName: `GORE TEMPEST`, nextAwakening: { name: `RED APOCALYPSE` } },
-    { id: `crimson`, name: `CRIMSON`, color: `#c51f3a`, combatId: `blood`, stats: [4, 5, 2, 3, 2], trait: [`damage`, `defense`], awakenedName: `CRIMSON LORD`, nextAwakening: { name: `ETERNAL CRIMSON` } },
-    { id: `scarlet`, name: `SCARLET`, color: `#ed594e`, combatId: `fire`, stats: [3, 4, 2, 4, 3], trait: [`damage`, `moveSpeed`], awakenedName: `SCARLET FLARE`, nextAwakening: { name: `SCARLET SUN` } },
-    { id: `bloodsteel`, name: `BLOODSTEEL`, color: `#8b3c50`, combatId: `metal`, stats: [5, 3, 5, 1, 2], trait: [`defense`, `moveSpeed`], awakenedName: `VEINFORGED`, nextAwakening: { name: `RED TITAN` } },
-    { id: `hemorrhage`, name: `HEMORRHAGE`, color: `#d12646`, combatId: `poison`, stats: [3, 5, 2, 3, 3], trait: [`damage`, `defense`], awakenedName: `RED DELUGE`, nextAwakening: { name: `ENDLESS BLEED` } },
-    { id: `soulblood`, name: `SOULBLOOD`, color: `#92365e`, combatId: `soul`, stats: [4, 4, 3, 3, 2], trait: [`defense`, `attackSpeed`], awakenedName: `SOULREAVER`, nextAwakening: { name: `ANCESTRAL VEIN` } },
-    { id: `bloodrose`, name: `BLOODROSE`, color: `#d94c68`, combatId: `nature`, stats: [4, 3, 5, 2, 2], trait: [`defense`, `attackSpeed`], awakenedName: `THORNED HEART`, nextAwakening: { name: `ROSE OF RUIN` } },
-    { id: `sanguivore`, name: `SANGUIVORE`, color: `#6e1739`, combatId: `dark`, stats: [2, 5, 2, 4, 3], trait: [`damage`, `moveSpeed`], awakenedName: `VEIN DEVOURER`, nextAwakening: { name: `WORLD EATER` } },
-    { id: `artery`, name: `ARTERY`, color: `#c5374d`, combatId: `blood`, stats: [4, 4, 3, 3, 2], trait: [`damage`, `defense`], awakenedName: `GREAT ARTERY` },
-    { id: `marrow`, name: `MARROW`, color: `#ddaa9b`, combatId: `metal`, stats: [5, 2, 5, 1, 2], trait: [`defense`, `moveSpeed`], awakenedName: `RED OSSUARY` },
-    { id: `vampire`, name: `VAMPIRE`, color: `#561c34`, combatId: `dark`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `moveSpeed`], awakenedName: `NIGHTSTALKER` },
-    { id: `redtide`, name: `RED TIDE`, color: `#c93556`, combatId: `water`, stats: [3, 4, 3, 3, 3], trait: [`moveSpeed`, `damage`], awakenedName: `GORE CURRENT` },
-    { id: `hemoglobin`, name: `HEMOGLOBIN`, color: `#a92d3b`, combatId: `blood`, stats: [4, 4, 3, 3, 2], trait: [`damage`, `defense`], awakenedName: `OXYGEN KING` },
-    { id: `hematite`, name: `HEMATITE`, color: `#704350`, combatId: `crystal`, stats: [4, 3, 5, 1, 3], trait: [`defense`, `moveSpeed`], awakenedName: `RUBY CRYSTAL` },
-    { id: `leech`, name: `LEECH`, color: `#677c42`, combatId: `poison`, stats: [3, 4, 3, 3, 3], trait: [`damage`, `defense`], awakenedName: `BLOOD LEECH` },
-    { id: `pulse`, name: `PULSE`, color: `#e95365`, combatId: `electric`, stats: [3, 4, 2, 5, 2], trait: [`attackSpeed`, `defense`], awakenedName: `HEARTBEAT` },
-    { id: `bloodglass`, name: `BLOODGLASS`, color: `#a53c55`, combatId: `crystal`, stats: [4, 3, 5, 2, 2], trait: [`defense`, `moveSpeed`], awakenedName: `RUBY MIRROR` },
-    { id: `flesh`, name: `FLESH`, color: `#cc837e`, combatId: `nature`, stats: [5, 3, 4, 2, 2], trait: [`defense`, `attackSpeed`], awakenedName: `LIVING MASS` },
-    { id: `phlebotomy`, name: `PHLEBOTOMY`, color: `#a92b47`, combatId: `poison`, stats: [2, 5, 2, 4, 3], trait: [`damage`, `moveSpeed`], awakenedName: `VEIN PIERCER` },
-    { id: `bloodmist`, name: `BLOODMIST`, color: `#b04b63`, combatId: `gas`, stats: [3, 4, 3, 3, 3], trait: [`damage`, `defense`], awakenedName: `SCARLET WRAITH` },
-    { id: `clot`, name: `CLOT`, color: `#842b43`, combatId: `metal`, stats: [5, 2, 5, 1, 2], trait: [`defense`, `moveSpeed`], awakenedName: `LIVING ARMOR` },
-    { id: `drain`, name: `DRAIN`, color: `#78364d`, combatId: `soul`, stats: [3, 5, 3, 3, 2], trait: [`damage`, `defense`], awakenedName: `LIFEDRAIN` },
-    { id: `rubicite`, name: `RUBICITE`, color: `#c94751`, combatId: `crystal`, stats: [4, 4, 4, 2, 2], trait: [`defense`, `attackSpeed`], awakenedName: `RUBY CORE` },
-    { id: `bloodshard`, name: `BLOODSHARD`, color: `#bc263d`, combatId: `crystal`, stats: [4, 4, 4, 2, 2], trait: [`defense`, `attackSpeed`] },
-    { id: `carmine`, name: `CARMINE`, color: `#d9364f`, combatId: `fire`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `defense`] },
-    { id: `coagulate`, name: `COAGULATE`, color: `#823b45`, combatId: `metal`, stats: [5, 2, 5, 1, 2], trait: [`defense`, `moveSpeed`] },
-    { id: `plasmaheart`, name: `PLASMA HEART`, color: `#f06472`, combatId: `electric`, stats: [3, 4, 2, 5, 2], trait: [`attackSpeed`, `defense`] },
-    { id: `redfog`, name: `RED FOG`, color: `#a83b50`, combatId: `gas`, stats: [3, 4, 3, 3, 3], trait: [`damage`, `defense`] },
+    { id: `bloodmoon`, name: `ECLIPSE`, color: `#6559a8`, combatId: `dark`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `defense`], awakenedName: `SHADOW ECLIPSE`, nextAwakening: { name: `ECLIPSE ASCENDANT` } },
+    { id: `heartfire`, name: `INFERNO`, color: `#ef622f`, combatId: `fire`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `moveSpeed`], awakenedName: `CINDERLORD`, nextAwakening: { name: `INFERNAL SOVEREIGN` } },
+    { id: `veinweaver`, name: `RUNES`, color: `#8873bd`, combatId: `mystic`, stats: [3, 4, 3, 4, 2], trait: [`attackSpeed`, `moveSpeed`], awakenedName: `RUNIC SOVEREIGN`, nextAwakening: { name: `GRAND ARCHIVIST` } },
+    { id: `lifeblood`, name: `VERDANT`, color: `#6eaa58`, combatId: `nature`, stats: [5, 3, 5, 2, 1], trait: [`defense`, `moveSpeed`], awakenedName: `VITAL ROOT`, nextAwakening: { name: `WORLD TREE` } },
+    { id: `hemomancer`, name: `ARCANUM`, color: `#7c56ae`, combatId: `dark`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `moveSpeed`], awakenedName: `HEX SOVEREIGN`, nextAwakening: { name: `ARCHMAGE` } },
+    { id: `redshift`, name: `QUASAR`, color: `#f07ad3`, combatId: `electric`, stats: [2, 4, 2, 5, 3], trait: [`attackSpeed`, `defense`], awakenedName: `PULSAR`, nextAwakening: { name: `SUPERNOVA` } },
+    { id: `bloodstorm`, name: `TEMPEST`, color: `#5a93ce`, combatId: `wind`, stats: [3, 4, 2, 4, 3], trait: [`moveSpeed`, `damage`], awakenedName: `GALEFORCE`, nextAwakening: { name: `SKYBREAKER` } },
+    { id: `crimson`, name: `SOVEREIGN`, color: `#c2a55c`, combatId: `metal`, stats: [4, 5, 2, 3, 2], trait: [`damage`, `defense`], awakenedName: `GOLDEN LORD`, nextAwakening: { name: `ETERNAL DYNASTY` } },
+    { id: `scarlet`, name: `SUNFLARE`, color: `#ffb548`, combatId: `fire`, stats: [3, 4, 2, 4, 3], trait: [`damage`, `moveSpeed`], awakenedName: `SOLAR FLARE`, nextAwakening: { name: `ETERNAL SUN` } },
+    { id: `bloodsteel`, name: `IRONFORGE`, color: `#7b8794`, combatId: `metal`, stats: [5, 3, 5, 1, 2], trait: [`defense`, `moveSpeed`], awakenedName: `MASTERFORGED`, nextAwakening: { name: `TITAN FOUNDRY` } },
+    { id: `hemorrhage`, name: `TIDEBREAK`, color: `#3498b8`, combatId: `poison`, stats: [3, 5, 2, 3, 3], trait: [`damage`, `defense`], awakenedName: `OCEAN DELUGE`, nextAwakening: { name: `ENDLESS TIDE` } },
+    { id: `soulblood`, name: `SOUL`, color: `#9d85c7`, combatId: `soul`, stats: [4, 4, 3, 3, 2], trait: [`defense`, `attackSpeed`], awakenedName: `SOULREAVER`, nextAwakening: { name: `ANCESTRAL SPIRIT` } },
+    { id: `bloodrose`, name: `THORN`, color: `#58a665`, combatId: `nature`, stats: [4, 3, 5, 2, 2], trait: [`defense`, `attackSpeed`], awakenedName: `BRIARHEART`, nextAwakening: { name: `ROSE OF RUIN` } },
+    { id: `sanguivore`, name: `VOIDHUNGER`, color: `#41445e`, combatId: `dark`, stats: [2, 5, 2, 4, 3], trait: [`damage`, `moveSpeed`], awakenedName: `VOID DEVOURER`, nextAwakening: { name: `WORLD EATER` } },
+    { id: `artery`, name: `RIVER`, color: `#3d9cac`, combatId: `water`, stats: [4, 4, 3, 3, 2], trait: [`damage`, `defense`], awakenedName: `GREAT RIVER` },
+    { id: `marrow`, name: `OSSUARY`, color: `#d1c3a6`, combatId: `metal`, stats: [5, 2, 5, 1, 2], trait: [`defense`, `moveSpeed`], awakenedName: `SKELETON KING` },
+    { id: `vampire`, name: `NIGHTFALL`, color: `#493b66`, combatId: `dark`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `moveSpeed`], awakenedName: `NIGHTSTALKER` },
+    { id: `redtide`, name: `OCEAN`, color: `#3a9cbd`, combatId: `water`, stats: [3, 4, 3, 3, 3], trait: [`moveSpeed`, `damage`], awakenedName: `ABYSSAL CURRENT` },
+    { id: `hemoglobin`, name: `ATMOSPHERE`, color: `#6ec3c9`, combatId: `wind`, stats: [4, 4, 3, 3, 2], trait: [`damage`, `defense`], awakenedName: `OXYGEN KING` },
+    { id: `hematite`, name: `GEODE`, color: `#967454`, combatId: `crystal`, stats: [4, 3, 5, 1, 3], trait: [`defense`, `moveSpeed`], awakenedName: `GEMSTONE KING` },
+    { id: `leech`, name: `PARASITE`, color: `#8ba85b`, combatId: `poison`, stats: [3, 4, 3, 3, 3], trait: [`damage`, `defense`], awakenedName: `MYCELIUM SWARM` },
+    { id: `pulse`, name: `RESONANCE`, color: `#5eb5c9`, combatId: `electric`, stats: [3, 4, 2, 5, 2], trait: [`attackSpeed`, `defense`], awakenedName: `SONIC BOOM` },
+    { id: `bloodglass`, name: `PRISM`, color: `#6ca7d9`, combatId: `crystal`, stats: [4, 3, 5, 2, 2], trait: [`defense`, `moveSpeed`], awakenedName: `PRISMATIC MIRROR` },
+    { id: `flesh`, name: `CLAY`, color: `#c28d63`, combatId: `nature`, stats: [5, 3, 4, 2, 2], trait: [`defense`, `attackSpeed`], awakenedName: `TERRACOTTA` },
+    { id: `phlebotomy`, name: `ALCHEMY`, color: `#82ad68`, combatId: `poison`, stats: [2, 5, 2, 4, 3], trait: [`damage`, `moveSpeed`], awakenedName: `GRAND ALCHEMIST` },
+    { id: `bloodmist`, name: `FOG`, color: `#9aafc4`, combatId: `gas`, stats: [3, 4, 3, 3, 3], trait: [`damage`, `defense`], awakenedName: `MIST WRAITH` },
+    { id: `clot`, name: `GRANITE`, color: `#817e78`, combatId: `metal`, stats: [5, 2, 5, 1, 2], trait: [`defense`, `moveSpeed`], awakenedName: `LIVING ARMOR` },
+    { id: `drain`, name: `VOID`, color: `#524778`, combatId: `soul`, stats: [3, 5, 3, 3, 2], trait: [`damage`, `defense`], awakenedName: `NULLSPACE` },
+    { id: `rubicite`, name: `QUARTZ`, color: `#b6c9d8`, combatId: `crystal`, stats: [4, 4, 4, 2, 2], trait: [`defense`, `attackSpeed`], awakenedName: `PRISM CORE` },
+    { id: `bloodshard`, name: `ICE`, color: `#9dd8ee`, combatId: `crystal`, stats: [4, 4, 4, 2, 2], trait: [`defense`, `attackSpeed`] },
+    { id: `carmine`, name: `SPECTRUM`, color: `#8a70d6`, combatId: `fire`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `defense`] },
+    { id: `coagulate`, name: `AMBER`, color: `#d69d42`, combatId: `metal`, stats: [5, 2, 5, 1, 2], trait: [`defense`, `moveSpeed`] },
+    { id: `plasmaheart`, name: `PLASMA`, color: `#bb78dc`, combatId: `electric`, stats: [3, 4, 2, 5, 2], trait: [`attackSpeed`, `defense`] },
+    { id: `redfog`, name: `VENOM MIST`, color: `#8dbf72`, combatId: `gas`, stats: [3, 4, 3, 3, 3], trait: [`damage`, `defense`] },
   ].map((element, index) => {
     let { stats, trait, ...definition } = element,
-      moves = (form) => [
-        `${form} LANCE`,
-        `${form} SURGE`,
-        `${form} AEGIS`,
-        `${form} NOVA`,
-      ];
+      moves = W5_MOVESETS[element.id];
     return {
       ...definition,
       world: 5,
       cost: 240 + index * 10,
-      baseMoves: [
-        `${definition.name} BOLT`,
-        `${definition.name} SURGE`,
-        `${definition.name} VEIL`,
-        `${definition.name} NOVA`,
-      ],
+      baseMoves: moves.base,
       ...(definition.awakenedName
-        ? { awakeMoves: moves(definition.awakenedName) }
+        ? { awakeMoves: moves.awake }
         : {}),
       ...(definition.nextAwakening
         ? {
             nextAwakening: {
               name: definition.nextAwakening.name,
-              moves: moves(definition.nextAwakening.name),
+              moves: moves.final,
               costs: [
                 360 + index * 5,
                 380 + index * 5,
@@ -718,6 +860,60 @@ var r = t(e(), 1),
         270 + index * 5,
         280 + index * 5,
         290 + index * 5,
+      ],
+      stats,
+      trait,
+    };
+  }),
+  W6 = [
+    { id: `hydrogen`, name: `HYDROGEN`, color: `#d8f0ff`, combatId: `wind`, stats: [2, 4, 2, 5, 4], trait: [`attackSpeed`, `moveSpeed`] },
+    { id: `helium`, name: `HELIUM`, color: `#b8e8ff`, combatId: `gas`, stats: [2, 3, 2, 5, 5], trait: [`moveSpeed`, `attackSpeed`] },
+    { id: `lithium`, name: `LITHIUM`, color: `#ff8f7a`, combatId: `electric`, stats: [3, 5, 2, 4, 3], trait: [`damage`, `defense`] },
+    { id: `beryllium`, name: `BERYLLIUM`, color: `#a9d66f`, combatId: `metal`, stats: [4, 3, 5, 2, 2], trait: [`defense`, `moveSpeed`] },
+    { id: `boron`, name: `BORON`, color: `#b58ad6`, combatId: `crystal`, stats: [3, 4, 4, 3, 2], trait: [`defense`, `attackSpeed`] },
+    { id: `carbon`, name: `CARBON`, color: `#59636f`, combatId: `dark`, stats: [4, 4, 4, 2, 2], trait: [`damage`, `defense`] },
+    { id: `nitrogen`, name: `NITROGEN`, color: `#6da8ff`, combatId: `gas`, stats: [3, 4, 2, 4, 3], trait: [`attackSpeed`, `defense`] },
+    { id: `oxygen`, name: `OXYGEN`, color: `#49b5ff`, combatId: `wind`, stats: [3, 4, 3, 4, 3], trait: [`moveSpeed`, `damage`] },
+    { id: `fluorine`, name: `FLUORINE`, color: `#c7e85b`, combatId: `poison`, stats: [2, 5, 2, 4, 3], trait: [`damage`, `defense`] },
+    { id: `neon`, name: `NEON`, color: `#ff6c9a`, combatId: `light`, stats: [2, 3, 2, 5, 5], trait: [`attackSpeed`, `moveSpeed`] },
+    { id: `sodium`, name: `SODIUM`, color: `#ffc247`, combatId: `electric`, stats: [3, 5, 2, 4, 3], trait: [`damage`, `attackSpeed`] },
+    { id: `magnesium`, name: `MAGNESIUM`, color: `#f1e6d2`, combatId: `fire`, stats: [3, 4, 3, 3, 3], trait: [`damage`, `defense`] },
+    { id: `aluminium`, name: `ALUMINIUM`, color: `#c5d0d8`, combatId: `metal`, stats: [4, 3, 4, 3, 2], trait: [`defense`, `attackSpeed`] },
+    { id: `silicon`, name: `SILICON`, color: `#827db5`, combatId: `crystal`, stats: [3, 4, 3, 4, 2], trait: [`attackSpeed`, `defense`] },
+    { id: `phosphorus`, name: `PHOSPHORUS`, color: `#83df84`, combatId: `fire`, stats: [3, 5, 2, 4, 2], trait: [`damage`, `moveSpeed`] },
+    { id: `sulfur`, name: `SULFUR`, color: `#e6d44e`, combatId: `poison`, stats: [3, 4, 3, 3, 3], trait: [`damage`, `defense`] },
+    { id: `chlorine`, name: `CHLORINE`, color: `#a9d64d`, combatId: `poison`, stats: [2, 5, 2, 4, 3], trait: [`damage`, `defense`] },
+    { id: `argon`, name: `ARGON`, color: `#8c9eff`, combatId: `gas`, stats: [3, 3, 3, 4, 3], trait: [`attackSpeed`, `moveSpeed`] },
+    { id: `potassium`, name: `POTASSIUM`, color: `#c79bff`, combatId: `electric`, stats: [3, 5, 2, 4, 3], trait: [`damage`, `attackSpeed`] },
+    { id: `calcium`, name: `CALCIUM`, color: `#f5f0d7`, combatId: `metal`, stats: [4, 3, 5, 2, 2], trait: [`defense`, `moveSpeed`] },
+    { id: `scandium`, name: `SCANDIUM`, color: `#c6d9eb`, combatId: `metal`, stats: [4, 4, 4, 2, 2], trait: [`defense`, `attackSpeed`] },
+    { id: `titanium`, name: `TITANIUM`, color: `#909eac`, combatId: `metal`, stats: [5, 4, 5, 1, 1], trait: [`defense`, `damage`] },
+    { id: `vanadium`, name: `VANADIUM`, color: `#5279c8`, combatId: `electric`, stats: [4, 4, 4, 3, 1], trait: [`damage`, `defense`] },
+    { id: `chromium`, name: `CHROMIUM`, color: `#c6ecf5`, combatId: `metal`, stats: [4, 4, 5, 2, 1], trait: [`defense`, `attackSpeed`] },
+    { id: `manganese`, name: `MANGANESE`, color: `#77568c`, combatId: `crystal`, stats: [4, 4, 4, 2, 2], trait: [`damage`, `defense`] },
+    { id: `iron`, name: `IRON`, color: `#8c6a5b`, combatId: `metal`, stats: [5, 4, 5, 1, 1], trait: [`defense`, `damage`] },
+    { id: `cobalt`, name: `COBALT`, color: `#3155d9`, combatId: `electric`, stats: [3, 5, 3, 4, 2], trait: [`damage`, `attackSpeed`] },
+    { id: `nickel`, name: `NICKEL`, color: `#8ab1a5`, combatId: `metal`, stats: [4, 3, 4, 3, 2], trait: [`defense`, `moveSpeed`] },
+    { id: `copper`, name: `COPPER`, color: `#d77b45`, combatId: `electric`, stats: [3, 4, 3, 4, 2], trait: [`attackSpeed`, `damage`] },
+    { id: `zinc`, name: `ZINC`, color: `#aab7ba`, combatId: `metal`, stats: [4, 3, 4, 3, 2], trait: [`defense`, `attackSpeed`] },
+    { id: `gallium`, name: `GALLIUM`, color: `#8cc9e8`, combatId: `water`, stats: [3, 4, 3, 3, 3], trait: [`moveSpeed`, `defense`] },
+    { id: `germanium`, name: `GERMANIUM`, color: `#829aab`, combatId: `crystal`, stats: [3, 4, 4, 3, 2], trait: [`attackSpeed`, `defense`] },
+    { id: `arsenic`, name: `ARSENIC`, color: `#9b6cbb`, combatId: `poison`, stats: [2, 5, 2, 4, 3], trait: [`damage`, `defense`] },
+    { id: `selenium`, name: `SELENIUM`, color: `#cf665d`, combatId: `light`, stats: [3, 4, 3, 4, 2], trait: [`attackSpeed`, `damage`] },
+    { id: `bromine`, name: `BROMINE`, color: `#9b594c`, combatId: `poison`, stats: [3, 5, 2, 3, 3], trait: [`damage`, `moveSpeed`] },
+  ].map((element, index) => {
+    let { stats, trait, ...definition } = element,
+      moves = (prefix, names) => names.map((name) => `${prefix} ${name}`);
+    return {
+      ...definition,
+      world: 6,
+      cost: 300 + index * 10,
+      baseMoves: moves(definition.name, [`ATOM SHARD`, `ION BURST`, `ELEMENTAL GUARD`, `REACTION NOVA`]),
+      moveCosts: [
+        320 + index * 5,
+        330 + index * 5,
+        340 + index * 5,
+        350 + index * 5,
       ],
       stats,
       trait,
@@ -778,7 +974,7 @@ var r = t(e(), 1),
       text: `+2% damage per hit in your streak, capped at +3% per level. Taking damage resets it.`,
     },
   ];
-a.push(...W2, ...W3, ...W4, ...W5);
+a.push(...W2, ...W3, ...W4, ...W5, ...W6);
 function elementAwakeningMaximum(e) {
   return e?.nextAwakening
     ? 2
@@ -816,7 +1012,14 @@ var ELEMENT_B_MOVES = {
   coagulate: `COAGULATION WAVE`,
   plasmaheart: `HEART OF PLASMA`,
   redfog: `CRIMSON VEIL`,
+  gallium: `LIQUID METAL BURST`,
+  germanium: `SEMICONDUCTOR SURGE`,
+  arsenic: `ARSENIC CLOUD`,
+  selenium: `SELENIUM FLARE`,
+  bromine: `BROMINE MIST`,
 };
+for (let element of W6)
+  ELEMENT_B_MOVES[element.id] = `${element.name} ATOMIC BURST`;
 var ELEMENT_STAT_POINTS = {
   fire: [2, 5, 1, 4, 3],
   ice: [4, 2, 4, 2, 3],
@@ -930,6 +1133,8 @@ var ELEMENT_STAT_POINTS = {
   voidstar: [3, 5, 3, 3, 3],
 };
 for (let element of W5)
+  ELEMENT_STAT_POINTS[element.id] = element.stats;
+for (let element of W6)
   ELEMENT_STAT_POINTS[element.id] = element.stats;
 function getElementStatPoints(e, bonus = {}) {
   let values = e && ELEMENT_STAT_POINTS[e.id];
@@ -1067,6 +1272,8 @@ var ELEMENT_TRAITS = {
   };
 for (let element of W5)
   ELEMENT_TRAITS[element.id] = element.trait;
+for (let element of W6)
+  ELEMENT_TRAITS[element.id] = element.trait;
 function getElementTraitDetails(e, awakeningLevel = 0) {
   if (!e) return null;
   let t = ELEMENT_TRAITS[e.id];
@@ -1093,7 +1300,9 @@ function worldFragmentColor(world) {
         ? `#06b6d4`
         : world === 5
           ? `#dc2626`
-          : `#b78aff`;
+            : world === 6
+              ? `#7dd3fc`
+              : `#b78aff`;
 }
 function worldFragmentLabel(world) {
   return world === 2
@@ -1104,7 +1313,9 @@ function worldFragmentLabel(world) {
         ? `ASTRAL`
         : world === 5
           ? `BLOOD`
-          : `FRAG`;
+          : world === 6
+            ? `ATOMIC`
+            : `FRAG`;
 }
 var ROOM_ENEMY_ARCHETYPES = {
   stalker: { health: 1, speed: 1, size: 1, color: `#d9774d`, title: `STALKER` },
@@ -1113,10 +1324,17 @@ var ROOM_ENEMY_ARCHETYPES = {
   ravager: { health: 0.82, speed: 1.45, size: 1.08, fireRate: 0.75, color: `#df7656`, title: `RAVAGER` },
   warden: { health: 1.4, speed: 0.72, size: 1.2, fireRate: 1.45, color: `#7592c9`, title: `WARDEN` },
   tempest: { health: 1, speed: 1, size: 1, fireRate: 0.9, color: `#a67cc8`, title: `TEMPEST` },
-  joltbolt: { health: 0.85, speed: 2.3, size: 0.9, fireRate: 0.65, damageMultiplier: 1.1, contactDamage: 12, color: `#f3df56`, title: `JOLTBOLT` },
-  unmovableObject: { health: 3, speed: 0.28, size: 1.5, fireRate: 1.7, damageMultiplier: 1.4, contactDamage: 18, color: `#8e7668`, title: `UNMOVABLE OBJECT` },
-  strongestBlade: { health: 1.4, speed: 1.1, size: 1.08, fireRate: 0.9, damageMultiplier: 1.75, contactDamage: 25, color: `#d84f6d`, title: `THE STRONGEST BLADE` },
+  joltbolt: { health: 0.85, speed: 2.3, size: 0.9, fireRate: 0.65, damageMultiplier: 1.1, contactDamage: 12, stats: { hp: 15, attack: 10, defense: 10, attackSpeed: 35, moveSpeed: 20 }, color: `#f3df56`, title: `JOLTBOLT` },
+  unmovableObject: { health: 3, speed: 0.28, size: 1.5, fireRate: 1.7, damageMultiplier: 1.4, contactDamage: 18, stats: { hp: 50, attack: 10, defense: 25, attackSpeed: 10, moveSpeed: 5 }, color: `#8e7668`, title: `UNMOVABLE OBJECT` },
+  strongestBlade: { health: 1.4, speed: 1.1, size: 1.08, fireRate: 0.9, damageMultiplier: 1.75, contactDamage: 25, stats: { hp: 15, attack: 20, defense: 20, attackSpeed: 15, moveSpeed: 10 }, color: `#d84f6d`, title: `THE STRONGEST BLADE` },
+  splitter: { health: 1.15, speed: 0.9, size: 1.1, color: `#3b82f6`, title: `SPLITTER` },
+  summoner: { health: 0.9, speed: 0.78, size: 0.95, color: `#22c55e`, title: `SUMMONER` },
+  longReach: { health: 0.8, speed: 0.8, size: 0.9, fireRate: 1.8, color: `#a855f7`, title: `LONG REACH` },
 };
+function roomEnemyStatMultiplier(enemy, stat) {
+  let value = enemy.stats?.[stat];
+  return value == null ? 1 : 1 + (value - 3) * 0.05;
+}
 var ROOM_MODIFIER_CHANCE = 0.32;
 var ROOM_MODIFIERS = [
   { id: `corruptedStar`, title: `CORRUPTED STAR`, description: `A corrupted star weakens your attacks by 10%.`, status: `-10% DAMAGE`, damage: 0.9 },
@@ -1862,8 +2080,37 @@ var W2_AWAKENED_MOVESETS = {
   lunar: [`fan`, `roots`, `mend`, `judgment`],
   thunder: [`chain`, `sweep`, `orbit`, `prism`],
 };
+var W456_MOVE_VARIANTS = [
+  [`fan`, `lance`, `homing`, `beam`, `ring`, `blast`, `chain`],
+  [`nightmare`, `roots`, `pull`, `repulse`, `field`, `mines`, `stun`, `sweep`],
+  [`shield`, `dash`, `mend`, `orbit`, `bastion`, `phase`, `wall`, `reflect`],
+  [`nova`, `judgment`, `storm`, `singularity`, `minefield`, `prism`, `barrage`],
+];
+function world456MoveProfile(id, world, awakened) {
+  let elements = world === 4 ? W4 : world === 5 ? W5 : world === 6 ? W6 : null,
+    elementIndex = elements?.findIndex((element) => element.id === id) ?? -1;
+  if (elementIndex < 0) return null;
+  let profileIndex =
+      (world === 4
+        ? elementIndex
+        : world === 5
+          ? W4.length + elementIndex
+          : W4.length + W5.length + elementIndex) +
+      (awakened ? W4.length + W5.length + W6.length : 0),
+    ordinal = (profileIndex * 29 + 17) % 3136;
+  return W456_MOVE_VARIANTS.map((variants) => {
+    let variant = variants[ordinal % variants.length];
+    ordinal = Math.floor(ordinal / variants.length);
+    return variant;
+  });
+}
 function castWorld2Move(id, slot, ctx) {
-  let profile = ctx.awakened ? W2_AWAKENED_MOVESETS[id] : W2_MOVESETS[id];
+  let profile =
+    ctx.world === 4 || ctx.world === 5 || ctx.world === 6
+      ? world456MoveProfile(id, ctx.world, ctx.awakened)
+      : ctx.awakened
+        ? W2_AWAKENED_MOVESETS[id]
+        : W2_MOVESETS[id];
   if (!profile || slot < 0 || slot > 3) return !1;
   let {
       engine,
@@ -2410,6 +2657,7 @@ function v(e, t) {
         }),
       visual: b,
       move: D,
+      world: e.element()?.world || 1,
     })
   )
     return;
@@ -4386,6 +4634,7 @@ var S = `elemental-descent-profile-v1`,
     infernalFragments: 0,
     celestialFragments: 0,
     bloodFragments: 0,
+    atomicFragments: 0,
     relics: 0,
     unlocked: [],
     awakened: [],
@@ -4399,6 +4648,7 @@ var S = `elemental-descent-profile-v1`,
     world3Equipped: null,
     world4Equipped: null,
     world5Equipped: null,
+    world6Equipped: null,
     world: 1,
     bestDepth: 1,
     world1Depth: 1,
@@ -4406,6 +4656,7 @@ var S = `elemental-descent-profile-v1`,
     world3Depth: 1,
     world4Depth: 1,
     world5Depth: 1,
+    world6Depth: 1,
     upgrades: {},
     colorwayUnlocked: !1,
     colorway: null,
@@ -4473,6 +4724,9 @@ function k() {
         : 0),
       (r.bloodFragments = Number.isFinite(t?.bloodFragments)
         ? Math.max(0, Math.floor(t.bloodFragments))
+        : 0),
+      (r.atomicFragments = Number.isFinite(t?.atomicFragments)
+        ? Math.max(0, Math.floor(t.atomicFragments))
         : 0),
       (r.relics =
         Number.isSafeInteger(t?.relics) && t.relics > 0 ? t.relics : 0),
@@ -4545,9 +4799,14 @@ function k() {
       (r.world5Depth = Number.isInteger(t?.world5Depth)
         ? Math.max(1, t.world5Depth)
         : 1),
+      (r.world6Depth = Number.isInteger(t?.world6Depth)
+        ? Math.max(1, t.world6Depth)
+        : 1),
       (r.upgrades = loadSharedUpgrades(t)),
       (r.world =
-        t?.world === 5 && r.world4Depth >= 75
+        t?.world === 6 && r.world5Depth >= 75
+          ? 6
+          : t?.world === 5 && r.world4Depth >= 75
           ? 5
           : t?.world === 4 && r.world3Depth >= 75
             ? 4
@@ -4581,6 +4840,11 @@ function k() {
         a.some((e) => e.id === migrateElementId(t.world5Equipped))
           ? migrateElementId(t.world5Equipped)
           : (r.unlocked.find((e) => a.some((n) => n.id === e && n.world === 5)) ?? null)),
+      (r.world6Equipped =
+        r.unlocked.includes(migrateElementId(t?.world6Equipped)) &&
+        a.some((e) => e.id === migrateElementId(t.world6Equipped))
+          ? migrateElementId(t.world6Equipped)
+          : (r.unlocked.find((e) => a.some((n) => n.id === e && n.world === 6)) ?? null)),
       (r.colorwayUnlocked = !!t?.colorwayUnlocked),
       (r.colorway =
         r.colorwayUnlocked && s.some((e) => e.id === t?.colorway)
@@ -4601,7 +4865,9 @@ function A() {
     world3Unlocked: !1,
     world4Unlocked: !1,
     world5Unlocked: !1,
+    world6Unlocked: !1,
     world5Depth: 1,
+    world6Depth: 1,
     elementListWorld: 1,
     roomName: o[0],
     roomStatus: `CLEAR THE ROOM`,
@@ -4613,6 +4879,7 @@ function A() {
     world3Fragments: 0,
     world4Fragments: 0,
     world5Fragments: 0,
+    world6Fragments: 0,
     relics: 0,
     relicElements: [],
     bonusMove: null,
@@ -4693,7 +4960,9 @@ var j = class {
         (this.mathShotUntil = 0),
         (this.st = {
           room:
-            this.profile.world === 5
+            this.profile.world === 6
+              ? this.profile.world6Depth
+              : this.profile.world === 5
               ? this.profile.world5Depth
               : this.profile.world === 4
               ? this.profile.world4Depth
@@ -4833,7 +5102,9 @@ var j = class {
       } catch {}
     }
     fragments() {
-      return this.profile.world === 5
+      return this.profile.world === 6
+        ? this.profile.atomicFragments
+        : this.profile.world === 5
         ? this.profile.bloodFragments
         : this.profile.world === 4
         ? this.profile.celestialFragments
@@ -4844,7 +5115,9 @@ var j = class {
           : this.profile.fragments;
     }
     elementFragments(e) {
-      return e.world === 5
+      return e.world === 6
+        ? this.profile.atomicFragments
+        : e.world === 5
         ? this.profile.bloodFragments
         : e.world === 4
         ? this.profile.celestialFragments
@@ -4855,7 +5128,9 @@ var j = class {
           : this.profile.fragments;
     }
     spendElementFragments(e, t) {
-      e.world === 5
+      e.world === 6
+        ? (this.profile.atomicFragments -= t)
+        : e.world === 5
         ? (this.profile.bloodFragments -= t)
         : e.world === 4
         ? (this.profile.celestialFragments -= t)
@@ -4866,7 +5141,8 @@ var j = class {
           : (this.profile.fragments -= t);
     }
     setWorld(e) {
-      if (e !== 1 && e !== 2 && e !== 3 && e !== 4 && e !== 5) return;
+      if (e !== 1 && e !== 2 && e !== 3 && e !== 4 && e !== 5 && e !== 6)
+        return;
       if (e === 2 && this.profile.bestDepth < 50) {
         (this.addLog(`WORLD LOCKED`, `Reach World 1 depth 50 to unlock World 2.`),
           this.emit());
@@ -4887,6 +5163,11 @@ var j = class {
           this.emit());
         return;
       }
+      if (e === 6 && this.profile.world5Depth < 75) {
+        (this.addLog(`WORLD LOCKED`, `Reach World 5 depth 75 to unlock World 6.`),
+          this.emit());
+        return;
+      }
       if (this.profile.world === e) return;
       ((this.profile.world = e),
         (this.elementListWorld = e),
@@ -4894,16 +5175,20 @@ var j = class {
         this.resumeSavedDepth());
     }
     setElementListWorld(e) {
-      if (e !== 1 && e !== 2 && e !== 3 && e !== 4 && e !== 5) return;
+      if (e !== 1 && e !== 2 && e !== 3 && e !== 4 && e !== 5 && e !== 6)
+        return;
       if (e === 2 && this.profile.bestDepth < 50) return;
       if (e === 3 && this.profile.world2Depth < 50) return;
       if (e === 4 && this.profile.world3Depth < 75) return;
       if (e === 5 && this.profile.world4Depth < 75) return;
+      if (e === 6 && this.profile.world5Depth < 75) return;
       ((this.elementListWorld = e), this.emit());
     }
     element() {
       let e =
-        this.profile.world === 5
+        this.profile.world === 6
+          ? this.profile.world6Equipped
+          : this.profile.world === 5
           ? this.profile.world5Equipped
           : this.profile.world === 4
           ? this.profile.world4Equipped
@@ -5041,6 +5326,7 @@ var j = class {
       if (t?.world === 3 && this.profile.world2Depth < 50) return;
       if (t?.world === 4 && this.profile.world3Depth < 75) return;
       if (t?.world === 5 && this.profile.world4Depth < 75) return;
+      if (t?.world === 6 && this.profile.world5Depth < 75) return;
       if (t) {
         if (this.profile.unlocked.includes(t.id))
           this.addLog(
@@ -5058,7 +5344,9 @@ var j = class {
             (this.profile.moves[t.id] = [!1, !1, !1, !1]),
             this.addLog(`ELEMENT UNLOCKED`, `${t.name} joins your circle.`));
         }
-        (this.profile.world === 5
+        (this.profile.world === 6
+          ? (this.profile.world6Equipped = t.id)
+          : this.profile.world === 5
           ? (this.profile.world5Equipped = t.id)
           : this.profile.world === 4
           ? (this.profile.world4Equipped = t.id)
@@ -5854,7 +6142,9 @@ var j = class {
     }
     damageEnemy(e, t) {
       e.dead ||
-        ((e.hp -= t * this.elementTraitMultiplier(`damage`)),
+        ((e.hp -=
+          (t * this.elementTraitMultiplier(`damage`)) /
+          roomEnemyStatMultiplier(e, `defense`)),
         e.hp <= 0 && this.defeatEnemy(e));
     }
     hitEnemy(e, t, n, r, i) {
@@ -5877,7 +6167,8 @@ var j = class {
                 (this.st.momentumHits || 0) * 0.02,
               )) *
             this.elementTraitMultiplier(`damage`) *
-            o,
+            o /
+            roomEnemyStatMultiplier(e, `defense`),
         );
       ((e.hp -= s),
         s > 0 && (e.hit = Math.max(e.hit, 0.08)),
@@ -5933,6 +6224,28 @@ var j = class {
       e.dead = !0;
       let t = this.st;
       ((t.combo += 1), (t.comboTimer = 2.2));
+      if (e.type === `enemy` && e.variant === `splitter` && !e.splitChild) {
+        for (let splitIndex = 0; splitIndex < 2; splitIndex++) {
+          let splitChild = this.makeEnemy(`enemy`, `splitter`);
+          splitChild.splitChild = !0;
+          splitChild.r = Math.max(6, splitChild.r * 0.65);
+          splitChild.hp = Math.max(12, Math.ceil(e.maxHp * 0.3));
+          splitChild.maxHp = splitChild.hp;
+          splitChild.speed *= 1.25;
+          splitChild.x = w(
+            e.x + (splitIndex ? 1 : -1) * (e.r + 10),
+            20,
+            this.w - 20,
+          );
+          splitChild.y = w(
+            e.y + (Math.random() - 0.5) * e.r,
+            20,
+            this.h - 20,
+          );
+          t.entities.push(splitChild);
+        }
+        this.addLog(`SPLITTER SPLIT`, `Two smaller splitters emerged.`);
+      }
       let n = e.type === `awakenedBoss`,
         r = e.type === `miniboss`,
         i =
@@ -6370,7 +6683,9 @@ var j = class {
       let e = this.st,
         { w: t, h: n } = this;
       let depthField =
-        this.profile.world === 5
+        this.profile.world === 6
+          ? `world6Depth`
+          : this.profile.world === 5
           ? `world5Depth`
           : this.profile.world === 4
           ? `world4Depth`
@@ -6475,7 +6790,14 @@ var j = class {
           ]
         : null;
       let l = 3 + Math.min(5, e.room + 1) + e.roomExtraEnemies;
-      let enemyVariants = [`stalker`, `skirmisher`, `brute`];
+      let enemyVariants = [
+        `stalker`,
+        `skirmisher`,
+        `brute`,
+        `splitter`,
+        `summoner`,
+        `longReach`,
+      ];
       for (let t = 0; t < l; t++)
         e.entities.push(
           this.makeEnemy(`enemy`, enemyVariants[(t + e.room) % enemyVariants.length]),
@@ -6538,7 +6860,9 @@ var j = class {
             : [`ravager`, `warden`, `tempest`][Math.floor(Math.random() * 3)]),
         archetype = ROOM_ENEMY_ARCHETYPES[variantName],
         s =
-          e === `awakenedBoss`
+          archetype.stats
+            ? 100 + (archetype.stats.hp - 3) * 10
+            : e === `awakenedBoss`
             ? 1500 + this.st.room * 15
             : e === `miniboss`
               ? 360 + this.st.room * 10
@@ -6546,7 +6870,7 @@ var j = class {
         c = Math.ceil(
           s *
             o *
-            archetype.health *
+            (archetype.stats ? 1 : archetype.health) *
             (this.st.enemyHealthMultiplier || 1),
         );
       return {
@@ -6573,6 +6897,7 @@ var j = class {
               : (38 + Math.random() * 20) * 1.15) *
           archetype.speed *
           (this.st.enemySpeedMultiplier || 1),
+        stats: archetype.stats || null,
         elementId:
           e === `awakenedBoss`
             ? this.st.bossElement
@@ -6584,12 +6909,20 @@ var j = class {
                   ? `aether`
                   : this.profile.world === 5
                     ? `sanguine`
+                : this.profile.world === 6
+                  ? `carbon`
                 : null,
         hit: 0,
         fireTimer:
-          e === `enemy`
+          e === `enemy` && variantName !== `longReach`
             ? 0
-            : 1.2 + Math.random() * (archetype.fireRate || 1),
+            : (1.2 +
+                Math.random() *
+                  (archetype.stats ? 1 : archetype.fireRate || 1)) /
+              roomEnemyStatMultiplier(archetype, `attackSpeed`),
+        summonTimer: variantName === `summoner` ? 4 : 0,
+        summonCount: 0,
+        splitChild: !1,
         burn: 0,
         poison: 0,
         slow: 0,
@@ -6613,7 +6946,10 @@ var j = class {
             r: o,
             damage:
               s *
-              (ROOM_ENEMY_ARCHETYPES[e.variant]?.damageMultiplier || 1) *
+              (ROOM_ENEMY_ARCHETYPES[e.variant]?.stats
+                ? 1
+                : ROOM_ENEMY_ARCHETYPES[e.variant]?.damageMultiplier || 1) *
+              roomEnemyStatMultiplier(e, `attack`) *
               (this.st.enemyDamageMultiplier || 1),
             color: r,
             elementId: n?.id || null,
@@ -6625,6 +6961,8 @@ var j = class {
         [-0.12, 0, 0.12].forEach((e) =>
           i(e, 340, 6, 10, { stun: 0.2 }),
         );
+      else if (e.variant === `longReach`)
+        i(0, 360, 7, 12, { pierce: !0 });
       else if (e.variant === `unmovableObject`)
         i(0, 95, 16, 20, { splash: 8, knockback: 35 });
       else if (e.variant === `strongestBlade`)
@@ -6687,7 +7025,10 @@ var j = class {
                   [-0.2, 0.2].forEach((e) => i(e, 190, 8, 12, { pierce: !0 }));
       e.fireTimer =
         (e.type === `awakenedBoss` ? 1.2 : 1.4) *
-        (ROOM_ENEMY_ARCHETYPES[e.variant]?.fireRate || 1);
+        (ROOM_ENEMY_ARCHETYPES[e.variant]?.stats
+          ? 1
+          : ROOM_ENEMY_ARCHETYPES[e.variant]?.fireRate || 1) /
+        roomEnemyStatMultiplier(e, `attackSpeed`);
     }
     update(e) {
       let t = this.st;
@@ -6804,7 +7145,9 @@ var j = class {
           ((a.spin += e * 3),
             T(i, a) <
               i.r + a.r + t.magnet * (t.roomMagnetMultiplier || 1) &&
-              (this.profile.world === 5
+              (this.profile.world === 6
+                ? (this.profile.atomicFragments += a.value)
+                : this.profile.world === 5
                 ? (this.profile.bloodFragments += a.value)
                 : this.profile.world === 4
                 ? (this.profile.celestialFragments += a.value)
@@ -6842,36 +7185,59 @@ var j = class {
           a.dead || a.pause > 0)
         )
           continue;
+        if (a.variant === `summoner`) {
+          a.summonTimer -= e;
+          if (a.summonTimer <= 0) {
+            let activeEnemyCount = t.entities.filter(
+              (entity) => entity.type !== `fragment` && !entity.dead,
+            ).length;
+            if (a.summonCount < 3 && activeEnemyCount < 14) {
+              let minion = this.makeEnemy(`enemy`, `skirmisher`);
+              minion.x = w(a.x + (Math.random() - 0.5) * 60, 20, n - 20);
+              minion.y = w(a.y + (Math.random() - 0.5) * 60, 20, r - 20);
+              a.summonCount += 1;
+              t.entities.push(minion);
+            }
+            a.summonTimer = 4;
+          }
+        }
         let o = Math.atan2(i.y - a.y, i.x - a.x),
+          distanceToPlayer = T(i, a),
+          movementAngle =
+            a.variant === `longReach` && distanceToPlayer < 250
+              ? o + Math.PI
+              : o,
           s = o + Math.sin(performance.now() / 45 + a.x) * 1.1,
           c =
             a.speed *
+            roomEnemyStatMultiplier(a, `moveSpeed`) *
             (a.slow > 0 ? 0.45 : 1) *
             (a.root > 0 ? 0.12 : 1) *
             (a.stun > 0 ? 0.05 : 1) *
             (a.glitch > 0 ? 0.65 : 1);
-        ((a.x += Math.cos(a.glitch > 0 ? s : o) * c * e),
-          (a.y += Math.sin(a.glitch > 0 ? s : o) * c * e),
+        ((a.x += Math.cos(a.glitch > 0 ? s : movementAngle) * c * e),
+          (a.y += Math.sin(a.glitch > 0 ? s : movementAngle) * c * e),
           (a.x = w(a.x, 20, n - 20)),
           (a.y = w(a.y, 20, r - 20)),
           (a.hit = Math.max(0, a.hit - e)),
-          a.type !== `enemy` &&
+          (a.type !== `enemy` || a.variant === `longReach`) &&
             ((a.fireTimer -=
               e * (a.slow > 0 ? 0.5 : 1) * (a.stun > 0 ? 0 : 1)),
             a.fireTimer <= 0 &&
               this.bossShoot(a, Math.atan2(i.y - a.y, i.x - a.x))),
           T(i, a) < i.r + a.r &&
             a.hit === 0 &&
-            (            this.hurtPlayer(
-            (a.type === `awakenedBoss`
-              ? 18
-              : a.type === `miniboss`
-                ? ROOM_ENEMY_ARCHETYPES[a.variant]?.contactDamage || 14
-                : a.variant === `brute`
-                  ? 12
-                  : a.variant === `skirmisher`
-                    ? 7
-                    : 8) * (t.enemyDamageMultiplier || 1),
+            (this.hurtPlayer(
+              (a.type === `awakenedBoss`
+                ? 18
+                : a.type === `miniboss`
+                  ? (ROOM_ENEMY_ARCHETYPES[a.variant]?.contactDamage || 14) *
+                    roomEnemyStatMultiplier(a, `attack`)
+                  : a.variant === `brute`
+                    ? 12
+                    : a.variant === `skirmisher`
+                      ? 7
+                      : 8) * (t.enemyDamageMultiplier || 1),
             ),
             (t.combo = 0),
             (t.comboTimer = 0),
@@ -7109,7 +7475,9 @@ var j = class {
         for (let e of t.entities)
           e.type !== `fragment` ||
             e.dead ||
-            (this.profile.world === 5
+            (this.profile.world === 6
+              ? (this.profile.atomicFragments += e.value)
+              : this.profile.world === 5
               ? (this.profile.bloodFragments += e.value)
               : this.profile.world === 4
               ? (this.profile.celestialFragments += e.value)
@@ -7183,18 +7551,21 @@ var j = class {
         world3Unlocked: this.profile.world2Depth >= 50,
         world4Unlocked: this.profile.world3Depth >= 75,
         world5Unlocked: this.profile.world4Depth >= 75,
+        world6Unlocked: this.profile.world5Depth >= 75,
         elementListWorld: this.elementListWorld,
         bestDepth: this.profile.bestDepth,
         world2Depth: this.profile.world2Depth,
         world3Depth: this.profile.world3Depth,
         world4Depth: this.profile.world4Depth,
         world5Depth: this.profile.world5Depth,
+        world6Depth: this.profile.world6Depth,
         fragments: this.fragments(),
         world1Fragments: this.profile.fragments,
         world2Fragments: this.profile.aquaticFragments,
         world3Fragments: this.profile.infernalFragments,
         world4Fragments: this.profile.celestialFragments,
         world5Fragments: this.profile.bloodFragments,
+        world6Fragments: this.profile.atomicFragments,
         relics: this.profile.relics,
         relicElements: a
           .filter((element) => this.profile.unlocked.includes(element.id))
@@ -7243,7 +7614,9 @@ var j = class {
           cost: e.cost,
           currencyLabel: worldFragmentLabel(e.world),
           currencyBalance:
-            e.world === 5
+            e.world === 6
+              ? this.profile.atomicFragments
+              : e.world === 5
               ? this.profile.bloodFragments
               : e.world === 4
               ? this.profile.celestialFragments
@@ -7707,6 +8080,25 @@ function z({ engineRef: e, snap: t }) {
                     : undefined,
                   children: `WORLD 5 · THE BLOOD SANCTUM`,
                 }),
+                (0, M.jsx)(`button`, {
+                  type: `button`,
+                  disabled: !t.world6Unlocked,
+                  onClick: () => e.current?.setWorld(6),
+                  className: [
+                    `rounded-lg border px-3 py-2 text-left font-heading text-[10px] tracking-[0.08em]`,
+                    t.world6Unlocked
+                      ? `border-[#7dd3fc]/40 bg-[#7dd3fc]/10 text-[#bae6fd]`
+                      : `cursor-not-allowed border-white/[0.06] text-[#5f5a6b]`,
+                  ].join(` `),
+                  style: t.world6Unlocked
+                    ? {
+                        borderColor: worldFragmentColor(6),
+                        backgroundColor: `${worldFragmentColor(6)}1A`,
+                        color: worldFragmentColor(6),
+                      }
+                    : undefined,
+                  children: `WORLD 6 · THE PERIODIC TABLE`,
+                }),
               ],
             }),
             (0, M.jsx)(`p`, {
@@ -7720,6 +8112,10 @@ function z({ engineRef: e, snap: t }) {
             (0, M.jsx)(`p`, {
               className: `mt-2 font-mono text-[8px] leading-relaxed tracking-[0.1em] text-[#fca5a5]`,
               children: `W5 UNLOCKS AT WORLD 4 DEPTH 75 (${String(t.world4Depth || 1).padStart(2, `0`)}/75). IT HAS 35 ELEMENTS: 15 THREE-STAGE, 15 WITH ONE AWAKENING, AND 5 WITHOUT. THREE-STAGE AWAKENINGS GIVE +30% BUFF WITH NO DEBUFF. BLOOD FRAGMENTS ARE ITS CURRENCY.`,
+            }),
+            (0, M.jsx)(`p`, {
+              className: `mt-2 font-mono text-[8px] leading-relaxed tracking-[0.1em] text-[#bae6fd]`,
+              children: `W6 UNLOCKS AT WORLD 5 DEPTH 75 (${String(t.world5Depth || 1).padStart(2, `0`)}/75). ALL 35 ELEMENTS ARE FROM THE PERIODIC TABLE, NONE HAVE AWAKENINGS, AND IT USES ATOMIC FRAGMENTS.`,
             }),
             (0, M.jsx)(`p`, {
               className: `mt-2 font-mono text-[8px] leading-relaxed tracking-[0.1em] text-[#d28b74]`,
@@ -7855,8 +8251,12 @@ function B({ snap: e, engineRef: t }) {
 }
 function V({ snap: e, engineRef: t }) {
   let nextWorld =
-    e.world === 5
-      ? 4
+    e.world === 6
+      ? 5
+      : e.world === 5
+      ? e.world6Unlocked
+        ? 6
+        : 4
       : e.world === 4
       ? e.world5Unlocked
         ? 5
@@ -7891,7 +8291,9 @@ function V({ snap: e, engineRef: t }) {
             e.room,
             ` holding `,
             e.fragments,
-            e.world === 5
+            e.world === 6
+              ? ` atomic fragments.`
+              : e.world === 5
               ? ` blood fragments.`
               : e.world === 4
                 ? ` astral fragments.`
@@ -7950,7 +8352,7 @@ function U({ snap: e, engineRef: t }) {
       }),
       (0, M.jsx)(`div`, {
         className: `mt-2 grid grid-cols-5 gap-1`,
-        children: [1, 2, 3, 4, 5].map((n) =>
+        children: [1, 2, 3, 4, 5, 6].map((n) =>
           (0, M.jsx)(
             `button`,
             {
@@ -7959,7 +8361,8 @@ function U({ snap: e, engineRef: t }) {
                 (n === 2 && !e.world2Unlocked) ||
                 (n === 3 && !e.world3Unlocked) ||
                 (n === 4 && !e.world4Unlocked) ||
-                (n === 5 && !e.world5Unlocked),
+                (n === 5 && !e.world5Unlocked) ||
+                (n === 6 && !e.world6Unlocked),
               onClick: () => t.current?.setElementListWorld(n),
               className: [
                 `rounded-lg border px-2 py-1.5 font-mono text-[8px] tracking-[0.12em] transition`,
@@ -7969,7 +8372,8 @@ function U({ snap: e, engineRef: t }) {
                 (n === 2 && !e.world2Unlocked) ||
                 (n === 3 && !e.world3Unlocked) ||
                 (n === 4 && !e.world4Unlocked) ||
-                (n === 5 && !e.world5Unlocked)
+                (n === 5 && !e.world5Unlocked) ||
+                (n === 6 && !e.world6Unlocked)
                   ? `opacity-40`
                   : ``,
               ].join(` `),
@@ -7982,7 +8386,9 @@ function U({ snap: e, engineRef: t }) {
                       ? `WORLD 3`
                       : n === 4
                         ? `WORLD 4`
-                        : `WORLD 5`,
+                        : n === 5
+                          ? `WORLD 5`
+                          : `WORLD 6`,
             },
             n,
           ),
@@ -7997,6 +8403,11 @@ function U({ snap: e, engineRef: t }) {
         className: `mt-1.5 font-mono text-[7px] tracking-[0.08em] text-[#6d6879]`,
         style: { color: worldFragmentColor(5) },
         children: `W5 ${e.world5Fragments} BLOOD`,
+      }),
+      (0, M.jsx)(`p`, {
+        className: `mt-1.5 font-mono text-[7px] tracking-[0.08em] text-[#6d6879]`,
+        style: { color: worldFragmentColor(6) },
+        children: `W6 ${e.world6Fragments} ATOMIC`,
       }),
       (0, M.jsx)(`p`, {
         className: `mt-1.5 font-mono text-[7px] tracking-[0.08em] text-[#6d6879]`,
@@ -8024,6 +8435,11 @@ function U({ snap: e, engineRef: t }) {
           (0, M.jsx)(`span`, {
             style: { color: worldFragmentColor(5) },
             children: `W5 ${e.world5Fragments} BLOOD`,
+          }),
+          ` · `,
+          (0, M.jsx)(`span`, {
+            style: { color: worldFragmentColor(6) },
+            children: `W6 ${e.world6Fragments} ATOMIC`,
           }),
         ],
       }),
@@ -8599,7 +9015,9 @@ function q({ snap: e, engineRef: t }) {
                 className: `font-mono text-[8px] tracking-[0.2em] text-[#7f7a8c]`,
                 style: { color: worldFragmentColor(e.world) },
                 children:
-                  e.world === 5
+                  e.world === 6
+                    ? `ATOMIC FRAGMENTS`
+                    : e.world === 5
                     ? `BLOOD FRAGMENTS`
                     : e.world === 4
                     ? `ASTRAL FRAGMENTS`

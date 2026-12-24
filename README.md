@@ -96,7 +96,9 @@ Launch: [`hyperfighters/index.html`](hyperfighters/index.html)
 Descend through shifting rooms, collect fragments, and unlock elements. Reach
 depth 50 in Worlds 1 and 2, then depth 75 in Worlds 3 and 4 to unlock the next
 world: World 2 has 25 additional elements, World 3 has 30, World 4 adds 30
-celestial elements, and World 5 adds 35 blood-themed elements. World 4 includes
+celestial elements, World 5 adds 35 elements with only Sanguine blood-themed,
+and World 6 adds the first 35 periodic-table elements, all without awakenings.
+World 4 includes
 10 elements with three awakening stages, 15 with one awakening, and 5 without
 awakenings; World 5 includes 15 with three stages, 15 with one awakening, and 5
 without awakenings. Three-stage elements in Worlds 4 and 5 gain a 30% trait
@@ -119,9 +121,12 @@ three-stage elements in Worlds 4 and 5, which gain a 30% buff and no debuff
 when awakened.
 Regular rooms may include 24-second survival trials with enemy waves, rift
 surges with faster enemies and bonus fragments, or recovery shrines. Foes vary
-between stalkers, skirmishers, and brutes. Minibosses include Joltbolt (very
-fast), Unmovable Object (slow and tanky), and The Strongest Blade (high
-damage); awakened bosses have ravager, warden, or tempest variants. The top-left
+between stalkers, skirmishers, brutes, Splitters (blue enemies that split into
+two smaller foes when defeated), Summoners (green enemies that call in up to
+three minions), and Long Reach (purple enemies that kite and fire from range).
+Minibosses include Joltbolt (very fast), Unmovable Object (slow and tanky), and
+The Strongest Blade (high damage); awakened bosses have ravager, warden, or
+tempest variants. The top-left
 room label shows the active modifier or encounter type. Rooms can carry one of
 19 debuff modifiers: Corrupted Star (-10% damage), Astral Ward (-10% defense),
 Fleetfoot (-10% movement speed), Rapid Orbit (-10% attack speed), Glass Resolve
