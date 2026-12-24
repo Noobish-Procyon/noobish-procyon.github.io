@@ -973,6 +973,8 @@ var r = t(e(), 1),
       name: `MOMENTUM`,
       text: `+2% damage per hit in your streak, capped at +3% per level. Taking damage resets it.`,
     },
+    { id: `spiritSnagger`, name: `SPIRIT SNAGGER`, text: `+1 spirit capacity.` },
+    { id: `hyperspirit`, name: `HYPERSPIRIT`, text: `Each level grants +6% damage per spirit.` },
   ];
 a.push(...W2, ...W3, ...W4, ...W5, ...W6);
 function elementAwakeningMaximum(e) {
@@ -4451,6 +4453,29 @@ function x(e) {
       t.stroke(),
       t.restore());
   for (let n of i.entities) {
+    if (n.type === `fragment` && n.spirit) {
+      (t.save(),
+        t.translate(n.x, n.y),
+        t.rotate(n.spin),
+        (t.globalAlpha = 0.6 + Math.sin(performance.now() / 120 + n.x) * 0.2),
+        (t.strokeStyle = n.color),
+        (t.fillStyle = n.color),
+        (t.shadowColor = n.color),
+        (t.shadowBlur = 14),
+        (t.lineWidth = 1.5),
+        t.beginPath(),
+        t.arc(0, 0, n.r * 1.7, 0, Math.PI * 2),
+        t.stroke(),
+        t.beginPath(),
+        t.moveTo(0, -n.r),
+        t.lineTo(n.r * 0.75, 0),
+        t.lineTo(0, n.r),
+        t.lineTo(-n.r * 0.75, 0),
+        t.closePath(),
+        t.fill(),
+        t.restore());
+      continue;
+    }
     if (n.type === `fragment`) {
       (t.save(),
         t.translate(n.x, n.y),
@@ -4880,6 +4905,9 @@ function A() {
     world4Fragments: 0,
     world5Fragments: 0,
     world6Fragments: 0,
+    spirits: 0,
+    spiritCapacity: 4,
+    spiritDamageBonus: 0,
     relics: 0,
     relicElements: [],
     bonusMove: null,
@@ -4979,6 +5007,7 @@ var j = class {
           combo: 0,
           comboTimer: 0,
           player: { x: this.w / 2, y: this.h / 2, r: 14 },
+          spirits: 0,
           entities: [],
           shots: [],
           enemyShots: [],
@@ -5246,6 +5275,12 @@ var j = class {
         (modifier) => modifier.id === this.st?.roomEvent,
       );
       if (roomModifier?.[e]) r *= roomModifier[e];
+      if (e === `damage`)
+        r *=
+          1 +
+          (this.st?.spirits || 0) *
+            (this.st?.upgrades?.hyperspirit || 0) *
+            0.06;
       return (
         e !== `hp` &&
         [`damage`, `defense`, `moveSpeed`, `attackSpeed`].includes(e) &&
@@ -6255,7 +6290,8 @@ var j = class {
         dropAmount = i * (t.roomFragmentMultiplier || 1),
         drop =
           Math.floor(dropAmount) +
-          (Math.random() < dropAmount % 1 ? 1 : 0);
+          (Math.random() < dropAmount % 1 ? 1 : 0),
+        spiritDrop = n || r || Math.random() < 0.2;
       if (
         (drop > 0 &&
           t.entities.push({
@@ -6269,14 +6305,22 @@ var j = class {
           vx: 0,
           vy: 0,
           })),
+        spiritDrop &&
+          t.entities.push({
+            type: `fragment`,
+            spirit: !0,
+            color: `#83f4df`,
+            x: e.x,
+            y: e.y,
+            r: 7,
+            spin: Math.random() * Math.PI * 2,
+          }),
         (t.score += Math.round((n ? 2e3 : r ? 600 : 150) * t.scoreBoost)),
         (t.shake = n || r ? 0.35 : 0.06),
         this.burst(e.x, e.y, n ? `#c25a6b` : `#d9774d`, n || r ? 24 : 8),
         this.addLog(
           n ? `AWAKENED BOSS DOWN` : r ? `MINIBOSS DOWN` : `FOE DOWN`,
-          drop > 0
-            ? `Drops ${drop} ${drop === 1 ? `fragment` : `fragments`}.`
-            : `Drops no fragments.`,
+          `${drop > 0 ? `Drops ${drop} ${drop === 1 ? `fragment` : `fragments`}.` : `Drops no fragments.`}${spiritDrop ? ` A spirit dropped.` : ``}`,
         ),
         n &&
           ((this.profile.relics += 1),
@@ -7107,6 +7151,7 @@ var j = class {
         let n = Math.hypot(o, s),
           r =
             t.moveSpeed *
+          (1 + t.spirits * 0.25) *
             this.elementTraitMultiplier(`moveSpeed`) *
             (t.status.slow > 0 ? 0.5 : 1);
         ((i.x += (o / n) * r * e), (i.y += (s / n) * r * e));
@@ -7142,6 +7187,23 @@ var j = class {
       t.blades = t.blades.filter((e) => e.life > 0);
       for (let a of t.entities) {
         if (a.type === `fragment`) {
+          if (a.spirit) {
+            a.spin += e * 2;
+            let capacity = 4 + (t.upgrades.spiritSnagger || 0);
+            if (
+              t.spirits < capacity &&
+              T(i, a) < i.r + a.r + t.magnet * (t.roomMagnetMultiplier || 1)
+            ) {
+              t.spirits += 1;
+              a.dead = !0;
+              this.burst(a.x, a.y, a.color, 12);
+              this.addLog(
+                `SPIRIT GATHERED`,
+                `${t.spirits}/${capacity} spirits · +25% speed each.`,
+              );
+            }
+            continue;
+          }
           ((a.spin += e * 3),
             T(i, a) <
               i.r + a.r + t.magnet * (t.roomMagnetMultiplier || 1) &&
@@ -7474,6 +7536,7 @@ var j = class {
         ((t.roomCleared = !0), (t.score += 500));
         for (let e of t.entities)
           e.type !== `fragment` ||
+            e.spirit ||
             e.dead ||
             (this.profile.world === 6
               ? (this.profile.atomicFragments += e.value)
@@ -7566,6 +7629,10 @@ var j = class {
         world4Fragments: this.profile.celestialFragments,
         world5Fragments: this.profile.bloodFragments,
         world6Fragments: this.profile.atomicFragments,
+        spirits: e.spirits,
+        spiritCapacity: 4 + (e.upgrades.spiritSnagger || 0),
+        spiritDamageBonus:
+          e.spirits * (e.upgrades.hyperspirit || 0) * 6,
         relics: this.profile.relics,
         relicElements: a
           .filter((element) => this.profile.unlocked.includes(element.id))
@@ -8987,7 +9054,7 @@ function q({ snap: e, engineRef: t }) {
       }),
       (0, M.jsx)(K, { value: e.health, max: e.maxHealth }),
       (0, M.jsxs)(`div`, {
-        className: `mt-4 grid grid-cols-2 gap-2`,
+        className: `mt-4 grid grid-cols-3 gap-2`,
         children: [
           (0, M.jsxs)(`div`, {
             className: `rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2`,
@@ -9025,6 +9092,23 @@ function q({ snap: e, engineRef: t }) {
               (0, M.jsx)(`p`, {
                 className: `font-heading text-base tabular-nums text-[#efe5cf]`,
                 children: String(e.room).padStart(2, `0`),
+              }),
+            ],
+          }),
+          (0, M.jsxs)(`div`, {
+            className: `rounded-xl border border-[#83f4df]/20 bg-black/20 px-3 py-2`,
+            children: [
+              (0, M.jsx)(`p`, {
+                className: `font-mono text-[8px] tracking-[0.12em] text-[#83f4df]`,
+                children: `SPIRITS · +25% SPEED EA`,
+              }),
+              (0, M.jsx)(`p`, {
+                className: `font-heading text-base tabular-nums text-[#b9fff1]`,
+                children: `${e.spirits}/${e.spiritCapacity}`,
+              }),
+              (0, M.jsx)(`p`, {
+                className: `font-mono text-[7px] tracking-[0.08em] text-[#83f4df]/70`,
+                children: `+${e.spiritDamageBonus}% DAMAGE`,
               }),
             ],
           }),
