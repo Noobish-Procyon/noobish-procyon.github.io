@@ -116,6 +116,8 @@ upgrade levels are shared between worlds. Enemies have a 20% chance to drop a
 spirit, while minibosses and awakened bosses always drop one. Each spirit grants
 25% movement speed; capacity starts at four and Spirit Snagger adds one slot
 per level. HyperSpirit adds 6% damage per level for each collected spirit.
+Floating damage counters show regular damage in red and the spirit damage
+bonus in blue.
 Aquatic fragments are blue, volcanic
 fragments orange, astral fragments cyan, and blood fragments red. Elements
 normally have a themed
